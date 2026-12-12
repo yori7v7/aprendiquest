@@ -2,7 +2,7 @@
 
 Cada día, una nueva aventura por aprender.
 
-Plataforma educativa estática en español de México. La fase 00 incluye una portada y una vista previa de cinco metas de Matemáticas de cuarto de primaria. Todavía no hay lecciones jugables ni perfiles.
+Plataforma educativa estática en español de México. Questy te acompaña a conocer doce mundos de Matemáticas de cuarto de primaria. El mapa, la lista y sus detalles están disponibles. Las actividades, los perfiles y los logros están en preparación.
 
 ## Inicio en PowerShell
 
@@ -13,7 +13,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Abre [AprendiQuest local](http://127.0.0.1:5173/aprendiquest/). El puerto es fijo. Para generar el sitio usa `npm.cmd run build`. Sirve `dist/` con `npm.cmd run preview -- --host 127.0.0.1 --port 4173 --strictPort` y abre [la vista de producción](http://127.0.0.1:4173/aprendiquest/). El servidor de vista previa debe estar detenido antes de las E2E.
+Abre [AprendiQuest local](http://127.0.0.1:5173/aprendiquest/). Para generar el sitio usa `npm.cmd run build`. Sirve `dist/` con `npm.cmd run preview -- --host 127.0.0.1 --port 4173 --strictPort` y abre [la vista de producción](http://127.0.0.1:4173/aprendiquest/). Deja el puerto 4173 libre antes de las E2E.
 
 ## Guías
 
@@ -21,7 +21,7 @@ Abre [AprendiQuest local](http://127.0.0.1:5173/aprendiquest/). El puerto es fij
 - [Arquitectura](docs/ARCHITECTURE.md), [pruebas](docs/TESTING.md) e [instrucciones permanentes](AGENTS.md).
 - [Currículo](docs/CURRICULUM.md), [pedagogía](docs/PEDAGOGY.md) y [diseño](docs/DESIGN_SYSTEM.md).
 
-Sin publicación. La compilación incluye avisos de licencia en `licenses.txt` y `Nunito-LICENSE.txt`.
+La compilación incluye avisos de licencia en `licenses.txt` y `Nunito-LICENSE.txt`.
 
 Creado por Diego Yorel Castellán Silva
 

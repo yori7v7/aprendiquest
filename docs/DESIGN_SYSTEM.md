@@ -1,10 +1,31 @@
-# Portada provisional
+# Sistema visual
 
-Idioma es-MX. Marca con brújula, escena original de exploración y un zorro leyendo un mapa. La ilustración y la marca son provisionales. No hay personaje definitivo ni sistema de navegación.
+## Identidad
 
-- Nunito variable local, texto azul oscuro sobre cielo claro, turquesa para el énfasis y amarillo decorativo. Iconos Lucide acompañados de texto o nombre accesible. Los SVG decorativos no se anuncian.
-- Diseño móvil de una columna. En vistas apaisadas desde 48 rem y grandes desde 65 rem, texto e ilustración se disponen lado a lado. Admitir desplazamiento vertical y zoom. No recortar contenido para forzar una sola pantalla.
-- Acción «Ver temas» abre un diálogo nativo con título, cierre explícito y Escape. Foco visible, objetivos de al menos 44 × 44 px y transición opcional según preferencia de movimiento. Sin sonido automático.
-- Objetivo WCAG 2.2 AA. Revisar contraste de texto normal 4.5:1 y grande 3:1, foco y controles distinguibles. En ejercicios combinar mensaje, símbolo y forma con color. Ofrecer selección por pasos además de arrastre, sin depender de hover, tiempo, audio o movimiento.
+La brújula de AprendiQuest combina aguja dorada, contorno violeta y acento turquesa. El mismo SVG sirve de isotipo y favicon. El nombre en Nunito forma el logotipo junto a la brújula. Nunito variable se carga desde el sitio y el texto usa español de México.
 
-La fase 01 definirá componentes, variantes, navegación y pruebas de usabilidad. Las pruebas automáticas actuales no certifican conformidad total.
+Questy es un zorro explorador con pañuelo turquesa y mochila violeta. `src/ui/Questy.tsx` reutiliza el cuerpo y cambia postura, ojos, boca y accesorios para bienvenida, neutral, pensando, explicando, celebrando, animando y descansando. Cada pose tiene una descripción accesible. Las animaciones de entrada y saludo son breves y se detienen solas. El gesto de ánimo se muestra en la ruta desconocida como ejemplo de acompañamiento. El juego futuro decidirá cuándo mostrarlo después de un error.
+
+`Scenery.tsx` y `landmarks.tsx` dibujan la portada y los doce mundos en SVG original. El color y un objeto fácil de reconocer distinguen cada destino, junto con su nombre e icono Lucide. Las escenas son decorativas porque las tarjetas y los detalles describen cada mundo en texto.
+
+## Tokens
+
+| Uso                 | Tokens principales                                                             |
+| ------------------- | ------------------------------------------------------------------------------ |
+| Texto y superficies | `--ink`, `--muted`, `--paper`, `--canvas`, `--soft`, `--line`                  |
+| Marca y acción      | `--primary` violeta #7132DC, `--link`, `--primary-pressed`, `--focus`          |
+| Ilustración         | `--aqua`, `--gold`, `--fox`, `--sky`, `--pink` y paletas por mundo             |
+| Disponibilidad      | `--pending` y `--pending-bg`, `--success` y `--success-bg`, con texto e iconos |
+| Dimensiones         | `--gap`, `--pad`, `--small`, `--body`, `--heading`, `--touch` de 44 px         |
+| Forma y profundidad | `--radius`, `--round`, `--control`, `--stroke`, `--lift`, `--button`           |
+| Movimiento          | `--fast` 160 ms y `--enter` 330 ms para transiciones y entradas                |
+
+`style.css` define bases y superficies compartidas. `adventure.css` organiza portada, tarjetas, recorrido y detalles. Los componentes tipados incluyen acciones con variantes, paneles, encabezados, contenedor, diálogo nativo, estado, tarjeta de mundo y estado vacío. La etiqueta de dificultad y el progreso nativo validado esperan datos reales de fases posteriores.
+
+## Adaptación y acceso
+
+La barra inferior deja espacio a un área de contenido desplazable por debajo de 60 rem. Usa el alto dinámico y áreas seguras cuando el navegador las informa. A partir de 60 rem la misma navegación pasa a la cabecera. Se mantiene el orden del recorrido en el documento y se ofrece la lista como alternativa a la composición ilustrada.
+
+El enlace activo emplea fondo, subrayado y `aria-current`. Hay un atajo de teclado al contenido, foco programático al navegar y cierre del diálogo por botón o Escape con retorno de foco. El objetivo es WCAG 2.2 AA. La preferencia del dispositivo y el ajuste de sesión pueden reducir movimiento. La configuración también amplía el texto durante la sesión. Las vistas no incluyen sonido.
+
+Mantener contraste, foco visible y alternativas táctiles y por teclado si se agregan controles. Validar con lectores de pantalla y equipos físicos antes de considerar una auditoría integral.

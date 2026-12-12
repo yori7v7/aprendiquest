@@ -32,7 +32,7 @@ Cada fila resume uno o más Procesos de Desarrollo de Aprendizaje (PDA) afines. 
 | T1    | 4.º · 51       | Tiempo                    | Convertir días, horas, minutos y segundos e identificar el segundo como unidad base. Usar periodos como quincena, bimestre o siglo.          | 10 Viajeros del tiempo · calcular la duración de una excursión y ubicar periodos en un calendario.                     |
 | D1    | 4.º · 51       | Datos                     | Responder preguntas desde tablas de frecuencia y barras, identificar la moda.                                                                | 11 Detectives de datos · señalar el fruto más frecuente y justificarlo con la gráfica.                                 |
 
-Las claves de `src/catalog/math.ts` apuntan a esta matriz. Sus grupos internos son numbers (N y F), products (M), area (G3) y data (D1). Las cinco metas de portada son una muestra.
+Los doce destinos de `src/catalog/math.ts` usan claves de esta matriz. El mapa y la lista enlazan a detalles con metas y una pista, y el diálogo de inicio muestra cinco de esas metas. Los objetivos del último mundo combinan referencias porque corresponden a una actividad integradora propia. La fase 01 reutiliza la revisión de fuentes de la fase 00.
 
 ## Otras relaciones
 

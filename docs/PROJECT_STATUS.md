@@ -1,32 +1,31 @@
 # Estado de AprendiQuest
 
-Actualizado el 11 de diciembre de 2026 (México). Fase actual y última completada **00 — fundación y arquitectura**. Dictamen **conforme con observaciones**. Fase 01 pendiente de autorización.
+Actualizado el 12 de diciembre de 2026 (México). La fase 00 se aprobó y quedó preservada en el commit local `174e82e32c92ed059c51ad861b8adeeb9ff30435`. Fase actual **01 — identidad visual, sistema de diseño y navegación**. Fase 01 concluida técnicamente con observaciones de accesibilidad manual y lista para revisión. Cambios disponibles en el árbol de trabajo. La fase 02 requiere autorización expresa.
 
-## Punto de partida
+## Entrega de fase 01
 
-Repositorio local inicialmente vacío en main. No hay commits ni remotos. Los archivos se dejan sin preparar para revisión. Sin publicación, backend, perfiles, datos de menores, almacenamiento, service worker ni servicios en ejecución requeridos en segundo plano.
+- Marca, favicon y escenas originales, Nunito local, tokens visuales y Questy en siete poses. Portada con lema, ayuda y mundos destacados.
+- Doce destinos con identificador, ilustración, objetivos, pistas y enlaces a la matriz curricular. Mapa y lista navegables. La disponibilidad es informativa y señala que las actividades están en preparación.
+- Navegación por fragmentos bajo `/aprendiquest/`. Inicio, mundos, detalles, práctica, logros, perfil, configuración e información. Práctica, logros y perfil describen su estado futuro. Configuración modifica texto y movimiento en memoria durante la sesión.
+- Barra inferior accesible en pantallas estrechas y superior desde 60 rem. Diálogo nativo, estados activos, gestión de foco y estilos adaptables. Se conservan los contratos y las pruebas útiles de la fase 00.
 
-- Portada provisional es-MX, ilustraciones SVG originales y diálogo accesible con cinco objetivos futuros. `npm.cmd run dev` sirve [la aplicación](http://127.0.0.1:5173/aprendiquest/). Servidor comprobado y detenido.
-- React 19.3.1, Vite 8.4.2, TypeScript estricto 6.0.3 y Tailwind 4.3.5. Se descartó TypeScript 7 por el rango de typescript-eslint 8.75.0. Dependencias exactas en `package.json` y `package-lock.json`.
-- Dominio puro y contratos versionados de curso y datos, clave de generación, validador, intentos, recompensas y repositorio. Solo están operativos el mapeo grado-fase y el criterio de acierto independiente. El umbral 9/10 es una configuración provisional. Una sola página con base fija, fragmentos previstos al incorporar navegación.
-- [Matriz curricular](CURRICULUM.md) de Matemáticas con fuentes de la SEP y relaciones propias. La columna de tercero incluye mediciones de longitud, masa y capacidad. En cuarto se priorizan perímetro y área.
+## Verificación
 
-## Evidencia local
+Entorno reutilizado con Node 22.17.1, npm 11.21.3 y Git 2.53.0.windows.1. Sin dependencias nuevas, reinstalación ni cambios al lockfile. Las primeras corridas motivaron correcciones de selectores, manejo de Tab en WebKit y tolerancias de medidas fraccionales del navegador. Se reservó espacio propio para la barra inferior. En horizontal se compactaron la portada, la cabecera del mapa, los detalles y los avisos de funciones pendientes. Las pruebas de recarga esperan que Nunito termine de cargar para distinguir la cancelación de una descarga por recarga de un fallo del recurso.
 
-Windows PowerShell 5.1, Node 22.17.1, npm 11.21.3 y Git 2.53.0.windows.1. Instalación limpia `npm.cmd ci --strict-peer-deps --engine-strict --no-fund` correcta. `npm.cmd audit` informó cero vulnerabilidades en la consulta. Arranque en desarrollo con HTTP 200 y apertura y cierre con tacto emulado en Chromium a 360 px.
+Se ejecutaron `npm.cmd run format:check`, `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd test`, `npm.cmd run build` y `npm.cmd run test:e2e -- --reporter=dot`. Formato, lint, tipos y build aprobados. El servidor de desarrollo respondió con HTTP 200 en los tres motores. Las E2E probaron la compilación en la ruta base de producción.
 
-| Control                                      | Resultado                   |
-| -------------------------------------------- | --------------------------- |
-| Prettier, ESLint, tsc --noEmit y vite build  | Aprobados                   |
-| Vitest 5.1.2                                 | 8 aprobadas en dos archivos |
-| Playwright 1.66.0 con Chromium 160.0.8195.19 | 14 aprobadas                |
-| Firefox 162.0                                | 14 aprobadas                |
-| WebKit 27.2                                  | 14 aprobadas                |
+| Suite                  | Aprobadas | Fallidas | Omitidas |
+| ---------------------- | --------: | -------: | -------: |
+| Vitest 5.1.2           |        15 |        0 |        0 |
+| Chromium 160.0.8195.19 |        27 |        0 |        0 |
+| Firefox 162.0          |        27 |        0 |        0 |
+| WebKit 27.2            |        27 |        0 |        0 |
 
-Sin fallos ni omisiones en la ejecución final. Playwright probó la compilación en `http://127.0.0.1:4173/aprendiquest/` y produjo 36 capturas locales ignoradas por Git. Se revisaron muestras y se ajustó la disposición vertical de tableta antes de repetir las pruebas. Ver [comandos y alcance](TESTING.md).
+Se inspeccionaron visualmente las nueve vistas en cuatro tamaños y se comprobaron 36 vínculos a PNG en `test-results/fase-01/index.html`. Las pruebas cubren 12 tamaños con navegación, foco, tacto emulado y ajuste de movimiento. Axe no detectó infracciones en las reglas A y AA seleccionadas y se verificaron razones de contraste de 5.15:1 para el botón principal y 6.03:1 para el estado de preparación. La revisión automatizada no certifica conformidad integral. Los servidores locales se detuvieron.
 
-## Observaciones y siguiente paso
+## Límites y continuación
 
-Sin defectos bloqueantes conocidos. El entorno emitió avisos de preferencias de color de consola al iniciar Playwright. Axe sin infracciones detectadas por las reglas seleccionadas en ambos estados. Pendientes lectores de pantalla, equipos físicos, revisión docente por unidad y validación pública en la fase correspondiente. Los límites del navegador y de la síntesis curricular están en [arquitectura](ARCHITECTURE.md) y [currículo](CURRICULUM.md).
+Quedan pendientes las pruebas manuales con lectores de pantalla y dispositivos físicos, y la publicación en una fase autorizada. Los ajustes actuales se restablecen al recargar. Los perfiles persistentes, la generación de ejercicios y el progreso pertenecen a fases posteriores. Sin remotos, push ni commit de cierre de fase 01.
 
-Al recibir autorización, comenzar fase 01 definiendo los elementos visuales reutilizables y el mapa de navegación. Conservar la ruta base y las pruebas. No iniciar todavía motores ni persistencia.
+Para revisar, ejecutar `npm.cmd run dev` y abrir [AprendiQuest local](http://127.0.0.1:5173/aprendiquest/). Tras aprobar la entrega y cuando se autorice la fase 02, partir de los contratos educativos y crear el primer generador versionado con validador exacto y pruebas por semillas.

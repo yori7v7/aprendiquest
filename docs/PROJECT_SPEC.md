@@ -2,7 +2,7 @@
 
 AprendiQuest busca enseñar, practicar y evaluar Matemáticas de cuarto de primaria en México. La experiencia debe admitir lectura autónoma, acompañamiento familiar y sesiones cortas, sin depender de velocidad o conexión a servicios privados. El catálogo podrá crecer a seis grados, cuatro campos y distintas áreas.
 
-La fase 00 entrega una aplicación web estática con una portada original, vista previa curricular y contratos probados en sus primeras funciones. No registra estudiantes, actividad, recompensas ni preferencias. No solicita permisos del dispositivo.
+La fase 00 estableció la base estática y los contratos. La fase 01 incorpora la identidad, los doce mundos informativos, navegación y ajustes temporales de texto y movimiento. La aplicación no guarda información de estudiantes, actividad, recompensas ni ajustes. Tampoco solicita permisos del dispositivo.
 
 ## Condiciones para crecer
 

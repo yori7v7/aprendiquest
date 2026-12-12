@@ -16,9 +16,10 @@ npm.cmd run test:e2e
 
 ## Cobertura actual
 
-- Vitest verifica los seis grados, evidencia de primer intento y referencias del catálogo de muestra. Los rangos de página no prueban por sí solos la correspondencia semántica con el PDA.
-- Playwright ejecuta 14 casos por motor. Uno comprueba arranque, recarga, recursos locales, idioma, crédito, teclado y foco. Otro ejecuta axe en la portada y el diálogo con etiquetas A y AA hasta WCAG 2.2. Doce verifican ancho de página, separación del título y arte, tamaño de la acción y apertura y cierre del diálogo con movimiento reducido.
-- Anchos de 320, 360, 375, 390, 412, 430, 768, 1024, 1280, 1440 y 1920 px, más 844 × 390 horizontal. Capturas de página completa en `test-results/start-vista-<ancho>x<alto>-<motor>/home.png`, regeneradas en cada ejecución. Las dimensiones emuladas no equivalen a pruebas en hardware físico. Revisar también zoom, lectores de pantalla y uso con una mano.
+- Vitest conserva las pruebas de grados, evidencia independiente y referencias de muestra. Comprueba también claves curriculares por mundo, integraciones propias, rutas, las siete poses, estados y el componente de progreso. La trazabilidad automatizada no sustituye una revisión de la redacción curricular.
+- Playwright ejecuta 27 casos por motor. Verifica recursos locales, idioma, créditos, foco, teclado, tacto, diálogo, rutas y recargas, historial, recuperación, doce detalles y disponibilidad real. Se sustituyó el selector de «Ver temas» de la portada anterior por el diálogo «¿Cómo funciona?», que conserva los cinco objetivos de muestra. WebKit puede omitir enlaces en el orden predeterminado de Tab. La prueba verifica Tab hacia la ayuda y Enter sobre el enlace enfocado.
+- Axe cubre diez combinaciones de vista y ruta, más el diálogo abierto, con etiquetas A y AA hasta WCAG 2.2. La matriz responsive conserva los once anchos de fase 00 y agrega 844 × 390 horizontal. Verifica desbordamiento, separación de texto e ilustración, tamaño táctil, acceso al final de la lista y del contenido y movimiento reducido.
+- Capturas de la compilación en Chromium en `test-results/fase-01/<ancho>x<alto>/<vista>.png`. La entrega incluye una galería local en `test-results/fase-01/index.html`. Para consultar una corrida posterior, abre su carpeta de capturas en el Explorador de Windows. En móvil y tableta las capturas muestran la ventana y la barra inferior. En escritorio se captura la página completa. Playwright reemplaza la carpeta de resultados en cada corrida. Quedan pendientes lectores de pantalla y pruebas en equipos físicos.
 
 ## Cobertura al crecer
 

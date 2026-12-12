@@ -1,31 +1,34 @@
 import type { RefObject } from 'react'
-import { X, Star } from 'lucide-react'
+import { Star } from 'lucide-react'
 import type { Objective } from '../domain/curriculum'
-
-interface Props {
+import { Dialog } from './Controls'
+export function Objectives({ items }: { items: readonly Objective[] }) {
+  return (
+    <ul className="goals">
+      {items.map((goal) => (
+        <li key={goal.id}>
+          <Star aria-hidden size={21} fill="#ffd450" color="#905209" />
+          {goal.title}
+        </li>
+      ))}
+    </ul>
+  )
+}
+export function TopicDialog({
+  dialog,
+  objectives,
+}: {
   dialog: RefObject<HTMLDialogElement | null>
   objectives: readonly Objective[]
-}
-export function TopicDialog({ dialog, objectives }: Props) {
+}) {
   return (
-    <dialog ref={dialog} aria-labelledby="topics">
-      <div className="flex items-center justify-between gap-2">
-        <h2 id="topics">¿Qué aprenderás?</h2>
-        <form method="dialog">
-          <button aria-label="Cerrar" className="close grid place-items-center">
-            <X aria-hidden />
-          </button>
-        </form>
-      </div>
-      <p className="mt-3">Estamos preparando las lecciones. Aquí tienes un adelanto.</p>
-      <ul className="mt-5 grid gap-4">
-        {objectives.map((goal) => (
-          <li key={goal.id} className="flex items-start gap-3">
-            <Star className="mt-1 shrink-0" size={18} aria-hidden fill="#ffd450" color="#905209" />
-            {goal.title}
-          </li>
-        ))}
-      </ul>
-    </dialog>
+    <Dialog dialog={dialog} title="¿Cómo funciona?">
+      <p>
+        Elige un mundo en el mapa o en la lista. Abre su tarjeta para descubrir qué aprenderás y
+        leer una pista de Questy.
+      </p>
+      <p>Las actividades están en preparación. Estos son algunos de los temas que encontrarás.</p>
+      <Objectives items={objectives} />
+    </Dialog>
   )
 }
