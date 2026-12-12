@@ -1,0 +1,211 @@
+@import 'tailwindcss' source('../');
+
+@font-face {
+  font-family: Nunito;
+  src: url('@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-display: swap;
+}
+:root {
+  font-family: Nunito, system-ui, sans-serif;
+  color: #15365c;
+  background: #e3f9ff;
+  font-weight: 700;
+}
+.page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background:
+    url('./hills.svg') center bottom/100% clamp(8rem, 24svh, 21rem) no-repeat,
+    linear-gradient(#c9efff, #effcff 58%, #fffde5);
+}
+.wrap {
+  width: min(90%, 79rem);
+  margin-inline: auto;
+}
+header {
+  flex-wrap: wrap;
+  padding-block: clamp(1rem, 4vh, 2.6rem);
+}
+.brand {
+  gap: 0.24em;
+  font-size: clamp(1.1rem, 4.9vw, 2.1rem);
+  letter-spacing: -0.042em;
+  font-weight: 1000;
+}
+.brand img {
+  width: 1.58em;
+}
+.brand span span,
+h1 span {
+  color: #007f78;
+}
+.grade,
+.subject {
+  font-size: clamp(0.75rem, 3.2vw, 1.14rem);
+  font-weight: 900;
+  line-height: 1.2;
+}
+.grade {
+  padding: 0.65em 0.92em;
+  border: 2px solid white;
+  border-radius: 2em;
+  background: #ffffffad;
+}
+.grade svg {
+  width: 1.3em;
+  height: 1.3em;
+  color: #00766a;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding-block: 0.75rem 2.5rem;
+  text-align: center;
+  gap: 1rem;
+}
+.subject {
+  background: #fff;
+  color: #096460;
+  border-radius: 2em;
+  padding: 0.55em 1em;
+  box-shadow: 0 3px #c2e8ed;
+  font-size: clamp(0.94rem, 1.55vw, 1.2rem);
+}
+h1 {
+  font-size: clamp(2.24rem, 10.7vw, 4rem);
+  font-weight: 950;
+  letter-spacing: -0.03em;
+  line-height: 1.09;
+  margin: 0.36em 0 0.68em;
+}
+h1 span {
+  position: relative;
+  isolation: isolate;
+}
+h1 span:after {
+  content: '';
+  position: absolute;
+  left: 1%;
+  bottom: 0.025em;
+  width: 99%;
+  height: 0.155em;
+  background: #ffda49;
+  z-index: -1;
+  border-radius: 75% 30% 45% 38%;
+  transform: rotate(-1deg);
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 4px solid #43279d;
+  outline-offset: 6px;
+}
+.action {
+  background: #007b70;
+  color: white;
+  border-radius: 1em;
+  box-shadow:
+    0 5px #005956,
+    0 10px 20px #00786b21;
+  font-size: clamp(1.1rem, 1.8vw, 1.42rem);
+  font-weight: 900;
+  padding: 0.7em 1.6em;
+  min-height: 48px;
+}
+.action:hover {
+  background: #00685f;
+}
+.action:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px #005956;
+}
+.island {
+  width: min(98%, 27rem);
+  height: auto;
+}
+footer {
+  color: #30564d;
+  gap: 0.25rem 1rem;
+  font-size: clamp(0.79rem, 1.1vw, 0.95rem);
+  text-align: center;
+  padding-bottom: 1.2rem;
+}
+dialog {
+  margin: auto;
+  background: white;
+  border-radius: 1.75rem;
+  color: inherit;
+  width: min(92%, 29rem);
+  padding: clamp(1rem, 5vw, 2rem);
+  box-shadow: 0 18px 48px #15365c38;
+  font-size: 1.06rem;
+}
+dialog::backdrop {
+  background: #12345094;
+}
+dialog h2 {
+  font-size: clamp(1.25rem, 5vw, 1.6rem);
+  line-height: 1.1;
+  font-weight: 1000;
+}
+.close {
+  height: 46px;
+  width: 46px;
+  border-radius: 50%;
+  background: #ddf7f4;
+}
+.close:hover {
+  background: #afeae4;
+}
+@media (min-width: 48rem) and (orientation: landscape), (min-width: 65rem) {
+  main {
+    flex-direction: row;
+    gap: 0;
+    text-align: left;
+    justify-content: space-between;
+    padding-block: 1rem 5rem;
+  }
+  section {
+    padding-left: 1.5%;
+  }
+  h1 {
+    font-size: min(5.88vw, 5.32rem);
+  }
+  .island {
+    width: 50%;
+  }
+  footer span + span {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  footer span + span:before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 100%;
+    background: currentColor;
+  }
+}
+@media (max-width: 22rem) {
+  .grade svg {
+    display: none;
+  }
+  .grade {
+    padding: 0.6em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .action {
+    transition:
+      background-color 0.16s,
+      transform 0.16s,
+      box-shadow 0.16s;
+  }
+}
