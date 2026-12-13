@@ -2,10 +2,11 @@ import { test as base, expect } from '@playwright/test'
 import type { Page } from '@playwright/test'
 export { expect }
 
-export async function expectLocalFont(page: Page) {
+export async function expectLocalAssets(page: Page) {
   await expect(page.locator('main h1')).toBeVisible()
   const loaded = await page.evaluate(async () => {
     const fonts = await document.fonts.load('700 1rem Nunito', 'AprendiQuest')
+    await Promise.all(Array.from(document.images, (image) => image.decode()))
     return fonts.some((font) => font.status === 'loaded')
   })
   expect(loaded).toBe(true)

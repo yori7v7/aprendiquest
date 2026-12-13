@@ -41,6 +41,20 @@ Los doce destinos de `src/catalog/math.ts` usan claves de esta matriz. El mapa y
 - **Ampliación opcional**. Comparar fracciones que difieren en ambos términos o deducir fórmulas generales de área queda fuera del mínimo descrito aquí.
 - **Integración propia**. 12 La gran aventura matemática combinará S1, M2, G3 y D1 para organizar un huerto y registrar cosechas. Ningún mundo, umbral de dominio ni recompensa constituye una exigencia SEP.
 
+## Pilotos de fase 02
+
+Se cotejaron los pilotos con la columna de cuarto grado en las pp. 48–50 del [Programa Sintético de la Fase 4 de la SEP](https://educacionbasica.sep.gob.mx/wp-content/uploads/2024/06/Programa_Sintetico_Fase_4.pdf#page=48) el 12 de diciembre de 2026.
+
+| Mundo                | Actividades                                         | Referencias y alcance                                                                                                               |
+| -------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Reino de los números | Torres del valor posicional y Camino de los números | N1, lectura y comparación de naturales, hasta cinco cifras.                                                                         |
+| Bosque y montaña     | Suma del bosque y Resta en la montaña               | S1, problemas de adición y sustracción de naturales de hasta cuatro cifras.                                                         |
+| Ciudad e isla        | Ventanas de la ciudad y Reparto en la isla          | M1, hasta tres cifras por dos. M2, dividendo de hasta tres cifras y divisor de una o dos.                                           |
+| Planeta              | Colorea el planeta y Fracciones que valen lo mismo  | F1 y F2, partes de un entero y equivalencias. La forma irreducible es refuerzo de equivalencia en niveles altos, sin añadir un PDA. |
+| Mercado              | Centésimos en el mercado y Cambio en pesos          | N3, comparación por centésimos. S2, diferencia de cantidades con el centavo como unidad exacta.                                     |
+
+Los límites por nivel y el formato de respuesta se detallan en el [motor](EDUCATION_ENGINE.md). Los grados, las unidades y la disponibilidad de cada mundo conservan su alcance original.
+
 ## Límites
 
 Revisión documental del bloque matemático, sin certificación oficial ni dictamen jurídico exhaustivo sobre reformas posteriores. La síntesis agrupa PDA y omite detalles lingüísticos y ejemplos. Antes de escribir cada unidad, cotejar la redacción completa y sus límites, revisar cambios de la SEP y contextualizar con docentes y el programa analítico escolar. Quedan pendientes la revisión docente, adaptación a lenguas pertinentes y la trazabilidad individual de futuras lecciones y reactivos.

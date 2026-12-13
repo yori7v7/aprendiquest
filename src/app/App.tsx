@@ -3,6 +3,8 @@ import { Navigation } from './Navigation'
 import { Home } from './Home'
 import { Worlds, Detail } from './Worlds'
 import { OtherPages } from './OtherPages'
+import { authorName } from './credits'
+import { Practice } from './practice/Practice'
 import { Container } from '../ui/Controls'
 import { resolve } from './routes'
 
@@ -41,6 +43,8 @@ export function App() {
               ) : (
                 <Worlds list={!!route.list} />
               )
+            ) : route.page === 'practica' ? (
+              <Practice pilot={route.pilot} />
             ) : (
               <OtherPages page={route.page} prefs={prefs} change={change} />
             )}
@@ -48,7 +52,7 @@ export function App() {
         </main>
         <footer>
           <Container>
-            <span>Creado por Diego Yorel Castellán Silva</span>
+            <span>Creado por {authorName}</span>
             <span>© 2026 AprendiQuest</span>
           </Container>
         </footer>

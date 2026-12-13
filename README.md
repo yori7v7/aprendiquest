@@ -2,7 +2,7 @@
 
 Cada día, una nueva aventura por aprender.
 
-Plataforma educativa estática en español de México. Questy te acompaña a conocer doce mundos de Matemáticas de cuarto de primaria. El mapa, la lista y sus detalles están disponibles. Las actividades, los perfiles y los logros están en preparación.
+Plataforma educativa estática en español de México. Questy te acompaña a conocer doce mundos de Matemáticas de cuarto de primaria. En Práctica hay diez actividades iniciales con pistas o evaluación independiente. Cada sesión es temporal. Los perfiles, los logros y las lecciones completas siguen en preparación.
 
 ## Inicio en PowerShell
 
@@ -19,10 +19,11 @@ Abre [AprendiQuest local](http://127.0.0.1:5173/aprendiquest/). Para generar el 
 
 - [Estado y verificaciones](docs/PROJECT_STATUS.md), [alcance](docs/PROJECT_SPEC.md) y [fases](docs/ROADMAP.md).
 - [Arquitectura](docs/ARCHITECTURE.md), [pruebas](docs/TESTING.md) e [instrucciones permanentes](AGENTS.md).
+- [Motor educativo](docs/EDUCATION_ENGINE.md) y [formato de las respuestas](docs/EDUCATION_ENGINE.md#modalidades-y-formatos).
 - [Currículo](docs/CURRICULUM.md), [pedagogía](docs/PEDAGOGY.md) y [diseño](docs/DESIGN_SYSTEM.md).
 
 La compilación incluye avisos de licencia en `licenses.txt` y `Nunito-LICENSE.txt`.
 
-Creado por Diego Yorel Castellán Silva
+Creado por Diego Yorel Castelán Silva
 
 © 2026 AprendiQuest

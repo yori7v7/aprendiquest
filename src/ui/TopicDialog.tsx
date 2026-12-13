@@ -27,7 +27,7 @@ export function TopicDialog({
         Elige un mundo en el mapa o en la lista. Abre su tarjeta para descubrir qué aprenderás y
         leer una pista de Questy.
       </p>
-      <p>Las actividades están en preparación. Estos son algunos de los temas que encontrarás.</p>
+      <p>En Práctica ya puedes probar actividades iniciales de algunos de estos temas.</p>
       <Objectives items={objectives} />
     </Dialog>
   )

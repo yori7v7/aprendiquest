@@ -16,10 +16,13 @@ npm.cmd run test:e2e
 
 ## Cobertura actual
 
-- Vitest conserva las pruebas de grados, evidencia independiente y referencias de muestra. Comprueba también claves curriculares por mundo, integraciones propias, rutas, las siete poses, estados y el componente de progreso. La trazabilidad automatizada no sustituye una revisión de la redacción curricular.
-- Playwright ejecuta 27 casos por motor. Verifica recursos locales, idioma, créditos, foco, teclado, tacto, diálogo, rutas y recargas, historial, recuperación, doce detalles y disponibilidad real. Se sustituyó el selector de «Ver temas» de la portada anterior por el diálogo «¿Cómo funciona?», que conserva los cinco objetivos de muestra. WebKit puede omitir enlaces en el orden predeterminado de Tab. La prueba verifica Tab hacia la ayuda y Enter sobre el enlace enfocado.
+- Vitest mantiene la cobertura de fases previas. Añade exactitud de racionales, centavos, cociente y residuo, formatos, transiciones y eventos repetidos o antiguos. Diez pruebas de propiedades ejecutan 1,000 semillas por piloto, con comprobación independiente de operandos, respuestas, enunciados y explicación. Otra prueba verifica 50 configuraciones de sesión y reproduce 500 claves de ejercicio.
+- Playwright conserva 27 casos por motor para recursos locales, teclado, diálogo, rutas, recargas, historial, disponibilidad y créditos. Práctica ahora expone su catálogo. El nombre del autor se verifica en Información y en el pie de página.
+- Ocho casos nuevos por motor comprueban las seis modalidades, reintentos, pulsaciones duplicadas, eventos de ejercicios anteriores, evaluación independiente, foco, recarga y tacto a 320 px.
 - Axe cubre diez combinaciones de vista y ruta, más el diálogo abierto, con etiquetas A y AA hasta WCAG 2.2. La matriz responsive conserva los once anchos de fase 00 y agrega 844 × 390 horizontal. Verifica desbordamiento, separación de texto e ilustración, tamaño táctil, acceso al final de la lista y del contenido y movimiento reducido.
-- Capturas de la compilación en Chromium en `test-results/fase-01/<ancho>x<alto>/<vista>.png`. La entrega incluye una galería local en `test-results/fase-01/index.html`. Para consultar una corrida posterior, abre su carpeta de capturas en el Explorador de Windows. En móvil y tableta las capturas muestran la ventana y la barra inferior. En escritorio se captura la página completa. Playwright reemplaza la carpeta de resultados en cada corrida. Quedan pendientes lectores de pantalla y pruebas en equipos físicos.
+- Capturas de la interfaz general en Chromium en `test-results/fase-02/interfaz/<ancho>x<alto>/<vista>.png`. En móvil y tableta muestran la ventana y la barra inferior. En escritorio se captura la página completa. Usar `--output test-results/fase-02-verificacion` mantiene las evidencias históricas fuera de la carpeta que Playwright reemplaza. Quedan pendientes lectores de pantalla y pruebas en equipos físicos.
+
+Las evidencias de los pilotos se guardan en `test-results/fase-02/`. Incluyen ejercicio, pista, error, acierto, resumen, selección visual con tacto y evaluación independiente. El índice local de la entrega está en `test-results/fase-02/index.html`. Los PNG quedan fuera del control de versiones.
 
 ## Cobertura al crecer
 

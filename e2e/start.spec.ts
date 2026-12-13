@@ -1,19 +1,17 @@
-import { expect, expectLocalFont, test } from './browser'
+import { expect, expectLocalAssets, test } from './browser'
 import { worlds } from '../src/catalog/math'
 import { pages, link } from '../src/app/routes'
 import AxeBuilder from '@axe-core/playwright'
 
 test('arranque local, idioma, teclado, diálogo, foco y créditos', async ({ page }) => {
   await page.goto('./')
-  await expectLocalFont(page)
+  await expectLocalAssets(page)
   await page.reload()
-  await expectLocalFont(page)
+  await expectLocalAssets(page)
   await expect(page.locator('html')).toHaveAttribute('lang', 'es-MX')
   await expect(page.getByRole('banner')).toContainText('AprendiQuest')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  await expect(page.getByRole('contentinfo')).toContainText(
-    'Creado por Diego Yorel Castellán Silva',
-  )
+  await expect(page.getByRole('contentinfo')).toContainText('Creado por Diego Yorel Castelán Silva')
   await expect(page.getByText('© 2026 AprendiQuest')).toBeVisible()
   expect(
     await page.evaluate(() => Array.from(document.images).every((img) => img.naturalWidth > 0)),
@@ -44,22 +42,25 @@ test('arranque local, idioma, teclado, diálogo, foco y créditos', async ({ pag
 
 test('navega por cada sección, carga directa, recarga y recuperación', async ({ page }) => {
   await page.goto('./')
-  await expectLocalFont(page)
+  await expectLocalAssets(page)
   for (const key of Object.keys(pages) as (keyof typeof pages)[]) {
     const target = link(key)
     const item = page.getByRole('banner').getByRole('link', { name: pages[key], exact: true })
     await item.click()
     await expect(item).toHaveAttribute('aria-current', 'page')
     await expect(page).toHaveTitle(pages[key] + ' · AprendiQuest')
-    await page.goto('./' + target)
+    await expect(page).toHaveURL(new URL(target, page.url()).href)
+    await expectLocalAssets(page)
     await page.reload()
     await expect(page.getByRole('main')).toHaveAccessibleName(pages[key])
-    await expectLocalFont(page)
+    await expectLocalAssets(page)
+    if (key === 'informacion')
+      await expect(page.getByRole('main')).toContainText('Creado por Diego Yorel Castelán Silva')
     expect(await page.locator('progress,[role=progressbar],input[type=text]').count()).toBe(0)
     await expect(page.locator('main')).not.toContainText(
       /\d+\s*(XP|monedas|estrellas|días de racha)/i,
     )
-    if (['practica', 'logros', 'perfil'].includes(key))
+    if (['logros', 'perfil'].includes(key))
       await expect(page.getByText('En preparación', { exact: true })).toBeVisible()
   }
   await page.goto('./#/mundos/perdido')
@@ -92,9 +93,9 @@ test('mapa, lista, doce detalles, pistas y disponibilidad', async ({ page }) => 
 
 test('historial, rutas directas y controles anterior y siguiente', async ({ page }) => {
   await page.goto('./#/mundos/numeros')
-  await expectLocalFont(page)
+  await expectLocalAssets(page)
   await page.reload()
-  await expectLocalFont(page)
+  await expectLocalAssets(page)
   await page.getByText('Siguiente').click()
   await expect(page).toHaveURL(/#\/mundos\/sumas$/)
   await page.goBack()
@@ -114,17 +115,21 @@ test('preferencias de sesión y tacto', async ({ browser, baseURL }) => {
   })
   try {
     await touch.goto('./#/configuracion')
+    await expectLocalAssets(touch)
     await touch.getByLabel('Texto más grande').tap()
     await touch.getByLabel('Reducir movimiento').tap()
-    await touch.getByRole('navigation').getByText('Inicio').tap()
     await expect(touch.locator('.app')).toHaveAttribute('data-large', 'true')
+    await expect(touch.locator('.app')).toHaveAttribute('data-motion', 'reduce')
     await expect(touch.locator('main')).toHaveCSS('animation-name', 'none')
+    await touch.getByRole('navigation').getByRole('link', { name: 'Inicio', exact: true }).tap()
+    await expect(touch.getByRole('main')).toHaveAccessibleName('Inicio')
     expect(await touch.locator('.viewport').evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(
       true,
     )
     await touch.getByRole('button', { name: '¿Cómo funciona?' }).tap()
     await touch.getByLabel('Cerrar').tap()
     await touch.reload()
+    await expectLocalAssets(touch)
     await expect(touch.locator('.app')).toHaveAttribute('data-large', 'false')
   } finally {
     await touch.close()

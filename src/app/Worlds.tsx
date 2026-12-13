@@ -18,11 +18,12 @@ import {
   Flag,
 } from 'lucide-react'
 import { worlds } from '../catalog/math'
+import { pilotsFor } from '../catalog/pilots'
 import { Heading, Action, Status, InfoCard } from '../ui/Controls'
 import { Questy } from '../ui/Questy'
 import { Objectives } from '../ui/TopicDialog'
 import { WorldArt } from '../ui/Scenery'
-import { link, listLink, worldLink } from './routes'
+import { link, listLink, worldLink, practiceLink } from './routes'
 
 type World = (typeof worlds)[number]
 const icons = {
@@ -67,7 +68,7 @@ export function Worlds({ list }: { list: boolean }) {
     <>
       <div className="catalog-head">
         <Heading title="Explora los mundos">
-          <p>Elige un mundo para conocer sus temas. Estamos preparando las actividades.</p>
+          <p>Elige un mundo para conocer sus temas. Algunos ya tienen actividades iniciales.</p>
         </Heading>
         <div className="toggle" role="group" aria-label="Vista de mundos">
           <a href={link('mundos')} aria-current={!list ? 'page' : undefined}>
@@ -92,6 +93,7 @@ export function Worlds({ list }: { list: boolean }) {
 }
 export function Detail({ world, list }: { world: World; list: boolean }) {
   const index = worlds.indexOf(world)
+  const activities = pilotsFor(world.id)
   const prev = worlds[index - 1]
   const next = worlds[index + 1]
   return (
@@ -124,9 +126,25 @@ export function Detail({ world, list }: { world: World; list: boolean }) {
           </div>
         </aside>
       </div>
-      <p className="notice">
-        Estamos creando las actividades de este mundo. Mientras tanto, puedes visitar los demás.
-      </p>
+      {activities.length > 0 ? (
+        <InfoCard title="Actividades iniciales">
+          <p>Prueba estas actividades mientras seguimos preparando el resto del mundo.</p>
+          <ul>
+            {activities.map((activity) => (
+              <li key={activity.id}>
+                <a className="more" href={practiceLink(activity.id)}>
+                  {activity.title}
+                  <ArrowRight aria-hidden size={18} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </InfoCard>
+      ) : (
+        <p className="notice">
+          Estamos creando las actividades de este mundo. Mientras tanto, puedes visitar los demás.
+        </p>
+      )}
       <div className="spread steps">
         {prev && (
           <Action variant="secondary" href={worldLink(prev.id, list)}>

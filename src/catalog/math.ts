@@ -58,6 +58,7 @@ export const worlds = [
     objectives: [
       goal('read-natural', 'Leer y ordenar números de hasta cinco cifras.', 'N1'),
       goal('place', 'Descubrir patrones al contar hacia adelante y hacia atrás.', 'N1'),
+      goal('digit-value', 'Identificar cuánto vale una cifra según su posición.', 'N1'),
       goal('ordinal', 'Usar los números ordinales del primero al vigésimo.', 'N2'),
     ],
   },
@@ -118,6 +119,7 @@ export const worlds = [
     availability: 'planned',
     objectives: [
       goal('whole', 'Reconstruir el entero a partir de una de sus partes.', 'F1'),
+      goal('model-fraction', 'Representar fracciones con partes iguales de un entero.', 'F1'),
       goal('parts', 'Comparar fracciones con dibujos.', 'F2'),
       goal('combine', 'Sumar y restar fracciones usando equivalencias.', 'S3'),
     ],
@@ -130,6 +132,7 @@ export const worlds = [
     availability: 'planned',
     objectives: [
       goal('prices', 'Leer y comparar precios hasta los centésimos.', 'N3'),
+      goal('compare-decimal', 'Comparar decimales hasta los centésimos.', 'N3'),
       goal('change', 'Sumar compras y calcular el cambio.', 'S2'),
     ],
   },

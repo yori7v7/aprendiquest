@@ -2,13 +2,9 @@ import { ArrowRight } from 'lucide-react'
 import { Questy, type Pose } from '../ui/Questy'
 import { Action, Heading, InfoCard, Status } from '../ui/Controls'
 import { link, pages } from './routes'
+import { authorName } from './credits'
 
 const details = {
-  practica: {
-    pose: 'think',
-    title: 'Práctica',
-    text: 'Aquí podrás elegir un tema y practicar a tu ritmo, con pistas cuando las necesites. Por ahora, explora los temas de cada mundo.',
-  },
   logros: {
     pose: 'cheer',
     title: 'Logros',
@@ -106,16 +102,19 @@ export function OtherPages({
           </p>
           <p>
             Elige un mundo en el mapa o en la lista para descubrir sus temas y leer una pista. Las
-            lecciones y los ejercicios todavía están en preparación.
+            actividades iniciales están en Práctica. Seguimos preparando las lecciones.
           </p>
           <Action href={link('mundos')}>
             Ver mundos <ArrowRight aria-hidden />
           </Action>
         </InfoCard>
+        <InfoCard title="Créditos">
+          <p>Creado por {authorName}</p>
+        </InfoCard>
         <InfoCard title="Tu privacidad">
           <p>
-            Puedes explorar sin registrarte. Esta versión no guarda datos personales ni progreso. No
-            tiene anuncios ni compras.
+            Puedes explorar sin registrarte. Los intentos solo duran durante la sesión. No tiene
+            anuncios ni compras.
           </p>
         </InfoCard>
       </div>
