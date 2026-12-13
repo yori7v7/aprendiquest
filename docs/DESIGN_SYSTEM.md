@@ -20,7 +20,7 @@ Questy es un zorro explorador con pañuelo turquesa y mochila violeta. `src/ui/Q
 | Forma y profundidad | `--radius`, `--round`, `--control`, `--stroke`, `--lift`, `--button`           |
 | Movimiento          | `--fast` 160 ms y `--enter` 330 ms para transiciones y entradas                |
 
-`style.css` define bases y superficies compartidas. `adventure.css` organiza portada, tarjetas, recorrido y detalles. Los componentes tipados incluyen acciones con variantes, paneles, encabezados, contenedor, diálogo nativo, estado, tarjeta de mundo y estado vacío. La etiqueta de dificultad y el progreso nativo validado esperan datos reales de fases posteriores.
+`style.css` define bases y superficies compartidas. `adventure.css` organiza portada, tarjetas, recorrido y detalles. Los componentes tipados incluyen acciones con variantes, paneles, encabezados, contenedor, diálogo nativo, estado, tarjeta de mundo y estado vacío. La dificultad, el avance de la sesión y la experiencia del perfil muestran datos reales. La incorporación y la tienda reutilizan tarjetas, foco visible y la identidad de Questy.
 
 ## Adaptación y acceso
 

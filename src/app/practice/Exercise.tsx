@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import type { Dispatch, SetStateAction } from 'react'
 import { ArrowRight, Check, Lightbulb } from 'lucide-react'
-import { current, summarize, transition, type Session } from '../../domain/education/session'
+import { current, summarize, type Session, type SessionEvent } from '../../domain/education/session'
 import { difficultyLabels } from '../../domain/education/generator'
 import { Action, Progress } from '../../ui/Controls'
 import { Questy } from '../../ui/Questy'
@@ -10,19 +9,20 @@ import { link } from '../routes'
 
 type Props = {
   session: Session
-  update: Dispatch<SetStateAction<Session | null>>
+  onEvent: (event: SessionEvent) => void
+  award?: { xp: number; coins: number; stars: number } | undefined
   restart: () => void
 }
-export function Exercise({ session, update, restart }: Props) {
+export function Exercise({ session, onEvent, restart, award }: Props) {
   const presentation = current(session)
   return session.stage === 'complete' ? (
-    <Summary session={session} restart={restart} />
+    <Summary session={session} restart={restart} award={award} />
   ) : (
-    <QuestionStep key={presentation.id} session={session} update={update} />
+    <QuestionStep key={presentation.id} session={session} onEvent={onEvent} />
   )
 }
 
-function QuestionStep({ session, update }: Omit<Props, 'restart'>) {
+function QuestionStep({ session, onEvent }: Pick<Props, 'session' | 'onEvent'>) {
   const { id, question } = current(session)
   const [draft, change] = useState<Draft>(() => initialDraft(question.response))
   const focus = useRef<HTMLHeadingElement>(null)
@@ -35,7 +35,7 @@ function QuestionStep({ session, update }: Omit<Props, 'restart'>) {
       type === 'submit'
         ? { ...base, type, response: draft, at: new Date().toISOString() }
         : { ...base, type }
-    update((prev) => (prev ? transition(prev, event) : prev))
+    onEvent(event)
   }
   const assessment = session.settings.mode === 'assessment'
   const scored = session.outcome && 'feedback' in session.outcome ? session.outcome : undefined
@@ -139,7 +139,7 @@ function QuestionStep({ session, update }: Omit<Props, 'restart'>) {
   )
 }
 
-function Summary({ session, restart }: { session: Session; restart: () => void }) {
+function Summary({ session, restart, award }: Pick<Props, 'session' | 'restart' | 'award'>) {
   const result = summarize(session)
   const focus = useRef<HTMLHeadingElement>(null)
   useLayoutEffect(() => focus.current?.focus(), [])
@@ -173,6 +173,17 @@ function Summary({ session, restart }: { session: Session; restart: () => void }
           </ul>
         </div>
       </div>
+      {award && (
+        <aside className="earned-summary">
+          <strong>Recompensas de la sesión</strong>
+          <p>
+            +{award.xp} XP · +{award.coins} monedas · +{award.stars} estrellas
+          </p>
+          {award.xp === 0 && award.coins === 0 && (
+            <p>Puedes seguir practicando aunque la sesión no dé más recompensas.</p>
+          )}
+        </aside>
+      )}
       <div className="solutions">
         {session.queue.map(({ id, question }, index) => {
           const attempts = session.attempts.filter((a) => a.presentationId === id)

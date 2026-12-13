@@ -4,15 +4,26 @@ import { pilots, type Pilot } from '../../catalog/pilots'
 import { worlds } from '../../catalog/math'
 import { difficulties, difficultyLabels } from '../../domain/education/generator'
 import type { Difficulty } from '../../domain/exercises'
-import { startSession, type Mode, type Session } from '../../domain/education/session'
+import { startSession, transition, type Mode, type Session } from '../../domain/education/session'
 import { Heading, Action } from '../../ui/Controls'
 import { WorldArt } from '../../ui/Scenery'
 import { link, practiceLink, worldLink } from '../routes'
 import { Exercise } from './Exercise'
+import { activeFor, profileGeneration, type Command, type LocalSave } from '../../domain/game/types'
+import { localDay } from '../../domain/game/dates'
+import { wallet } from '../../domain/game/reward-rules'
+import { progress } from '../../infra/progress'
+import { Questy } from '../../ui/Questy'
 import './practice.css'
 
-export function Practice({ pilot }: { pilot: Pilot | undefined }) {
-  if (pilot) return <PracticeActivity pilot={pilot} />
+export function Practice({
+  pilot,
+  save,
+}: {
+  pilot: Pilot | undefined
+  save: LocalSave | undefined
+}) {
+  if (pilot) return <PracticeActivity pilot={pilot} save={save} />
   return (
     <section className="practice">
       <Heading title="Práctica">
@@ -20,6 +31,11 @@ export function Practice({ pilot }: { pilot: Pilot | undefined }) {
           Elige una actividad y aprende a tu ritmo. Puedes usar pistas o resolver por tu cuenta.
         </p>
       </Heading>
+      {save?.state.sessions.some((s) => s.status === 'active') && (
+        <p className="storage-message">
+          Tienes sesiones guardadas. Abre su actividad para continuar.
+        </p>
+      )}
       <ul className="pilot-list">
         {pilots.map((p) => (
           <li key={p.id}>
@@ -38,27 +54,59 @@ export function Practice({ pilot }: { pilot: Pilot | undefined }) {
   )
 }
 
-function PracticeActivity({ pilot }: { pilot: Pilot }) {
-  const [session, setSession] = useState<Session | null>(null)
+function PracticeActivity({ pilot, save }: { pilot: Pilot; save: LocalSave | undefined }) {
+  const [guest, setGuest] = useState<Session | null>(null)
+  const [opened, setOpened] = useState('')
+  const [starting, setStarting] = useState(false)
+  const saved = save && activeFor(save.state, pilot.id)
+  const openedRecord = save?.state.sessions.find(
+    (record) => record.state.settings.id === opened && record.status !== 'abandoned',
+  )
+  const session = save ? openedRecord?.state : guest
+  const commit = async (command: Command) => {
+    if (!save) return
+    setError('')
+    try {
+      return await progress.commit(save.id, command, profileGeneration(save))
+    } catch (e) {
+      setError(
+        e instanceof Error && e.name !== 'QuotaExceededError'
+          ? e.message
+          : 'No pudimos guardar el cambio. El avance confirmado quedó intacto.',
+      )
+    }
+  }
   const [difficulty, setDifficulty] = useState<Difficulty>('beginner')
   const [mode, setMode] = useState<Mode>('practice')
   const [error, setError] = useState('')
   const world = worlds.find((w) => w.id === pilot.worldId)!
-  const begin = () => {
+  const begin = async () => {
+    if (starting) return
+    setStarting(true)
     const id = crypto.randomUUID()
     try {
-      setSession(
-        startSession(pilot, {
-          id,
-          seed: id,
-          difficulty,
-          mode,
-          count: mode === 'assessment' ? 10 : 5,
-        }),
-      )
-      setError('')
+      const state = startSession(pilot, {
+        id,
+        seed: id,
+        difficulty,
+        mode,
+        count: mode === 'assessment' ? 10 : 5,
+      })
+      if (save) {
+        const committed = await commit({
+          type: 'start',
+          activityId: pilot.id,
+          worldId: pilot.worldId,
+          state,
+          day: localDay(),
+        })
+        if (committed && activeFor(committed.state, pilot.id)?.state.settings.id === id)
+          setOpened(id)
+      } else setGuest(state)
     } catch {
       setError('No pudimos preparar la actividad. Intenta iniciar otra vez.')
+    } finally {
+      setStarting(false)
     }
   }
   return (
@@ -74,8 +122,64 @@ function PracticeActivity({ pilot }: { pilot: Pilot }) {
       <Heading title={pilot.title}>
         <p>{pilot.objective}</p>
       </Heading>
+      {error && (
+        <p className="storage-message" role="alert">
+          {error}
+        </p>
+      )}
       {session ? (
-        <Exercise session={session} update={setSession} restart={() => setSession(null)} />
+        <Exercise
+          session={session}
+          award={
+            save
+              ? wallet(
+                  save.state.rewards.filter((event) => event.evidenceId === session.settings.id),
+                )
+              : undefined
+          }
+          onEvent={(event) => {
+            if (save) {
+              void commit({ type: 'step', sessionId: session.settings.id, event, day: localDay() })
+            } else setGuest((prev) => (prev ? transition(prev, event) : prev))
+          }}
+          restart={() => {
+            setGuest(null)
+            setOpened('')
+          }}
+        />
+      ) : saved ? (
+        <div className="panel resume-card">
+          <Questy pose="explain" />
+          <h2>Sesión guardada</h2>
+          <p>
+            Ejercicio {saved.state.index + 1} de {saved.state.queue.length} ·{' '}
+            {saved.state.settings.mode === 'assessment'
+              ? 'Evaluación independiente'
+              : 'Práctica con ayuda'}
+            .
+          </p>
+          <p>Tus respuestas, pistas y recompensas se conservan.</p>
+          <div className="local-actions">
+            <Action onClick={() => setOpened(saved.state.settings.id)}>Continuar sesión</Action>
+            <Action
+              variant="secondary"
+              onClick={() => {
+                if (
+                  window.confirm(
+                    '¿Abandonar esta sesión? Los intentos y recompensas confirmados quedarán en tu historial.',
+                  )
+                )
+                  void commit({
+                    type: 'abandon',
+                    sessionId: saved.state.settings.id,
+                    day: localDay(),
+                  })
+              }}
+            >
+              Abandonar sesión
+            </Action>
+          </div>
+        </div>
       ) : (
         <div className="panel setup">
           <WorldArt id={world.id} />
@@ -102,12 +206,18 @@ function PracticeActivity({ pilot }: { pilot: Pilot }) {
               {mode === 'practice'
                 ? 'Cinco ejercicios con pistas y opción de volver a intentar.'
                 : 'Diez ejercicios, un intento por pregunta. Podrás ver las soluciones al terminar.'}{' '}
-              La sesión se reinicia si recargas o sales.
+              {save
+                ? 'Tu avance confirmado queda guardado.'
+                : 'Sin perfil, la sesión se reinicia si recargas o sales.'}
             </p>
-            {error && <p role="alert">{error}</p>}
-            <Action onClick={begin}>
+            <button
+              className="action primary"
+              type="button"
+              onClick={() => void begin()}
+              disabled={starting}
+            >
               <Pencil aria-hidden size={20} /> Iniciar actividad
-            </Action>
+            </button>
           </div>
         </div>
       )}

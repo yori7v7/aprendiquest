@@ -20,9 +20,15 @@ npm.cmd run test:e2e
 - Playwright conserva 27 casos por motor para recursos locales, teclado, diálogo, rutas, recargas, historial, disponibilidad y créditos. Práctica ahora expone su catálogo. El nombre del autor se verifica en Información y en el pie de página.
 - Ocho casos nuevos por motor comprueban las seis modalidades, reintentos, pulsaciones duplicadas, eventos de ejercicios anteriores, evaluación independiente, foco, recarga y tacto a 320 px.
 - Axe cubre diez combinaciones de vista y ruta, más el diálogo abierto, con etiquetas A y AA hasta WCAG 2.2. La matriz responsive conserva los once anchos de fase 00 y agrega 844 × 390 horizontal. Verifica desbordamiento, separación de texto e ilustración, tamaño táctil, acceso al final de la lista y del contenido y movimiento reducido.
-- Capturas de la interfaz general en Chromium en `test-results/fase-02/interfaz/<ancho>x<alto>/<vista>.png`. En móvil y tableta muestran la ventana y la barra inferior. En escritorio se captura la página completa. Usar `--output test-results/fase-02-verificacion` mantiene las evidencias históricas fuera de la carpeta que Playwright reemplaza. Quedan pendientes lectores de pantalla y pruebas en equipos físicos.
+- Capturas de la interfaz general en Chromium en `test-results/fase-03/interfaz/<ancho>x<alto>/<vista>.png`. En móvil y tableta muestran la ventana y la barra inferior. En escritorio se captura la página completa. Usar `--output test-results/fase-02-verificacion` mantiene las evidencias históricas fuera de la carpeta que Playwright reemplaza. Quedan pendientes lectores de pantalla y pruebas en equipos físicos.
 
 Las evidencias de los pilotos se guardan en `test-results/fase-02/`. Incluyen ejercicio, pista, error, acierto, resumen, selección visual con tacto y evaluación independiente. El índice local de la entrega está en `test-results/fase-02/index.html`. Los PNG quedan fuera del control de versiones.
+
+## Persistencia y gamificación
+
+- Ejecutar `npm.cmd run test:e2e -- --output test-results/fase-03-verificacion --reporter=dot` para conservar las evidencias anteriores. El perfil invitado mantiene el comportamiento temporal y los cinco casos adicionales por motor usan IndexedDB real. Cubren perfiles, ajustes, restauración, versión de esquema, intentos tras recargar y operaciones desde dos pestañas.
+- Las pruebas con fake-indexeddb usan conexiones independientes y fuerzan la reversión de una transacción tras escribir. También verifican migración de v1 a v2, identidad de restauración, rechazo de saldos o historiales manipulados, montos exactos y límites de recompensas. Los 10,000 casos matemáticos se mantienen.
+- Las ocho capturas específicas se guardan en `test-results/fase-03/`. La regresión visual de los pilotos se guarda en `test-results/fase-03/ejercicios/`. Todas quedan fuera de Git.
 
 ## Cobertura al crecer
 

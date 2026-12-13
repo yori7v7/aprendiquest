@@ -1,37 +1,27 @@
-import type { Attempt, TopicProgress } from './learning'
-import type { Reward } from './rewards'
+import type { Command, LocalSave } from './game/types'
 
 export interface Profile {
   id: string
   alias: string
   avatarId: string
-  preferences: { sound: boolean; reduceMotion: boolean; locale: string }
+  preferences: { sound: boolean; reduceMotion: boolean; largeText: boolean; locale: string }
 }
-export interface StudySession {
-  id: string
-  startedAt: string
-  activeSeconds: number
-}
-export interface ProfileSnapshot {
-  schemaVersion: 1
-  revision: number
-  profile: Profile
-  attempts: readonly Attempt[]
-  sessions: readonly StudySession[]
-  completedLessonIds: readonly string[]
-  topics: readonly TopicProgress[]
-  rewards: readonly Reward[]
-}
+
 export interface ProgressRepository {
-  list(): Promise<readonly Profile[]>
-  load(profileId: string): Promise<ProfileSnapshot | undefined>
-  // La escritura es atómica. null significa crear sin sobrescribir.
-  save(snapshot: ProfileSnapshot, expectedRevision: number | null): Promise<void>
-  remove(profileId: string): Promise<void>
+  list(): Promise<readonly LocalSave[]>
+  load(profileId: string): Promise<LocalSave | undefined>
+  // null permite crear. Una revisión exige reemplazar la versión exacta confirmada.
+  save(snapshot: LocalSave, expectedRevision: number | null): Promise<void>
+  remove(profileId: string, expectedRevision: number): Promise<void>
+  edit(profile: Profile, expectedRevision: number): Promise<void>
+  preferences(
+    profileId: string,
+    patch: Partial<Pick<Profile['preferences'], 'largeText' | 'reduceMotion'>>,
+    expectedGeneration?: string,
+  ): Promise<number>
+  commit(profileId: string, command: Command, expectedGeneration?: string): Promise<LocalSave>
 }
 export interface BackupCodec {
-  export(snapshot: ProfileSnapshot): string
-  validateAndMigrate(
-    input: unknown,
-  ): { ok: true; data: ProfileSnapshot } | { ok: false; reason: string }
+  export(snapshot: LocalSave): string
+  validateAndMigrate(input: unknown): { ok: true; data: LocalSave } | { ok: false; reason: string }
 }

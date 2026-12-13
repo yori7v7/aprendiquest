@@ -19,6 +19,8 @@ import {
 } from 'lucide-react'
 import { worlds } from '../catalog/math'
 import { pilotsFor } from '../catalog/pilots'
+import type { LocalSave } from '../domain/game/types'
+import { WorldActivity } from './local/StatusCards'
 import { Heading, Action, Status, InfoCard } from '../ui/Controls'
 import { Questy } from '../ui/Questy'
 import { Objectives } from '../ui/TopicDialog'
@@ -91,7 +93,15 @@ export function Worlds({ list }: { list: boolean }) {
     </>
   )
 }
-export function Detail({ world, list }: { world: World; list: boolean }) {
+export function Detail({
+  world,
+  list,
+  save,
+}: {
+  world: World
+  list: boolean
+  save: LocalSave | undefined
+}) {
   const index = worlds.indexOf(world)
   const activities = pilotsFor(world.id)
   const prev = worlds[index - 1]
@@ -136,6 +146,7 @@ export function Detail({ world, list }: { world: World; list: boolean }) {
                   {activity.title}
                   <ArrowRight aria-hidden size={18} />
                 </a>
+                <WorldActivity save={save} activityId={activity.id} />
               </li>
             ))}
           </ul>

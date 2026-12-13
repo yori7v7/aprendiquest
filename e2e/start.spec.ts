@@ -60,8 +60,10 @@ test('navega por cada sección, carga directa, recarga y recuperación', async (
     await expect(page.locator('main')).not.toContainText(
       /\d+\s*(XP|monedas|estrellas|días de racha)/i,
     )
-    if (['logros', 'perfil'].includes(key))
-      await expect(page.getByText('En preparación', { exact: true })).toBeVisible()
+    if (key === 'logros')
+      await expect(page.getByRole('heading', { name: 'Álbum de logros' })).toBeVisible()
+    if (key === 'perfil')
+      await expect(page.getByRole('button', { name: 'Crear perfil' })).toBeVisible()
   }
   await page.goto('./#/mundos/perdido')
   await expect(page.getByText('No encontramos ese camino')).toBeVisible()

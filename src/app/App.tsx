@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
 import { Navigation } from './Navigation'
 import { Home } from './Home'
 import { Worlds, Detail } from './Worlds'
@@ -7,6 +7,13 @@ import { authorName } from './credits'
 import { Practice } from './practice/Practice'
 import { Container } from '../ui/Controls'
 import { resolve } from './routes'
+import { useProfiles } from './local/useProfiles'
+import { ProfilePage } from './local/ProfilePage'
+import { AwardsPage } from './local/AwardsPage'
+import { HomeProfile } from './local/StatusCards'
+import { usePreferences } from './local/usePreferences'
+import { profileGeneration } from '../domain/game/types'
+import './local/local.css'
 
 function subscribe(notify: () => void) {
   window.addEventListener('hashchange', notify)
@@ -19,7 +26,9 @@ export function App() {
   const route = resolve(hash)
   const main = useRef<HTMLElement>(null)
   const previous = useRef(hash)
-  const [prefs, change] = useState({ reduce: false, large: false })
+  const profiles = useProfiles()
+  const active = profiles.active
+  const { prefs, change, saving, error: prefsError } = usePreferences(active)
   useLayoutEffect(() => {
     document.title = route.title + ' · AprendiQuest'
     if (previous.current !== hash) {
@@ -35,18 +44,44 @@ export function App() {
         <Navigation page={route.page} />
         <main key={hash} ref={main} tabIndex={-1} aria-label={route.title}>
           <Container>
+            {profiles.error && (
+              <p className="storage-message" role="alert">
+                {profiles.error}
+              </p>
+            )}
+            {saving && route.page === 'configuracion' && <p role="status">Guardando ajustes…</p>}
+            {prefsError && route.page === 'configuracion' && (
+              <p className="storage-message" role="alert">
+                {prefsError}
+              </p>
+            )}
             {route.page === 'inicio' ? (
-              <Home />
+              <>
+                <Home />
+                <HomeProfile save={active} />
+              </>
             ) : route.page === 'mundos' ? (
               route.world ? (
-                <Detail world={route.world} list={!!route.list} />
+                <Detail world={route.world} list={!!route.list} save={active} />
               ) : (
                 <Worlds list={!!route.list} />
               )
             ) : route.page === 'practica' ? (
-              <Practice pilot={route.pilot} />
+              profiles.ready ? (
+                <Practice
+                  key={active ? profileGeneration(active) : 'invitado'}
+                  pilot={route.pilot}
+                  save={active}
+                />
+              ) : (
+                <p role="status">Buscando tu avance…</p>
+              )
+            ) : route.page === 'perfil' ? (
+              <ProfilePage profiles={profiles} />
+            ) : route.page === 'logros' ? (
+              <AwardsPage key={active ? profileGeneration(active) : 'invitado'} save={active} />
             ) : (
-              <OtherPages page={route.page} prefs={prefs} change={change} />
+              <OtherPages page={route.page} prefs={prefs} change={change} profiles={profiles} />
             )}
           </Container>
         </main>

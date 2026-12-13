@@ -3,18 +3,10 @@ import { Questy, type Pose } from '../ui/Questy'
 import { Action, Heading, InfoCard, Status } from '../ui/Controls'
 import { link, pages } from './routes'
 import { authorName } from './credits'
+import { BackupPanel } from './local/BackupPanel'
+import type { Profiles } from './local/useProfiles'
 
 const details = {
-  logros: {
-    pose: 'cheer',
-    title: 'Logros',
-    text: 'Aquí podrás ver lo que has aprendido y celebrar tus esfuerzos. El álbum aún está en preparación.',
-  },
-  perfil: {
-    pose: 'neutral',
-    title: 'Perfil',
-    text: 'Más adelante podrás elegir un apodo y un avatar. Hoy puedes explorar sin crear una cuenta ni compartir datos.',
-  },
   missing: {
     pose: 'support',
     title: 'No encontramos ese camino',
@@ -53,16 +45,22 @@ export function OtherPages({
   page,
   prefs,
   change,
+  profiles,
 }: {
   page: keyof typeof details | 'informacion' | 'configuracion'
   prefs: Preferences
-  change: (value: Preferences) => void
+  change: (value: Partial<Preferences>) => void
+  profiles: Profiles
 }) {
   if (page === 'configuracion')
     return (
       <div className="reading">
         <Heading title={pages[page]}>
-          <p>Estos ajustes duran hasta que recargues o cierres la página.</p>
+          <p>
+            {profiles.active
+              ? 'Tus ajustes se guardan en este perfil.'
+              : 'Sin perfil, estos ajustes duran hasta que recargues o cierres la página.'}
+          </p>
         </Heading>
         <InfoCard title="Lectura y movimiento">
           <label className="setting">
@@ -70,7 +68,7 @@ export function OtherPages({
             <input
               type="checkbox"
               checked={prefs.large}
-              onChange={(e) => change({ ...prefs, large: e.target.checked })}
+              onChange={(e) => change({ large: e.target.checked })}
             />
           </label>
           <label className="setting">
@@ -78,11 +76,12 @@ export function OtherPages({
             <input
               type="checkbox"
               checked={prefs.reduce}
-              onChange={(e) => change({ ...prefs, reduce: e.target.checked })}
+              onChange={(e) => change({ reduce: e.target.checked })}
             />
           </label>
           <p>Si tu dispositivo ya reduce el movimiento, respetamos esa opción en todo momento.</p>
         </InfoCard>
+        <BackupPanel profiles={profiles} />
         <div className="tip">
           <Questy pose="rest" />
           <p>Puedes hacer una pausa cuando quieras. ¡Explora a tu ritmo!</p>
@@ -113,8 +112,9 @@ export function OtherPages({
         </InfoCard>
         <InfoCard title="Tu privacidad">
           <p>
-            Puedes explorar sin registrarte. Los intentos solo duran durante la sesión. No tiene
-            anuncios ni compras.
+            Puedes explorar sin registrarte. Con un perfil, tu avance se guarda solo en este
+            dispositivo. Los accesorios se compran con monedas virtuales que ganas al aprender. La
+            aplicación no tiene anuncios ni compras con dinero real.
           </p>
         </InfoCard>
       </div>

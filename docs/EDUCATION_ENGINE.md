@@ -15,7 +15,7 @@ La cola descarta huellas repetidas de tipo y operandos. Para opción múltiple d
 
 Cada presentación tiene el ID de sesión y un índice. Toda acción debe coincidir con esa presentación y con la revisión actual. Una segunda pulsación con la misma revisión y cualquier evento de un ejercicio anterior se ignoran. El reducer mantiene intentos en memoria con la clave del ejercicio, objetivo, dificultad, modalidad, respuesta, resultado, número de envío, pistas acumuladas y marca temporal. Cuenta un acierto inicial únicamente en el primer envío válido. La evaluación no muestra pistas, corrección ni solución hasta el resumen y admite un envío válido por presentación. Los formatos vacíos, incompletos o inválidos pueden corregirse sin contabilizar un intento matemático.
 
-El guardado y el cálculo de evidencias entre sesiones quedan para fases posteriores. Este código corre en el navegador y puede inspeccionarse o modificarse desde las herramientas de desarrollo. La integridad protege el flujo normal de la interfaz. No se mide tiempo efectivo en esta versión porque tiempo transcurrido y tiempo de trabajo no equivalen.
+Con un perfil, los intentos confirmados se guardan mediante el [repositorio local](LOCAL_PROGRESS.md). La acreditación definitiva de dominio queda para fases posteriores. Este código corre en el navegador y puede inspeccionarse o modificarse desde las herramientas de desarrollo. La integridad protege el flujo normal de la interfaz. No se mide tiempo efectivo en esta versión porque tiempo transcurrido y tiempo de trabajo no equivalen.
 
 ## Modalidades y formatos
 
@@ -37,4 +37,4 @@ En los campos escritos se eliminan solo espacios exteriores y espacios junto a l
 3. Para Matemáticas de cuarto, registra la actividad y su mundo en `src/catalog/pilots/index.ts`. Prueba las cinco dificultades, la reproducción y al menos 1,000 semillas con un oráculo independiente. Confirma que haya diversidad suficiente para una evaluación de diez.
 4. Para otra materia, define otro catálogo de objetivos y actividades. Conserva la clave, la fuente de azar y el ciclo. Reutiliza modalidades compatibles, como opción múltiple y verdadero o falso. Si hace falta otra representación, extiende el discriminante de respuesta y añade su evaluador, presentación accesible y pruebas antes de registrarla.
 
-La fase 02 ofrece pilotos y validación exacta. Dominio, adaptación, persistencia, recompensas y cronometraje de estudio quedan fuera de esta entrega.
+La fase 03 conecta los pilotos con [perfiles, sesiones guardadas y recompensas](LOCAL_PROGRESS.md). La evaluación definitiva de dominio, la adaptación y el cronometraje quedan para fases posteriores.
