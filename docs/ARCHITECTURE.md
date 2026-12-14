@@ -41,3 +41,7 @@ La biblioteca se abre por `#/ayuda`. La navegación directa comprueba la sesión
 `domain/adaptive/` separa proyección de evidencias, grafo, muestreo diagnóstico, umbrales, dificultad, dominio, planificación temporal y selección de ruta. Las reglas reciben datos y un reloj, sin depender de React ni IndexedDB. `catalog/learning.ts` traduce objetivos, relaciones y muestras de Matemáticas a esos contratos reutilizables. La plataforma conserva el catálogo de cuarto y no activa grados adicionales.
 
 `domain/game/learning-state.ts` confirma acciones por perfil, y la misma transacción IndexedDB conserva la revisión de cada sesión. El códec admite respaldos v1 y v2. Práctica, progreso educativo de los mundos, diagnóstico y ruta usan las vistas cargadas bajo demanda y las ayudas quedan protegidas por el estado de la evaluación. [Reglas y límites](ADAPTIVE_LEARNING.md)
+
+## Panel de acompañamiento
+
+`#/tutores` se abre desde Perfil y carga la vista bajo demanda. La proyección de `domain/adaptive/companion.ts` se calcula con el perfil activo y un reloj inyectado. Reutiliza las evidencias canónicas, los informes por objetivo, la cobertura de grado y la ruta personalizada. El panel consulta el modelo existente y enlaza a Perfil y Configuración para cambios de perfil, eliminación, preferencias y respaldos. IndexedDB v2 y la lectura de respaldos v1 y v2 conservan su esquema.

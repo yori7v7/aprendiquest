@@ -33,6 +33,9 @@ const PersonalRoute = lazy(() =>
 const LearningWorlds = lazy(() =>
   import('./learning/Views').then(({ LearningWorlds }) => ({ default: LearningWorlds })),
 )
+const Companion = lazy(() =>
+  import('./learning/Companion').then(({ Companion }) => ({ default: Companion })),
+)
 const DiagnosisView = lazy(() =>
   import('./learning/DiagnosisView').then(({ DiagnosisView }) => ({ default: DiagnosisView })),
 )
@@ -77,7 +80,9 @@ export function App() {
           page={
             route.page === 'ayuda' || route.page === 'ruta' || route.page === 'diagnostico'
               ? 'practica'
-              : route.page
+              : route.page === 'tutores'
+                ? 'perfil'
+                : route.page
           }
         />
         <main key={hash} ref={main} tabIndex={-1} aria-label={route.title}>
@@ -137,6 +142,12 @@ export function App() {
                     guestAssessment={guestAssessment}
                     setGuestAssessment={setGuestAssessment}
                   />
+                ) : (
+                  <p role="status">Buscando tu avance…</p>
+                )
+              ) : route.page === 'tutores' ? (
+                profiles.ready ? (
+                  <Companion save={active} assessment={!!assessmentId} />
                 ) : (
                   <p role="status">Buscando tu avance…</p>
                 )

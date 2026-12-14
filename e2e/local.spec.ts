@@ -172,6 +172,8 @@ test('dos pestañas confirman solo un resultado y una compra, y conservan equipa
   context,
   browserName,
 }) => {
+  // Este recorrido usa dos pestañas y completa una sesión antes de verificar la compra.
+  test.setTimeout(60_000)
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(route('perfil'))
   await create(page, 'Cometa')

@@ -1,0 +1,85 @@
+.companion-filter,
+.companion-metrics,
+.companion-worlds {
+  display: grid;
+  gap: 0.75rem;
+}
+.companion-filter {
+  align-items: end;
+}
+.companion-filter select {
+  display: block;
+  min-height: 44px;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+.companion-metrics {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  margin-block: 1rem;
+}
+.companion-metrics div,
+.companion-worlds li {
+  background: var(--soft);
+  border-radius: 1rem;
+  padding: 0.75rem;
+}
+.companion-metrics dd {
+  margin: 0;
+  font-size: 1.35em;
+  font-weight: 900;
+}
+.companion-metrics .companion-detail {
+  font-size: 1em;
+  font-weight: 600;
+}
+.companion-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.companion summary {
+  min-height: 44px;
+  padding-block: 0.6rem;
+  color: var(--link);
+  cursor: pointer;
+}
+.companion-worlds {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  margin-top: 1rem;
+}
+.companion-worlds h3 {
+  margin-bottom: 0.4rem;
+}
+.companion-worlds progress {
+  display: block;
+  width: 100%;
+  appearance: none;
+  border: 0;
+  height: 0.55rem;
+  background: white;
+  border-radius: var(--round);
+  overflow: hidden;
+  margin-block: 0.25rem;
+}
+.companion-worlds progress::-webkit-progress-bar {
+  background: white;
+}
+.companion-worlds progress::-webkit-progress-value {
+  background: var(--primary);
+}
+.companion-worlds progress::-moz-progress-bar {
+  background: var(--primary);
+}
+@media (min-width: 22rem) and (max-width: 45.99rem) {
+  .companion-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 46rem) {
+  .companion-filter {
+    grid-template-columns: 1fr minmax(15rem, 22rem);
+  }
+}

@@ -12,7 +12,7 @@ export const pages = {
   informacion: 'Información',
 }
 export type Page = keyof typeof pages
-export type LearningPage = 'ruta' | 'diagnostico'
+export type LearningPage = 'ruta' | 'diagnostico' | 'tutores'
 export type Route = {
   page: Page | LearningPage | 'missing'
   title: string
@@ -33,6 +33,7 @@ export function resolve(hash: string): Route {
   if (!hash || hash === '#' || hash === '#/') return { page: 'inicio', title: pages.inicio }
   if (hash === link('ruta')) return { page: 'ruta', title: 'Mi ruta de aprendizaje' }
   if (hash === link('diagnostico')) return { page: 'diagnostico', title: 'Misión diagnóstica' }
+  if (hash === link('tutores')) return { page: 'tutores', title: 'Acompañamiento' }
   const review = hash.endsWith('?modo=repaso')
   const target = review ? hash.slice(0, -'?modo=repaso'.length) : hash
   const list = hash.endsWith('?vista=lista')

@@ -55,6 +55,7 @@ export function personalizedRoute(
   graph: ObjectiveGraph,
   reports: ReportMap,
   day: string,
+  world?: string,
 ) {
   const { learning } = save.state
   const latest = learning?.diagnoses.filter((item) => item.finished).at(-1)
@@ -129,12 +130,14 @@ export function personalizedRoute(
     'practice',
   ]
   const interest = learning?.world
-  const sorted = result.sort(
-    (a, b) =>
-      order.indexOf(a.kind) - order.indexOf(b.kind) ||
-      Number(b.objective.world === interest) - Number(a.objective.world === interest) ||
-      (lastByWorld.get(a.objective.world) ?? -1) - (lastByWorld.get(b.objective.world) ?? -1),
-  )
+  const sorted = result
+    .filter((candidate) => !world || candidate.objective.world === world)
+    .sort(
+      (a, b) =>
+        order.indexOf(a.kind) - order.indexOf(b.kind) ||
+        Number(b.objective.world === interest) - Number(a.objective.world === interest) ||
+        (lastByWorld.get(a.objective.world) ?? -1) - (lastByWorld.get(b.objective.world) ?? -1),
+    )
   const choices: Recommendation[] = []
   function add(candidates: readonly Recommendation[], limit: number) {
     for (const candidate of candidates) {

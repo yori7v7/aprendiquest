@@ -104,6 +104,9 @@ export function ProfilePage({ profiles }: { profiles: Profiles }) {
     <section className="local-page">
       <Heading title="Perfil">
         <p>Tu aventura se guarda en este dispositivo.</p>
+        <Action href={link('tutores')} variant="secondary">
+          Panel de acompañamiento
+        </Action>
       </Heading>
       {!ready ? (
         <p role="status">Abriendo perfiles…</p>
