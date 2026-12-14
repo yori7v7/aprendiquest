@@ -2,10 +2,13 @@ import type { Choice, ExerciseKey, Feedback } from '../exercises'
 import type { NumberFormat, Rational } from '../math/exact'
 import { equivalent, parse } from '../math/exact'
 
+import type { Model } from './models'
+
 export interface Field {
   label: string
   format: NumberFormat
   expected: Rational
+  cue?: string
   differentFrom?: readonly [number, number]
 }
 export interface Option extends Choice<string> {
@@ -15,8 +18,14 @@ export interface Option extends Choice<string> {
 export type ResponseSpec =
   | { kind: 'choice'; options: readonly Option[]; correctId: string }
   | { kind: 'boolean'; expected: boolean }
-  | { kind: 'number' | 'fraction'; fields: readonly Field[] }
-  | { kind: 'order'; items: readonly Option[]; expected: readonly string[] }
+  | { kind: 'line'; marks: readonly number[]; expected: number }
+  | {
+      kind: 'match'
+      rows: readonly { label: string; expected: string }[]
+      options: readonly Option[]
+    }
+  | { kind: 'number' | 'fraction' | 'procedure'; fields: readonly Field[] }
+  | { kind: 'order'; items: readonly Option[]; expected: readonly string[]; descending?: true }
   | { kind: 'visual'; parts: number; target: number }
 
 export interface Misconception {
@@ -29,11 +38,13 @@ export interface Question {
   objectiveId: string
   prompt: string
   fingerprint: string
+  rewardScope?: string
   operands: readonly number[]
   hints: readonly string[]
   solution: readonly string[]
   answerLabel: string
   response: ResponseSpec
+  model?: Model
   misconceptions?: readonly Misconception[]
 }
 export type Outcome =
@@ -81,6 +92,29 @@ export function evaluate(question: Question, answer: unknown): Outcome {
           })
         : invalid
     }
+    case 'line':
+      return typeof answer === 'string' && spec.marks.some((_, i) => answer === String(i))
+        ? feedback(question, answer === String(spec.expected), {
+            message: 'Prueba contar los saltos desde una marca que ya conoces.',
+          })
+        : invalid
+    case 'match':
+      if (
+        !Array.isArray(answer) ||
+        answer.length !== spec.rows.length ||
+        answer.some((value) => value !== '' && !spec.options.some((option) => option.id === value))
+      )
+        return invalid
+      if (answer.includes('')) return incomplete
+      if (new Set(answer).size !== answer.length)
+        return { status: 'invalid', message: 'Usa cada opción una sola vez.' }
+      return feedback(
+        question,
+        spec.rows.every((row, i) => row.expected === answer[i]),
+        {
+          message: 'Calcula el valor de cada representación y busca el mismo total.',
+        },
+      )
     case 'order':
       if (
         !Array.isArray(answer) ||
@@ -104,6 +138,7 @@ export function evaluate(question: Question, answer: unknown): Outcome {
         return invalid
       return answer.length === 0 ? incomplete : feedback(question, answer.length === spec.target)
     case 'number':
+    case 'procedure':
     case 'fraction': {
       if (!Array.isArray(answer) || answer.length !== spec.fields.length) return invalid
       const parsed = spec.fields.map((field, i) => parse(answer[i], field.format))
@@ -144,6 +179,17 @@ export function evaluate(question: Question, answer: unknown): Outcome {
               },
         )
       }
+      if (spec.kind === 'procedure') {
+        const wrong = spec.fields.findIndex((field, i) => {
+          const value = parsed[i]
+          return value?.kind !== 'valid' || !equivalent(field.expected, value.value)
+        })
+        const field = spec.fields[wrong]!
+        return feedback(question, false, {
+          id: 'procedure-' + (wrong + 1),
+          message: 'Revisa «' + field.label + '». ' + (field.cue ?? ''),
+        })
+      }
       const match = question.misconceptions?.find(
         (m) =>
           m.values.length === parsed.length &&
@@ -166,8 +212,8 @@ export function verifyQuestion(question: Question) {
     !question.hints.length
   )
     throw new Error('Ejercicio incompleto')
-  if (spec.kind === 'choice' || spec.kind === 'order') {
-    const items = spec.kind === 'choice' ? spec.options : spec.items
+  if (spec.kind === 'choice' || spec.kind === 'order' || spec.kind === 'match') {
+    const items = spec.kind === 'order' ? spec.items : spec.options
     if (
       new Set(items.map((x) => x.id)).size !== items.length ||
       new Set(items.map((x) => x.value)).size !== items.length ||
@@ -184,6 +230,18 @@ export function verifyQuestion(question: Question) {
       spec.target >= spec.parts)
   )
     throw new Error('Representación inválida')
+  if (
+    spec.kind === 'line' &&
+    (spec.marks.length < 2 ||
+      spec.marks.some((n, i) => !Number.isSafeInteger(n) || (i > 0 && n <= spec.marks[i - 1]!)))
+  )
+    throw new Error('Marcas inválidas')
+  if (
+    spec.kind === 'match' &&
+    (spec.rows.length !== spec.options.length ||
+      new Set(spec.rows.map((row) => row.label)).size !== spec.rows.length)
+  )
+    throw new Error('Parejas inválidas')
   const sample = solutionResponse(question)
   if (evaluate(question, sample).status !== 'correct') throw new Error('Solución generada inválida')
 }
@@ -195,11 +253,16 @@ export function solutionResponse(question: Question): unknown {
       return spec.expected
     case 'choice':
       return spec.correctId
+    case 'line':
+      return String(spec.expected)
+    case 'match':
+      return spec.rows.map((row) => row.expected)
     case 'order':
       return spec.expected
     case 'visual':
       return Array.from({ length: spec.target }, (_, i) => i)
     case 'number':
+    case 'procedure':
     case 'fraction':
       return spec.fields.map(({ format, expected, differentFrom }) => {
         if (format === 'natural')

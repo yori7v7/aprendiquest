@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest'
+import { activityFor } from '../catalog/activities'
 import { sum } from '../catalog/pilots/arithmetic'
 import { startSession, current } from '../domain/education/session'
 import { solutionResponse } from '../domain/education/question'
@@ -68,4 +69,35 @@ it('rechaza tamaño, versión, cantidades, falsificación de la sesión y evento
   ).toBe(false)
   source.history[0].state.queue[0].question.response.fields[0].expected.denominator.$aqBigInt = '0'
   expect(backup.validateAndMigrate(JSON.stringify(source)).ok).toBe(false)
+})
+
+it('recupera un respaldo v1 mixto con el piloto anterior y una división nueva', () => {
+  const previous = saved()
+  const lesson = activityFor('div-written')!
+  const state = startSession(lesson, {
+    id: 'nueva',
+    seed: 'cocientes',
+    mode: 'assessment',
+    difficulty: 'hard',
+    count: 10,
+  })
+  const started = applyCommand(previous, {
+    type: 'start',
+    activityId: lesson.id,
+    worldId: lesson.worldId,
+    day,
+    state,
+  })
+  const event = {
+    type: 'submit',
+    presentationId: current(state).id,
+    revision: 0,
+    at: day + 'T12:00:00.000Z',
+    response: solutionResponse(current(state).question),
+  } as const
+  const recorded = applyCommand(started, { type: 'step', sessionId: 'nueva', day, event })
+  const duplicated = applyCommand(recorded, { type: 'step', sessionId: 'nueva', day, event })
+  expect(duplicated).toBe(recorded)
+  expect(recorded.state.sessions).toHaveLength(2)
+  expect(backup.validateAndMigrate(backup.export(recorded))).toEqual({ ok: true, data: recorded })
 })

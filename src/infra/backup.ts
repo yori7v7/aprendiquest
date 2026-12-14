@@ -1,4 +1,4 @@
-import { pilots } from '../catalog/pilots'
+import { activityFor } from '../catalog/activities'
 import { difficulties } from '../domain/education/generator'
 import { startSession, type SessionEvent, type SessionSettings } from '../domain/education/session'
 import { applyCommand } from '../domain/game/apply'
@@ -115,8 +115,8 @@ function readEvent(raw: unknown, sessionId: string): SessionEvent {
 }
 
 function readStart(input: Record<string, unknown>, day: string): Command {
-  const pilot = pilots.find((p) => p.id === input.activityId && p.worldId === input.worldId)
-  if (!pilot) throw new Error('Actividad o mundo desconocido.')
+  const pilot = typeof input.activityId === 'string' ? activityFor(input.activityId) : undefined
+  if (!pilot || pilot.worldId !== input.worldId) throw new Error('Actividad o mundo desconocido.')
   const settings = record(record(input.state).settings)
   if (
     !isId(settings.id) ||

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { activityFor } from '../../catalog/activities'
 import { product, sum } from '../../catalog/pilots/arithmetic'
 import { visual } from '../../catalog/pilots/fractions'
 import { startSession, current, type Mode, type SessionEvent } from '../education/session'
@@ -162,4 +163,58 @@ describe('recompensas y constancia', () => {
       'brujula',
     )
   })
+})
+
+it('comparte cupo y evidencia de factores conmutados entre las tablas individuales', () => {
+  let save = freshSave({
+    id: 'cometa',
+    alias: 'Cometa',
+    avatarId: 'questy',
+    preferences: defaultPreferences,
+  })
+  for (const [index, table] of [3, 5, 7].entries()) {
+    const id = 'tabla-' + table
+    const activity = activityFor('mul-table-' + table)!
+    const state = startSession(activity, {
+      id,
+      seed: id,
+      mode: 'assessment',
+      difficulty: 'master',
+      count: 10,
+    })
+    const day = '2026-12-13'
+    save = applyCommand(save, {
+      type: 'start',
+      activityId: activity.id,
+      worldId: activity.worldId,
+      state,
+      day,
+    })
+    // 3 × 5 y 5 × 3 comparten huella. La tercera tabla tampoco abre otro cupo.
+    const target = index === 0 ? 5 : index === 1 ? 3 : 2
+    for (const presentation of state.queue) {
+      const live = save.state.sessions.find((row) => row.state.settings.id === id)!.state
+      const correct = presentation.question.operands[1] === target
+      const step = {
+        presentationId: presentation.id,
+        revision: live.revision,
+        type: 'submit',
+        at: day + 'T12:00:00.000Z',
+        response: correct ? solutionResponse(presentation.question) : ['0'],
+      } as const
+      save = applyCommand(save, { type: 'step', sessionId: id, day, event: step })
+      if (correct) break
+      const updated = save.state.sessions.find((row) => row.state.settings.id === id)!.state
+      save = applyCommand(save, {
+        type: 'step',
+        sessionId: id,
+        day,
+        event: { presentationId: presentation.id, revision: updated.revision, type: 'next' },
+      })
+    }
+  }
+  const ledger = save.state.rewards
+  expect(ledger.filter((event) => event.kind === 'eligibility')).toHaveLength(2)
+  expect(ledger.filter((event) => event.kind === 'xp')).toHaveLength(1)
+  expect(ledger.find((event) => event.kind === 'xp')?.amount).toBe(10)
 })

@@ -5,6 +5,7 @@ import { difficultyLabels } from '../../domain/education/generator'
 import { Action, Progress } from '../../ui/Controls'
 import { Questy } from '../../ui/Questy'
 import { AnswerInput, initialDraft, type Draft } from './AnswerInput'
+import { MathModel } from './MathModel'
 import { link } from '../routes'
 
 type Props = {
@@ -58,6 +59,7 @@ function QuestionStep({ session, onEvent }: Pick<Props, 'session' | 'onEvent'>) 
             : 'Ejercicio ' + (session.index + 1) + ' de ' + session.queue.length}
         </h2>
         <p className="prompt">{question.prompt}</p>
+        {question.model && question.model.kind !== 'line' && <MathModel model={question.model} />}
         {stage === 'answer' ? (
           <>
             <form

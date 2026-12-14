@@ -1,12 +1,13 @@
 import { expect, it } from 'vitest'
 import { worlds, course } from './math'
+import { unitsFor } from './lessons'
 
 it('incluye doce destinos informativos con identidad estable y sin actividades simuladas', () => {
   expect(worlds).toHaveLength(12)
   expect(new Set(worlds.map((w) => w.id)).size).toBe(worlds.length)
   for (const w of worlds) {
     expect(w.id).toMatch(/^[a-z]+$/)
-    expect(w.availability).toBe('planned')
+    expect(w.availability).toBe(unitsFor(w.id).size ? 'available' : 'planned')
     expect(w.objectives.length).toBeGreaterThan(0)
     expect(w.description).toBeTruthy()
     expect(w.clue).toBeTruthy()

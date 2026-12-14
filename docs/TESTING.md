@@ -28,7 +28,14 @@ Las evidencias de los pilotos se guardan en `test-results/fase-02/`. Incluyen ej
 
 - Ejecutar `npm.cmd run test:e2e -- --output test-results/fase-03-verificacion --reporter=dot` para conservar las evidencias anteriores. El perfil invitado mantiene el comportamiento temporal y los cinco casos adicionales por motor usan IndexedDB real. Cubren perfiles, ajustes, restauración, versión de esquema, intentos tras recargar y operaciones desde dos pestañas.
 - Las pruebas con fake-indexeddb usan conexiones independientes y fuerzan la reversión de una transacción tras escribir. También verifican migración de v1 a v2, identidad de restauración, rechazo de saldos o historiales manipulados, montos exactos y límites de recompensas. Los 10,000 casos matemáticos se mantienen.
-- Las ocho capturas específicas se guardan en `test-results/fase-03/`. La regresión visual de los pilotos se guarda en `test-results/fase-03/ejercicios/`. Todas quedan fuera de Git.
+- Las capturas históricas se conservan en `test-results/fase-03/`. Al repetir la suite actual, las nuevas capturas quedan en `test-results/fase-04/`, sin reemplazar las de fase 03. Todas quedan fuera de Git.
+
+## Números y aritmética
+
+- Se mantienen los 54 casos Vitest previos, los 40 recorridos Playwright por motor y los 10,000 casos matemáticos de pilotos. Las aserciones de disponibilidad se actualizaron de doce mundos en preparación a cinco con lecciones y siete en preparación. Las demás comprobaciones conservan su cobertura.
+- Una prueba de propiedades por cada una de las 68 lecciones recorre 200 semillas por dificultad, para **68,000 casos nuevos** con oráculos de naturales, aritmética aditiva, multiplicación y división. Se añaden verificaciones de límites, emparejamiento, procedimientos y distribución de opciones. Los 50 recorridos de prueba de las diez tablas comprueban 500 preguntas configuradas; las muestras de sesiones y casos límite no se suman al conteo principal.
+- Se comprueba la recuperación de un respaldo v1 mixto con un piloto previo y una actividad nueva, la identidad de factores conmutados y el cupo compartido entre las tablas. En navegador se verifica la reanudación de una evaluación con el intento anterior registrado y el total exacto de recompensas.
+- Ejecutar `npm.cmd run test:e2e -- --output test-results/fase-04-verificacion --reporter=dot` con un build reciente. Se incluyen las 68 rutas en los cinco mundos, procedimientos escritos, ejemplos, teclado, tacto a 320 px, contraste con Axe, movimiento reducido, recursos locales y la matriz responsive existente. Las capturas representativas están en `test-results/fase-04/aritmetica/` y pueden abrirse desde `test-results/fase-04/index.html`. La evidencia de los recorridos anteriores queda bajo `interfaz/`, `pilotos/` y `perfiles/`.
 
 ## Cobertura al crecer
 

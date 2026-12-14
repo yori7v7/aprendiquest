@@ -20,6 +20,7 @@ import {
 import { worlds } from '../catalog/math'
 import { pilotsFor } from '../catalog/pilots'
 import type { LocalSave } from '../domain/game/types'
+import { WorldLessons } from './practice/LessonGuide'
 import { WorldActivity } from './local/StatusCards'
 import { Heading, Action, Status, InfoCard } from '../ui/Controls'
 import { Questy } from '../ui/Questy'
@@ -70,7 +71,9 @@ export function Worlds({ list }: { list: boolean }) {
     <>
       <div className="catalog-head">
         <Heading title="Explora los mundos">
-          <p>Elige un mundo para conocer sus temas. Algunos ya tienen actividades iniciales.</p>
+          <p>
+            Elige un mundo para conocer sus temas. Descubre las lecciones de números y aritmética.
+          </p>
         </Heading>
         <div className="toggle" role="group" aria-label="Vista de mundos">
           <a href={link('mundos')} aria-current={!list ? 'page' : undefined}>
@@ -136,9 +139,14 @@ export function Detail({
           </div>
         </aside>
       </div>
+      <WorldLessons worldId={world.id} save={save} />
       {activities.length > 0 ? (
         <InfoCard title="Actividades iniciales">
-          <p>Prueba estas actividades mientras seguimos preparando el resto del mundo.</p>
+          <p>
+            {world.availability === 'available'
+              ? 'Retoma las actividades rápidas de este mundo.'
+              : 'Prueba estas actividades mientras seguimos preparando el resto del mundo.'}
+          </p>
           <ul>
             {activities.map((activity) => (
               <li key={activity.id}>

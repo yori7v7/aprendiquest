@@ -38,3 +38,12 @@ En los campos escritos se eliminan solo espacios exteriores y espacios junto a l
 4. Para otra materia, define otro catálogo de objetivos y actividades. Conserva la clave, la fuente de azar y el ciclo. Reutiliza modalidades compatibles, como opción múltiple y verdadero o falso. Si hace falta otra representación, extiende el discriminante de respuesta y añade su evaluador, presentación accesible y pruebas antes de registrarla.
 
 La fase 03 conecta los pilotos con [perfiles, sesiones guardadas y recompensas](LOCAL_PROGRESS.md). La evaluación definitiva de dominio, la adaptación y el cronometraje quedan para fases posteriores.
+
+## Añadir una lección de aritmética
+
+1. Elegir la unidad, el propósito pedagógico, la clave PDA y los prerrequisitos en `src/catalog/lessons/`. Añadir un ID de lección y versión estables. Registrar la fuente y la interpretación de límites en [currículo](CURRICULUM.md).
+2. Construir los casos con `context.random` y la configuración de los cinco niveles. Usar las utilidades de `domain/math/` para cálculos exactos y validar la respuesta en el motor. La versión de cada generador publicado debe conservar su resultado para una semilla; ante un cambio incompatible, incorporar una nueva versión de forma expresa y conservar la reproducción o gestionar la incompatibilidad.
+3. Mantener al menos diez preguntas distintas por nivel. Añadir pistas graduales y una explicación calculada con los mismos operandos. Probablemente baste una modalidad existente. `procedure` comprueba campos intermedios y finales, `line` índices válidos de marcas y `match` una correspondencia uno a uno. Todos se operan con teclado o tacto.
+4. Añadir un oráculo independiente, límites y casos extremos. Probar la ruta de práctica y su recuperación si cambia un contrato. El registro compartido sirve para navegación y respaldo; las actividades referenciadas por un historial deben seguir accesibles.
+
+En fase 04, la procedencia de los casos permanece en `Question.operands`. La huella puede usar operandos canónicos distintos de los presentados. Las tablas usan los factores ordenados para que, por ejemplo, 3 × 5 y 5 × 3 compartan evidencia cuando aparecen en variantes de esa lección.

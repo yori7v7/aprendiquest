@@ -54,7 +54,7 @@ export const worlds = [
     title: 'Reino de los números',
     description: 'Recorre las torres del reino y descubre cuánto vale cada cifra.',
     clue: 'En la torre 12 345, el 2 vale dos mil. ¿Qué pasa si lo cambias de lugar?',
-    availability: 'planned',
+    availability: 'available',
     objectives: [
       goal('read-natural', 'Leer y ordenar números de hasta cinco cifras.', 'N1'),
       goal('place', 'Descubrir patrones al contar hacia adelante y hacia atrás.', 'N1'),
@@ -67,7 +67,7 @@ export const worlds = [
     title: 'Bosque de las sumas',
     description: 'Junta las semillas de distintos árboles para saber cuántas hay en el bosque.',
     clue: 'Si juntas diez semillas sueltas, puedes hacer una bolsita de una decena.',
-    availability: 'planned',
+    availability: 'available',
     objectives: [
       goal('add', 'Sumar números de hasta cuatro cifras.', 'S1'),
       goal('carry', 'Agrupar unidades, decenas y centenas al sumar.', 'S1'),
@@ -78,7 +78,7 @@ export const worlds = [
     title: 'Montaña de las restas',
     description: 'Sigue el sendero y descubre cuánto falta para llegar a la cima.',
     clue: 'Puedes comprobar una resta sumando lo que quitaste a lo que quedó.',
-    availability: 'planned',
+    availability: 'available',
     objectives: [
       goal('subtract', 'Resolver restas con números de hasta cuatro cifras.', 'S1'),
       goal('check', 'Comprobar una diferencia con una suma.', 'S1'),
@@ -89,7 +89,7 @@ export const worlds = [
     title: 'Ciudad multiplicadora',
     description: 'Cuenta las ventanas de los edificios sin tener que ir una por una.',
     clue: 'Las filas y las columnas de una ventana te ayudan a ver una multiplicación.',
-    availability: 'planned',
+    availability: 'available',
     objectives: [
       goal('times', 'Multiplicar números de hasta tres cifras por otros de hasta dos.', 'M1'),
       goal('double', 'Calcular el doble y el triple de números de dos cifras.', 'M3'),
@@ -100,7 +100,7 @@ export const worlds = [
     title: 'Isla de las divisiones',
     description: 'Organiza un reparto justo de cocos entre los barcos de la isla.',
     clue: 'El residuo te dice qué sobra después de formar grupos iguales.',
-    availability: 'planned',
+    availability: 'available',
     objectives: [
       goal('share', 'Repartir objetos y explicar cuántos sobran.', 'M2'),
       goal(

@@ -76,14 +76,17 @@ test('mapa, lista, doce detalles, pistas y disponibilidad', async ({ page }) => 
   await expect(page.locator('.trail li')).toHaveCount(12)
   await page.getByRole('link', { name: 'Lista', exact: true }).click()
   await expect(page.locator('.world-list li')).toHaveCount(12)
-  await expect(page.locator('.world-list .planned')).toHaveCount(12)
+  await expect(page.locator('.world-list .planned')).toHaveCount(7)
+  await expect(page.locator('.world-list .available')).toHaveCount(5)
   for (const world of worlds) {
     await page.getByRole('link', { name: new RegExp(world.title) }).click()
     await expect(page).toHaveTitle(world.title + ' · AprendiQuest')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(world.title)
     await expect(page.locator('.goals li')).toHaveText(world.objectives.map((o) => o.title))
     await expect(page.locator('.tip')).toContainText(world.clue)
-    await expect(page.locator('.world-labels .status')).toHaveText('En preparación')
+    await expect(page.locator('.world-labels .status')).toHaveText(
+      world.availability === 'available' ? 'Disponible' : 'En preparación',
+    )
     await expect(page.locator('main')).not.toContainText(/bloqueado|\d+ XP|%/)
     await expect(page.getByRole('navigation').getByText('Mundos')).toHaveAttribute(
       'aria-current',

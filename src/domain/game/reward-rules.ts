@@ -64,7 +64,8 @@ export function learningRewards(
       })
   }
   // La primera evidencia correcta reserva uno de los cupos diarios de esa actividad.
-  const entitlement = 'slot:' + day + ':' + current.activityId + ':'
+  const scope = current.state.queue[0]?.question.rewardScope ?? current.activityId
+  const entitlement = 'slot:' + day + ':' + scope + ':'
   const used = rewards.filter((event) => event.idempotencyKey.startsWith(entitlement))
   const hasSlot = used.some((event) => event.evidenceId === sessionId)
   const latest = current.state.attempts.at(-1)

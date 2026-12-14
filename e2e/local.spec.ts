@@ -7,7 +7,10 @@ const route = (path: string) => './#/' + path
 async function snap(page: Page, engine: string, name: string) {
   if (engine === 'chromium') {
     await page.evaluate(() => document.fonts.ready)
-    await page.screenshot({ path: 'test-results/fase-03/' + name + '.png', animations: 'disabled' })
+    await page.screenshot({
+      path: 'test-results/fase-04/perfiles/' + name + '.png',
+      animations: 'disabled',
+    })
   }
 }
 async function create(page: Page, alias: string) {

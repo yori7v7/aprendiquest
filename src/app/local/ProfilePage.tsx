@@ -5,7 +5,7 @@ import { lastSevenDays, localDay } from '../../domain/game/dates'
 import { checkProfile } from '../../domain/game/profile'
 import { objectiveProgress } from '../../domain/game/objectives'
 import { summarize } from '../../domain/education/session'
-import { pilots } from '../../catalog/pilots'
+import { activities, activityFor } from '../../catalog/activities'
 import { progress } from '../../infra/progress'
 import { Action, Heading, InfoCard } from '../../ui/Controls'
 import { Questy } from '../../ui/Questy'
@@ -235,8 +235,7 @@ function History({ save }: { save: LocalSave }) {
             {active.map((session) => (
               <li key={session.state.settings.id}>
                 <a className="more" href={practiceLink(session.activityId)}>
-                  Continuar ·{' '}
-                  {pilots.find((p) => p.id === session.activityId)?.title ?? session.activityId}
+                  Continuar · {activityFor(session.activityId)?.title ?? session.activityId}
                 </a>
               </li>
             ))}
@@ -248,7 +247,7 @@ function History({ save }: { save: LocalSave }) {
           <p>Aquí aparecerán las sesiones que termines.</p>
         ) : (
           <ul className="local-list">
-            {pilots.map((pilot) => {
+            {activities.map((pilot) => {
               const records = past.filter((s) => s.activityId === pilot.id)
               if (!records.length) return null
               const last = summarize(records.at(-1)!.state)
@@ -273,7 +272,7 @@ function History({ save }: { save: LocalSave }) {
             {objectives.map((goal) => (
               <li key={goal.objectiveId}>
                 <strong>
-                  {pilots.find((pilot) => pilot.objectiveId === goal.objectiveId)?.objective ??
+                  {activities.find((pilot) => pilot.objectiveId === goal.objectiveId)?.objective ??
                     goal.objectiveId}
                 </strong>
                 <p>

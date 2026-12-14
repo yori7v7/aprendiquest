@@ -1,9 +1,12 @@
+import { display } from '../../catalog/lessons/shared'
 import type { ResponseSpec } from '../../domain/education/question'
 import type { NumberFormat } from '../../domain/math/exact'
 
 export type Draft = string | boolean | readonly string[] | readonly number[] | null
 export function initialDraft(spec: ResponseSpec): Draft {
-  if (spec.kind === 'number' || spec.kind === 'fraction') return spec.fields.map(() => '')
+  if (spec.kind === 'number' || spec.kind === 'fraction' || spec.kind === 'procedure')
+    return spec.fields.map(() => '')
+  if (spec.kind === 'match') return spec.rows.map(() => '')
   if (spec.kind === 'order' || spec.kind === 'visual') return []
   return null
 }
@@ -54,12 +57,72 @@ export function AnswerInput({
       </fieldset>
     )
   }
-  if (spec.kind === 'number' || spec.kind === 'fraction') {
+  if (spec.kind === 'match') {
     const values = draft as readonly string[]
     return (
       <fieldset className="answers">
-        <legend>Escribe tu respuesta</legend>
-        <div className="input-grid">
+        <legend>Une cada pareja</legend>
+        <div className="match-grid">
+          {spec.rows.map((row, i) => (
+            <label key={row.label}>
+              <span>{row.label}</span>
+              <select
+                value={values[i]}
+                onChange={(e) =>
+                  change(values.map((value, j) => (i === j ? e.target.value : value)))
+                }
+              >
+                <option value="">Elige un número</option>
+                {spec.options.map((option) => (
+                  <option key={option.id} value={option.id}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    )
+  }
+  if (spec.kind === 'line') {
+    return (
+      <fieldset className="answers">
+        <legend>Elige una marca</legend>
+        <div className="line-answer">
+          {spec.marks.map((mark, i) => (
+            <label key={mark} className="line-mark">
+              <input
+                type="radio"
+                name="recta"
+                aria-label={
+                  i === 0 || i === spec.marks.length - 1 ? display(mark) : 'Marca ' + (i + 1)
+                }
+                checked={draft === String(i)}
+                onChange={() => change(String(i))}
+              />
+              <span>{i === 0 || i === spec.marks.length - 1 ? display(mark) : i + 1}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    )
+  }
+  if (spec.kind === 'number' || spec.kind === 'fraction' || spec.kind === 'procedure') {
+    const values = draft as readonly string[]
+    const procedure = spec.kind === 'procedure'
+    return (
+      <fieldset
+        className="answers"
+        aria-describedby={procedure ? 'formato-procedimiento' : undefined}
+      >
+        <legend>{procedure ? 'Completa el procedimiento' : 'Escribe tu respuesta'}</legend>
+        {procedure && (
+          <p className="procedure-help" id="formato-procedimiento">
+            Escribe números enteros.
+          </p>
+        )}
+        <div className={procedure ? 'input-grid procedure-fields' : 'input-grid'}>
           {spec.fields.map((field, i) => (
             <div key={field.label}>
               <label htmlFor={'respuesta-' + i}>{field.label}</label>
@@ -67,7 +130,7 @@ export function AnswerInput({
                 id={'respuesta-' + i}
                 type="text"
                 maxLength={40}
-                aria-describedby={'formato-' + i}
+                aria-describedby={procedure ? undefined : 'formato-' + i}
                 autoComplete="off"
                 inputMode={
                   field.format === 'natural'
@@ -79,7 +142,7 @@ export function AnswerInput({
                 value={values[i] ?? ''}
                 onChange={(e) => change(values.map((part, j) => (i === j ? e.target.value : part)))}
               />
-              <small id={'formato-' + i}>{formatHelp[field.format]}</small>
+              {!procedure && <small id={'formato-' + i}>{formatHelp[field.format]}</small>}
             </div>
           ))}
         </div>
@@ -121,7 +184,7 @@ export function AnswerInput({
     const selected = draft as readonly string[]
     return (
       <fieldset className="answers">
-        <legend>Elige primero el menor</legend>
+        <legend>{spec.descending ? 'Elige primero el mayor' : 'Elige primero el menor'}</legend>
         <div className="order-items">
           {spec.items.map((item) => (
             <button

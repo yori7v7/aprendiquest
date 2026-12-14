@@ -16,14 +16,20 @@ export interface GenerationContext {
   random: RandomSource
   choicePosition?: number
 }
-type Draft = Omit<Question, 'key' | 'objectiveId' | 'fingerprint'>
+export type DraftQuestion = Omit<
+  Question,
+  'key' | 'objectiveId' | 'fingerprint' | 'rewardScope'
+> & {
+  fingerprintOperands?: readonly number[]
+}
 export interface ActivityDefinition {
   id: string
   version: string
   title: string
   objectiveId: string
+  rewardScope?: string
   objective: string
-  build(context: GenerationContext): Draft
+  build(context: GenerationContext): DraftQuestion
 }
 
 export function generate(
@@ -35,7 +41,7 @@ export function generate(
 ): Question {
   const level = difficulties.indexOf(difficulty) as GenerationContext['level']
   if (!difficulties.includes(difficulty)) throw new RangeError('Nivel desconocido')
-  const draft = activity.build({
+  const { fingerprintOperands, ...draft } = activity.build({
     level,
     random,
     ...(choicePosition === undefined ? {} : { choicePosition }),
@@ -50,7 +56,11 @@ export function generate(
       ...(choicePosition === undefined ? {} : { choicePosition }),
     } satisfies ExerciseKey,
     objectiveId: activity.objectiveId,
-    fingerprint: JSON.stringify([activity.id, draft.operands]),
+    fingerprint: JSON.stringify([
+      activity.rewardScope ?? activity.id,
+      fingerprintOperands ?? draft.operands,
+    ]),
+    ...(activity.rewardScope ? { rewardScope: activity.rewardScope } : {}),
   }
   verifyQuestion(question)
   return question

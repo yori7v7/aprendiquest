@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight, Compass, Pencil } from 'lucide-react'
 import { pilots, type Pilot } from '../../catalog/pilots'
+import { activityFor } from '../../catalog/activities'
 import { worlds } from '../../catalog/math'
 import { difficulties, difficultyLabels } from '../../domain/education/generator'
 import type { Difficulty } from '../../domain/exercises'
@@ -8,6 +9,7 @@ import { startSession, transition, type Mode, type Session } from '../../domain/
 import { Heading, Action } from '../../ui/Controls'
 import { WorldArt } from '../../ui/Scenery'
 import { link, practiceLink, worldLink } from '../routes'
+import { LessonGuide, TableLinks } from './LessonGuide'
 import { Exercise } from './Exercise'
 import { activeFor, profileGeneration, type Command, type LocalSave } from '../../domain/game/types'
 import { localDay } from '../../domain/game/dates'
@@ -23,7 +25,7 @@ export function Practice({
   pilot: Pilot | undefined
   save: LocalSave | undefined
 }) {
-  if (pilot) return <PracticeActivity pilot={pilot} save={save} />
+  if (pilot) return <PracticeActivity key={pilot.id} pilot={pilot} save={save} />
   return (
     <section className="practice">
       <Heading title="Práctica">
@@ -32,10 +34,34 @@ export function Practice({
         </p>
       </Heading>
       {save?.state.sessions.some((s) => s.status === 'active') && (
-        <p className="storage-message">
-          Tienes sesiones guardadas. Abre su actividad para continuar.
-        </p>
+        <div className="storage-message">
+          <p>Continúa una sesión guardada desde su actividad.</p>
+          <ul>
+            {save.state.sessions
+              .filter((s) => s.status === 'active')
+              .map((record) => (
+                <li key={record.state.settings.id}>
+                  <a className="more" href={practiceLink(record.activityId)}>
+                    {activityFor(record.activityId)?.title ?? record.activityId}
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </div>
       )}
+      <nav className="panel practice-worlds" aria-label="Lecciones por mundo">
+        <h2>Aprende en los mundos</h2>
+        <ul>
+          {worlds
+            .filter((w) => w.availability === 'available')
+            .map((w) => (
+              <li key={w.id}>
+                <a href={worldLink(w.id)}>{w.title}</a>
+              </li>
+            ))}
+        </ul>
+      </nav>
+      <h2>Actividades rápidas</h2>
       <ul className="pilot-list">
         {pilots.map((p) => (
           <li key={p.id}>
@@ -127,6 +153,11 @@ function PracticeActivity({ pilot, save }: { pilot: Pilot; save: LocalSave | und
           {error}
         </p>
       )}
+      <LessonGuide
+        id={pilot.id}
+        assessment={session?.settings.mode === 'assessment' && session.stage !== 'complete'}
+      />
+      {!session && <TableLinks id={pilot.id} save={save} />}
       {session ? (
         <Exercise
           session={session}

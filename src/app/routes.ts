@@ -1,5 +1,6 @@
 import { worlds, type WorldId } from '../catalog/math'
-import { pilots, type Pilot } from '../catalog/pilots'
+import type { Pilot } from '../catalog/pilots'
+import { activityFor } from '../catalog/activities'
 export const pages = {
   inicio: 'Inicio',
   mundos: 'Mundos',
@@ -26,7 +27,9 @@ export const practiceLink = (id: string) => link('practica') + '/' + id
 export function resolve(hash: string): Route {
   if (!hash || hash === '#' || hash === '#/') return { page: 'inicio', title: pages.inicio }
   const list = hash.endsWith('?vista=lista')
-  const pilot = pilots.find((pilot) => practiceLink(pilot.id) === hash)
+  const pilot = hash.startsWith(link('practica') + '/')
+    ? activityFor(hash.slice(link('practica').length + 1))
+    : undefined
   if (pilot) return { page: 'practica', title: pilot.title, pilot }
   const path = list ? hash.slice(0, -'?vista=lista'.length) : hash
   const world = worlds.find((w) => worldLink(w.id) === path)

@@ -11,7 +11,7 @@ Consulta del 11 de diciembre de 2026, hora de México.
 
 ## Matriz de trazabilidad
 
-Cada fila resume uno o más Procesos de Desarrollo de Aprendizaje (PDA) afines. Las claves son locales. Página impresa y grado remiten a la columna de la fuente. La última columna es un diseño futuro de AprendiQuest. Los números 01–12 identifican mundos tentativos. El orden y las actividades son decisiones propias.
+Cada fila resume uno o más Procesos de Desarrollo de Aprendizaje (PDA) afines. Las claves son locales. Página impresa y grado remiten a la columna de la fuente. La última columna presenta ejemplos didácticos propios. Los números 01–12 identifican mundos del catálogo. El orden y las actividades son decisiones propias.
 
 | Clave | Grado · página | Contenido y tema          | Síntesis del PDA                                                                                                                             | Mundo · objetivo y actividad propuesta                                                                                 |
 | ----- | -------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
@@ -55,6 +55,22 @@ Se cotejaron los pilotos con la columna de cuarto grado en las pp. 48–50 del [
 
 Los límites por nivel y el formato de respuesta se detallan en el [motor](EDUCATION_ENGINE.md). Los grados, las unidades y la disponibilidad de cada mundo conservan su alcance original.
 
+## Lecciones de fase 04
+
+Cotejo del 13 de diciembre de 2026 con la [columna de cuarto grado de la SEP, pp. 48–50](https://educacionbasica.sep.gob.mx/wp-content/uploads/2024/06/Programa_Sintetico_Fase_4.pdf#page=48). Cada entrada de los archivos enlazados registra ID, unidad, objetivo individual, clave PDA, clasificación, prerrequisitos y generador. La clave remite al grado, contenido, página impresa y fuente de la matriz anterior. El generador delimita cada dificultad y la [suite de lecciones](../src/catalog/lessons/lessons.test.ts) comprueba las cinco por ID. Dentro de la interfaz se muestra el objetivo y se identifica el papel de la lección en la explicación.
+
+| Mundo                  | Unidades | Lecciones | Trazabilidad y alcance                                                                                                                                                                                                              |
+| ---------------------- | -------: | --------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Reino de los números   |        2 |        12 | [N1 y N2, p. 48](../src/catalog/lessons/numbers.ts). Naturales hasta 99 999, sucesión en ambos sentidos y ordinales hasta 20 elementos. Recta como refuerzo; el trabajo oral se invita, sin evaluarlo automáticamente.              |
+| Bosque de las sumas    |        3 |        13 | [S1, p. 49](../src/catalog/lessons/additive.ts). Sumandos hasta 9 999. Una suma de dos operandos de cuatro cifras puede dar cinco cifras. Las tareas de varios pasos respetan el límite en los operandos de la siguiente operación. |
+| Montaña de las restas  |        3 |        13 | [S1, p. 49](../src/catalog/lessons/additive.ts). Minuendo y sustraendo hasta 9 999 y diferencia no negativa. La inversa, el redondeo y los intercambios tienen actividades propias.                                                 |
+| Ciudad multiplicadora  |        3 |        15 | [M1 y M3, p. 50](../src/catalog/lessons/multiplication.ts). Primer factor hasta 999 y segundo hasta 99. El producto puede superar tres cifras. Dobles y triples de números de dos cifras.                                           |
+| Isla de las divisiones |        3 |        15 | [M2 y M3, p. 50](../src/catalog/lessons/division.ts). Dividendo hasta 999, divisor positivo de una o dos cifras, y residuo menor al divisor. Mitades de pares de dos cifras.                                                        |
+
+`grade` vincula un objetivo con el PDA de cuarto. `prerequisite` trabaja habilidades de entrada, como repertorio de una cifra, agrupación o algoritmos de tercero; la referencia indica qué PDA de cuarto prepara. `reinforcement` trabaja otra representación, una estrategia o una condición del cálculo. El factor 10 en las tablas sirve de puente hacia M1. Los ejercicios de cálculo mental de sumas y restas trabajan estrategias de refuerzo. `extension` indica problemas integradores de varios pasos diseñados por AprendiQuest. Ni las unidades, ni el orden recomendado, ni los umbrales de juego son prescripciones SEP.
+
+El total de **68 lecciones** conserva la meta orientativa y añade una lección diferenciada a cada mundo aditivo para practicar estimación y comprobación por separado. Los ajustes de tablas del 1 al 10 comparten objetivo y lección; se eligen individualmente o como práctica combinada, junto con una lección de factores faltantes. Los diez pilotos conservan ID y versión. En esta fase el dinero aparece como cantidades de pesos enteros; el piloto de centavos conserva aritmética exacta. Los mundos 6–12 mantienen su disponibilidad previa.
+
 ## Límites
 
-Revisión documental del bloque matemático, sin certificación oficial ni dictamen jurídico exhaustivo sobre reformas posteriores. La síntesis agrupa PDA y omite detalles lingüísticos y ejemplos. Antes de escribir cada unidad, cotejar la redacción completa y sus límites, revisar cambios de la SEP y contextualizar con docentes y el programa analítico escolar. Quedan pendientes la revisión docente, adaptación a lenguas pertinentes y la trazabilidad individual de futuras lecciones y reactivos.
+Revisión documental del bloque matemático, sin certificación oficial ni dictamen jurídico exhaustivo sobre reformas posteriores. La síntesis agrupa PDA y omite detalles lingüísticos y ejemplos. Antes de escribir cada unidad, cotejar la redacción completa y sus límites, revisar cambios de la SEP y contextualizar con docentes y el programa analítico escolar. Quedan pendientes la revisión docente, adaptación a lenguas pertinentes y la trazabilidad individual de las lecciones de fases futuras.
