@@ -56,6 +56,17 @@ export function createRepository(name = databaseName) {
     )
       throw new Error('Un perfil presenta datos inválidos. Se conservaron sus datos para revisión.')
     if (row) {
+      if (
+        row.state.learning &&
+        (!Array.isArray(row.state.learning.diagnoses) ||
+          !row.state.learning.deferred ||
+          typeof row.state.learning.deferred !== 'object' ||
+          row.state.learning.diagnoses.some(
+            (item) => !Array.isArray(item.answers) || !Array.isArray(item.plan?.samples),
+          ))
+      ) {
+        throw new Error('Los datos del diagnóstico requieren revisión. Se conservaron intactos.')
+      }
       checkProfile(row.profile)
       const events = row.state.rewards
       const balances = Object.values(wallet(events))

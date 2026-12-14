@@ -1,5 +1,6 @@
 import type { Profile } from '../storage'
 import type { Reward } from '../rewards'
+import type { LearningCommand, LearningState } from './learning-state'
 import type { Session, SessionEvent } from '../education/session'
 
 export type LocalProfile = Profile
@@ -11,6 +12,7 @@ export interface StoredSession {
   status: 'active' | 'complete' | 'abandoned'
 }
 export type Command =
+  | LearningCommand
   | { type: 'start'; activityId: string; worldId: string; state: Session; day: string }
   | { type: 'step'; sessionId: string; event: SessionEvent; day: string }
   | { type: 'abandon'; sessionId: string; day: string }
@@ -22,6 +24,7 @@ export interface GameState {
   rewards: readonly LedgerEvent[]
   days: readonly string[]
   equipped: string | null
+  learning?: LearningState
 }
 export interface LocalSave {
   id: string

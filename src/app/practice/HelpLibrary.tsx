@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { lessons, lessonFor, unitsFor } from '../../catalog/lessons'
 import { worlds } from '../../catalog/math'
 import { Action, Heading } from '../../ui/Controls'
-import { practiceLink } from '../routes'
+import { link, practiceLink } from '../routes'
 import { LessonGuide } from './LessonGuide'
 
 export function HelpLibrary({ assessmentId }: { assessmentId: string | undefined }) {
@@ -17,7 +17,11 @@ export function HelpLibrary({ assessmentId }: { assessmentId: string | undefined
       {assessmentId ? (
         <div className="panel" role="status">
           <p>La ayuda estará disponible cuando termines la evaluación independiente.</p>
-          <Action href={practiceLink(assessmentId)}>Volver a mi evaluación</Action>
+          <Action
+            href={assessmentId === 'diagnostico' ? link('diagnostico') : practiceLink(assessmentId)}
+          >
+            Volver a mi evaluación
+          </Action>
         </div>
       ) : (
         <>

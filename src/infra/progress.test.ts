@@ -3,6 +3,9 @@ import Dexie from 'dexie'
 import { afterEach, expect, it } from 'vitest'
 import { startSession, current } from '../domain/education/session'
 import { solutionResponse } from '../domain/education/question'
+import { diagnosticPlan } from '../catalog/learning'
+import { nextProbe } from '../domain/adaptive/diagnosis'
+import { backup } from './backup'
 import { sum } from '../catalog/pilots/arithmetic'
 import {
   defaultPreferences,
@@ -208,4 +211,51 @@ it('importar un historial más largo mantiene una revisión válida y descarta a
   expect(restored.revision).toBeGreaterThanOrEqual(restored.history.length)
   await expect(db.commit('uno', answer(), profileGeneration(before))).rejects.toThrow(/reemplazado/)
   expect(await db.load('uno')).toEqual(restored)
+})
+
+it('confirma un paso diagnóstico una sola vez entre pestañas y conserva el respaldo, el perfil y las recompensas', async () => {
+  const first = repo('diagnostico-concurrente')
+  const second = repo('diagnostico-concurrente')
+  await first.save(freshSave(profile()), null)
+  await first.save(freshSave(profile('otro')), null)
+  await first.commit('uno', start())
+  await first.commit('uno', answer())
+  const previous = (await first.load('uno'))!
+  const generation = profileGeneration(previous)
+  const plan = diagnosticPlan('diagnostico', 'diagnostico')
+  await first.commit('uno', { type: 'diagnostic-start', plan, day }, generation)
+  const probe = nextProbe({ plan, answers: [], finished: false })!
+  const command: Command = {
+    type: 'diagnostic-step',
+    diagnosisId: plan.id,
+    move: {
+      type: 'answer',
+      probeId: probe.id,
+      at: day + 'T10:00:00.000Z',
+      response: solutionResponse(probe.question),
+    },
+    day,
+  }
+  await Promise.all([
+    first.commit('uno', command, generation),
+    second.commit('uno', command, generation),
+  ])
+  const saved = (await second.load('uno'))!
+  const current = saved.state.learning!.diagnoses[0]!
+  expect(current.answers).toHaveLength(1)
+  expect(nextProbe(current)?.id).not.toBe(probe.id)
+  expect(saved.state.rewards).toEqual(previous.state.rewards)
+  expect((await second.load('otro'))?.state.learning).toBeUndefined()
+  const original = backup.validateAndMigrate(backup.export(previous))
+  const restored = backup.validateAndMigrate(backup.export(saved))
+  expect(original.ok && restored.ok).toBe(true)
+  if (!restored.ok) throw Error(restored.reason)
+  expect(restored.data.state).toEqual(saved.state)
+  const file = backup.export(saved)
+  expect(JSON.parse(file).version).toBe(2)
+  expect(JSON.parse(backup.export(previous)).version).toBe(1)
+  expect(backup.validateAndMigrate(file.replace('"version":2', '"version":1')).ok).toBe(false)
+  await first.save(restored.data, saved.revision)
+  await expect(second.commit('uno', command, generation)).rejects.toThrow(/reemplazado/)
+  expect((await first.load('uno'))?.state.learning?.diagnoses[0]?.answers).toHaveLength(1)
 })

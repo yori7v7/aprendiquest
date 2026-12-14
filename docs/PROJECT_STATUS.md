@@ -1,39 +1,41 @@
 # Estado de AprendiQuest
 
-Fase 05 completada técnicamente el 14 de diciembre de 2026, con observaciones de validación manual. Fase 04 aprobada y preservada en `7b94b00`, con `64bc218`, `d686222`, `eafe3eb` y `174e82e` como puntos anteriores.
+Fase 06 completada técnicamente, con observaciones de validación educativa y manual. Fase 05 preservada en `ec05f77`. Puntos anteriores: `7b94b00`, `64bc218`, `d686222`, `eafe3eb` y `174e82e`.
 
 ## Base y alcance
 
-12 mundos con ruta de aprendizaje, 29 unidades, 159 lecciones y 179 actividades. Cotejadas las pp. 48–51 de la SEP para ampliar la [matriz curricular](CURRICULUM.md). Se mantienen IndexedDB v2, respaldo v1, identificación de actividades, límites de recompensas y créditos. JavaScript de fase 04: 477,873 bytes. JavaScript de entrada de fase 05: 521,185 bytes. El catálogo, persistencia y rutas se comparten al inicio. Práctica, biblioteca, perfil y logros se cargan bajo demanda.
+AprendiQuest es una web estática para uso doméstico supervisado, principalmente en un dispositivo. Conserva 12 mundos, 29 unidades, 159 lecciones, 179 actividades y 13 modalidades de respuesta. Publicación en GitHub Pages reservada para fase 09. El trabajo de fase 07 será un panel sencillo de tutores con estadísticas y gestión local de datos. La fase 08 cubre auditoría, optimización, accesibilidad y corrección de errores. PWA, instalación y uso offline quedan como posibles ampliaciones futuras. El alcance vigente es local y excluye sincronización y autenticación remotas. [Plan vigente](ROADMAP.md) · [Alcance](PROJECT_SPEC.md)
 
-| Bloque               | Resultado implementado y comprobado                                                                                                                                                        |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| A · Fracciones       | 16 lecciones. Modelos de áreas iguales, recta, selección, unidad y equivalencia exacta. Huella compartida para escrituras equivalentes en la misma lección.                                |
-| B · Decimales        | 13 lecciones. Operaciones, centésimos, recta y tienda simulada con pago y cambio en centavos enteros.                                                                                      |
-| C · Geometría        | 16 lecciones. Clasificación inclusiva, construcción, diagonales, prismas y redes. Se comprobó el espacio de 216 hexominós fijos.                                                           |
-| D · Medidas          | 14 lecciones. Magnitudes de tercero como apoyo, frontera, área y retícula que responde a base y altura.                                                                                    |
-| E · Tiempo           | 12 lecciones. Equivalencias, manecillas proporcionales, cambio de día y calendario gregoriano.                                                                                             |
-| F · Datos            | 10 lecciones. Tablas, escalas que parten en cero, construcción de barras y empates. Se alinearon las marcas del eje con las barras después de revisar la captura.                          |
-| G · Misiones y ayuda | 10 misiones con cinco etapas y una decisión final propia. Biblioteca contextual; se verificó el bloqueo de ayuda por ruta directa durante evaluación y la reanudación de una misión local. |
-| H · Auditoría        | Cierre verificado. Se conservan ambas corridas completas y la repetición dirigida aprobada sobre la compilación final.                                                                     |
+## Bloques cerrados
 
-Los casos matemáticos principales son 91,000 nuevos sobre semillas (200 por nivel y lección) y 78,000 anteriores. Los hexominós se registran aparte. Las capturas reales se guardan en `test-results/fase-05/complementarias/` y la galería se abre desde `test-results/fase-05/index.html`. Los controles y la distribución se revisaron visualmente. El crédito de autor conserva la forma «Creado por Diego Yorel Castelán Silva».
+| Bloque                    | Entrega y verificación                                                                                                                                                                                                           |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A · Regresión y evidencia | 410 pruebas sobre el árbol de fase 05 `fb8bcf8ec0ee2d89cdebc28e9e2ccd72c9c13896` y una compilación antes de crear el punto local. Proyección canónica por objetivo con independencia, pistas, forma, antigüedad y transferencia. |
+| B · Prerrequisitos        | Grafo validado de 169 objetivos vinculados a las 159 lecciones y las 179 actividades. Relaciones necesarias, de refuerzo y complementarias.                                                                                      |
+| C · Diagnóstico           | Once mundos, hasta tres seguimientos según las respuestas, omisiones y recuperación local. La vista distingue evidencia favorable, dificultad, insuficiencia y mundos sin evaluar.                                               |
+| D · Dificultad            | Cinco niveles por objetivo. Ventana de resultados distintos, umbrales de subida y bajada y cambios graduales al terminar una sesión.                                                                                             |
+| E · Dominio               | Seis estados, confirmación posterior y retención diferenciadas de la aprobación de una sesión. Verificadas la dificultad mínima y la deduplicación.                                                                              |
+| F · Repaso                | Intervalos de 1, 3, 7, 14, 30 y 60 días. Se conserva la sesión iniciada y se recalcula la siguiente fecha con el reloj local y el resultado.                                                                                     |
+| G · Ruta y vistas         | Portada, diagnóstico, preparación de la aventura, sugerencias por interés y estados educativos por mundo y lección. Cinco capturas revisadas.                                                                                    |
+| H · Persistencia y cierre | IndexedDB v2, respaldo v2 para acciones adaptativas y lectura de v1. Concurrencia, aislamiento, recuperación y regresión final aprobados.                                                                                        |
 
 ## Verificación de cierre
 
-| Suite                 | Aprobadas | Fallidas pendientes | Omitidas |
-| --------------------- | --------: | ------------------: | -------: |
-| Vitest                |       242 |                   0 |        0 |
-| Playwright · Chromium |        56 |                   0 |        0 |
-| Playwright · Firefox  |        56 |                   0 |        0 |
-| Playwright · WebKit   |        56 |                   0 |        0 |
+| Suite                 | Aprobadas | Fallidas | Omitidas |
+| --------------------- | --------: | -------: | -------: |
+| Vitest                |       254 |        0 |        0 |
+| Playwright · Chromium |        59 |        0 |        0 |
+| Playwright · Firefox  |        59 |        0 |        0 |
+| Playwright · WebKit   |        59 |        0 |        0 |
 
-Las cifras de Playwright consolidan los resultados por caso. La corrida amplia de cierre dejó 162 aprobadas y seis fallidas. La repetición dirigida en la compilación final aprobó las seis y nueve comprobaciones relacionadas. Se conservan los resultados de ambas en `test-results/fase-05-cierre/` y `test-results/fase-05-resolucion/`. Se preservó la cobertura de fase 04. Se corrigieron el acceso a la biblioteca desde Práctica en las pruebas, los selectores ambiguos de capturas, la ventana de tiempo para visitar los doce mundos y el aviso obsoleto en mundos con lecciones nuevas. En la app se corrigieron el descarte de etapas repetidas, la variedad de la recta decimal, el modelo de ejemplo que se aplicaba fuera de aritmética, la escala de barras y la distribución del plegado.
+Total: 431 pruebas. Se conservaron los 169,000 casos matemáticos y se comprobaron 128 historiales sintéticos de doce sesiones cada uno. Pasaron `npm.cmd run format:check`, `npm.cmd run lint`, `npm.cmd run test` y `npm.cmd run build`, que incluye tipos. El comando de cierre de navegador fue `npm.cmd run test:e2e -- --output test-results/fase-06-cierre --reporter=dot`. La corrida unificada de fase 05 queda en `test-results/fase-05-regresion-unificada/`. Ambas corridas pasaron sin reintentos. La vista previa respondió HTTP 200 en `/aprendiquest/`.
 
-Pasaron `npm.cmd run format:check`, `npm.cmd run lint`, `npm.cmd run test` y `npm.cmd run build`, que incluye tipos. Se comprobó HTTP 200 bajo `/aprendiquest/`. El paquete JavaScript de entrada pasó de 477,873 a 521,185 bytes (171.40 kB gzip). El total de JavaScript, contando carga diferida, quedó en 569,658 bytes y el CSS en 40,280 bytes. Vite conserva su aviso de paquete superior a 500 kB. No se añadieron dependencias.
+Se aplicaron los estilos de entrada al diagnóstico abierto por enlace directo y se priorizó la lectura del resultado parcial en móvil. Se inspeccionaron cinco capturas reales en 390 × 844 y 1440 × 900, y se comprobó en Chromium que la ruta, el diagnóstico y el detalle de mundo caben en 320 × 640 y 844 × 390. Galería en `test-results/fase-06/index.html`.
 
-Se inspeccionaron diez capturas de Playwright en 390 × 844 y 1440 × 900. La comprobación automatizada de instrumentos incluyó 320 px y orientación horizontal. Se verificaron respaldos mixtos, bloqueo de ayuda durante evaluación y reanudación de la misión final con 5 de 5 aciertos y un único abono de 70 XP, 5 monedas y 3 estrellas.
+El JavaScript inicial pasó de 521,185 a 531,825 bytes (174.80 kB gzip). El total de JavaScript es de 601,506 bytes. Las vistas adaptativas se cargan bajo demanda. Vite conserva el aviso de tamaño y se mantuvieron las dependencias y los generadores. El crédito es «Creado por Diego Yorel Castelán Silva».
 
 ## Límites y siguiente paso
 
-Quedan pendientes revisión docente, evaluación oral en distintas lenguas, trabajo con instrumentos físicos y pruebas manuales en lectores de pantalla y equipos físicos. La vista de prismas usa esquemas SVG. El proyecto permanece en `main`, con la fase 05 sin commit y repositorio local. Para revisar, ejecutar `npm.cmd run dev` y abrir `http://127.0.0.1:5173/aprendiquest/`. Siguiente fase tras autorización: diagnóstico, adaptación, dominio y repaso.
+Los criterios adaptativos son configurables y requieren revisión docente y validación con estudiantes. La disponibilidad del repaso depende del reloj del dispositivo. Quedan pendientes pruebas manuales con lectores de pantalla y dispositivos físicos. [Reglas y simulaciones](ADAPTIVE_LEARNING.md)
+
+Los cambios de fase 06 quedan para revisión local en `main`, sin commit de cierre, remotos ni publicación. Ejecutar `npm.cmd run dev` y abrir `http://127.0.0.1:5173/aprendiquest/`. Siguiente paso tras autorización: fase 07, panel sencillo de tutores y datos locales.

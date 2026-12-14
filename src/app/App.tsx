@@ -10,6 +10,7 @@ import { resolve } from './routes'
 import { useProfiles } from './local/useProfiles'
 import { HomeProfile } from './local/StatusCards'
 import { usePreferences } from './local/usePreferences'
+import { activeDiagnosis } from '../domain/game/learning-state'
 import { profileGeneration } from '../domain/game/types'
 import './local/local.css'
 
@@ -26,6 +27,16 @@ const AwardsPage = lazy(() =>
   import('./local/AwardsPage').then(({ AwardsPage }) => ({ default: AwardsPage })),
 )
 
+const PersonalRoute = lazy(() =>
+  import('./learning/Views').then(({ PersonalRoute }) => ({ default: PersonalRoute })),
+)
+const LearningWorlds = lazy(() =>
+  import('./learning/Views').then(({ LearningWorlds }) => ({ default: LearningWorlds })),
+)
+const DiagnosisView = lazy(() =>
+  import('./learning/DiagnosisView').then(({ DiagnosisView }) => ({ default: DiagnosisView })),
+)
+
 function subscribe(notify: () => void) {
   window.addEventListener('hashchange', notify)
   return () => window.removeEventListener('hashchange', notify)
@@ -40,7 +51,9 @@ export function App() {
   const profiles = useProfiles()
   const active = profiles.active
   const [guestAssessment, setGuestAssessment] = useState<GuestAssessment | null>(null)
+  const diagnostic = activeDiagnosis(active?.state.learning)
   const assessmentId =
+    (diagnostic ? 'diagnostico' : undefined) ??
     active?.state.sessions.find(
       (record) => record.status === 'active' && record.state.settings.mode === 'assessment',
     )?.activityId ??
@@ -60,7 +73,13 @@ export function App() {
   return (
     <div className="app" data-motion={prefs.reduce ? 'reduce' : 'system'} data-large={prefs.large}>
       <div className="viewport">
-        <Navigation page={route.page === 'ayuda' ? 'practica' : route.page} />
+        <Navigation
+          page={
+            route.page === 'ayuda' || route.page === 'ruta' || route.page === 'diagnostico'
+              ? 'practica'
+              : route.page
+          }
+        />
         <main key={hash} ref={main} tabIndex={-1} aria-label={route.title}>
           <Container>
             {profiles.error && (
@@ -79,12 +98,27 @@ export function App() {
                 <>
                   <Home />
                   <HomeProfile save={active} />
+                  {active && <PersonalRoute save={active} compact />}
                 </>
               ) : route.page === 'mundos' ? (
-                route.world ? (
+                active ? (
+                  <LearningWorlds save={active} route={route} />
+                ) : route.world ? (
                   <Detail world={route.world} list={!!route.list} save={active} />
                 ) : (
                   <Worlds list={!!route.list} />
+                )
+              ) : route.page === 'ruta' ? (
+                profiles.ready ? (
+                  <PersonalRoute save={active} />
+                ) : (
+                  <p role="status">Buscando tu avance…</p>
+                )
+              ) : route.page === 'diagnostico' ? (
+                profiles.ready ? (
+                  <DiagnosisView save={active} assessment={!!assessmentId && !diagnostic} />
+                ) : (
+                  <p role="status">Buscando tu avance…</p>
                 )
               ) : route.page === 'ayuda' ? (
                 profiles.ready ? (
@@ -99,6 +133,7 @@ export function App() {
                     pilot={route.pilot}
                     save={active}
                     assessmentId={assessmentId}
+                    review={route.review === true}
                     guestAssessment={guestAssessment}
                     setGuestAssessment={setGuestAssessment}
                   />

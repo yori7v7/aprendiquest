@@ -107,10 +107,11 @@ export function learningRewards(
       grant('session:' + sessionId + ':stars', 'stars', stars)
     }
   }
-  const completedSessions = state.sessions.filter(
+  const rewardable = state.sessions.filter((s) => s.state.settings.purpose !== 'review')
+  const completedSessions = rewardable.filter(
     (s) => s.status === 'complete' && summarize(s.state).correct > 0,
   )
-  const solved = state.sessions.filter((s) => s.state.attempts.some((a) => a.correct))
+  const solved = rewardable.filter((s) => s.state.attempts.some((a) => a.correct))
   const worlds = new Set(solved.map((s) => s.worldId))
   const formats = new Set(
     solved.flatMap((s) =>

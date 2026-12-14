@@ -41,7 +41,7 @@ Las evidencias de los pilotos se guardan en `test-results/fase-02/`. Incluyen ej
 
 1. Por actividad, miles de semillas con oráculo independiente, límites, reproducibilidad y reducción a caso mínimo. Verificar fracciones equivalentes, centavos, precisión y para divisor positivo la identidad dividendo = divisor × cociente + residuo con residuo entre cero y divisor excluido. Detectar ambigüedad, opciones equivalentes y sesgo de posición.
 2. Probar dominio sin pistas, diagnósticos, repaso con reloj controlado y recompensas idempotentes ante doble envío. Integrar perfiles, aislamiento, recargas, transacciones, migración, importación corrupta y eliminación.
-3. Ampliar rutas y alternativas accesibles, pruebas manuales con tecnologías de asistencia y dispositivos. Para PWA probar instalación, sesión interrumpida, actualización y arranque offline. En publicación validar HTTPS, base y recarga profunda.
+3. Ampliar rutas y alternativas accesibles, pruebas manuales con tecnologías de asistencia y dispositivos. En auditoría, comprobar rendimiento, accesibilidad y recuperación local. En fase 09 validar HTTPS, base, GitHub Pages y enlaces profundos.
 
 Registrar siempre resultados por estado y bloqueos concretos en [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
@@ -51,3 +51,11 @@ Registrar siempre resultados por estado y bloqueos concretos en [PROJECT_STATUS.
 - Los oráculos contrastan operaciones racionales, centavos, conversiones, geometría, áreas, calendarios, manecillas, escalas honestas y moda con empates. Los límites de formato y deduplicación se verifican aparte. Los respaldos mixtos reproducen estructuras nuevas y antiguas sobre el esquema existente.
 - `npm.cmd run test:e2e -- --output test-results/fase-05-cierre --reporter=dot` ejecuta la suite de navegador. La repetición dirigida de acceso, geometría, datos y navegación se guardó en `test-results/fase-05-resolucion/`. Consulte el [estado](PROJECT_STATUS.md#verificación-de-cierre) para el resultado consolidado. `e2e/complement.spec.ts` cubre los doce mundos y elevación de disponibilidad, 91 rutas nuevas, carrito, redes, figuras, superficies, reloj, gráficas, ayuda directa durante evaluación, reanudación de misión, resultados y tacto. Se conservaron los otros recorridos y sus aserciones excepto por las adaptaciones necesarias de disponibilidad. Las pruebas usan perfiles ficticios.
 - Las capturas de entrega quedan en `test-results/fase-05/complementarias/`. La galería local `test-results/fase-05/index.html` abre las imágenes reales en su tamaño de captura. Las capturas de regresión se guardan por separado y las fases anteriores conservan su evidencia.
+
+## Aprendizaje adaptativo
+
+La regresión unificada de fase 05 se ejecutó sobre el árbol del punto `ec05f77`: 242 pruebas Vitest y 168 Playwright sobre una sola compilación, sin reintentos. `test-results/fase-05-regresion-unificada/` conserva el registro.
+
+`src/domain/adaptive/adaptive.test.ts` prueba grafo, formación de evidencias, diagnóstico, dificultad, dominio, calendario, recomendaciones y 128 historiales sintéticos. `src/infra/progress.test.ts` comprueba la transacción de diagnóstico entre conexiones, el aislamiento de perfiles, la restauración y compatibilidad de v1/v2 y la protección contra comandos obsoletos. `e2e/adaptive.spec.ts` practica el recorrido desde los mismos controles del estudiante, con perfiles ficticios de prueba. La suite completa conserva los 169,000 casos matemáticos y usa Chromium, Firefox y WebKit. Resultados y capturas se enlazan desde [estado](PROJECT_STATUS.md).
+
+La corrida final `npm.cmd run test:e2e -- --output test-results/fase-06-cierre --reporter=dot` aprobó 177 casos sobre una compilación. Vitest aprobó 254. La galería local se abre desde `test-results/fase-06/index.html`. Consulte el [registro de cierre](PROJECT_STATUS.md#verificación-de-cierre) para las medidas y limitaciones.

@@ -4,7 +4,7 @@ import type { Destination } from '../catalog/math'
 import type { Difficulty } from '../domain/exercises'
 
 type ActionProps = { children: ReactNode; variant?: 'primary' | 'secondary' | 'text' } & (
-  { href: string } | { onClick: () => void; dialog?: boolean }
+  { href: string } | { onClick: () => void; dialog?: boolean; disabled?: boolean }
 )
 export function Action(props: ActionProps) {
   const className = 'action ' + (props.variant ?? 'primary')
@@ -17,6 +17,7 @@ export function Action(props: ActionProps) {
       type="button"
       className={className}
       onClick={props.onClick}
+      disabled={props.disabled}
       aria-haspopup={props.dialog ? 'dialog' : undefined}
     >
       {props.children}

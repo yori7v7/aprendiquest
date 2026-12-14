@@ -2,6 +2,10 @@ import { useState, type Dispatch, type SetStateAction } from 'react'
 import { ArrowLeft, ArrowRight, Compass, Pencil } from 'lucide-react'
 import { pilots, type Pilot } from '../../catalog/pilots'
 import { activityFor } from '../../catalog/activities'
+import { transferTarget } from '../../catalog/learning'
+import { indexEvidence } from '../../domain/adaptive/evidence'
+import { recommendDifficulty } from '../../domain/adaptive/difficulty'
+import { prepareReview } from '../../domain/adaptive/review'
 import { worlds } from '../../catalog/math'
 import { difficulties, difficultyLabels } from '../../domain/education/generator'
 import type { Difficulty } from '../../domain/exercises'
@@ -21,6 +25,7 @@ import { Questy } from '../../ui/Questy'
 export type GuestAssessment = { activityId: string; state: Session }
 type Access = {
   assessmentId: string | undefined
+  review: boolean
   guestAssessment: GuestAssessment | null
   setGuestAssessment: Dispatch<SetStateAction<GuestAssessment | null>>
 }
@@ -65,7 +70,10 @@ export function Practice({
             ))}
         </ul>
       </nav>
-      <p>
+      <p className="local-actions">
+        <Action variant="secondary" href={link('ruta')}>
+          Mi ruta
+        </Action>
         <Action variant="secondary" href={link('ayuda')}>
           Biblioteca de ayuda
         </Action>
@@ -94,6 +102,7 @@ function PracticeActivity({
   save,
   assessmentId,
   guestAssessment,
+  review,
   setGuestAssessment,
 }: { pilot: Pilot; save: LocalSave | undefined } & Access) {
   const [guest, setGuest] = useState<Session | null>(null)
@@ -118,8 +127,20 @@ function PracticeActivity({
       )
     }
   }
-  const [difficulty, setDifficulty] = useState<Difficulty>('beginner')
-  const [mode, setMode] = useState<Mode>('practice')
+  const isReview = review && !!save
+  const reviewContext =
+    isReview || saved?.state.settings.purpose === 'review' || session?.settings.purpose === 'review'
+  const [suggested] = useState(() =>
+    recommendDifficulty(
+      save ? (indexEvidence(save.state.sessions, transferTarget).get(pilot.objectiveId) ?? []) : [],
+    ),
+  )
+  const [difficulty, setDifficulty] = useState<Difficulty>(
+    isReview && ['beginner', 'easy'].includes(suggested.difficulty)
+      ? 'intermediate'
+      : suggested.difficulty,
+  )
+  const [mode, setMode] = useState<Mode>(isReview ? 'assessment' : 'practice')
   const [error, setError] = useState('')
   const world = worlds.find((w) => w.id === pilot.worldId)!
   const begin = async () => {
@@ -127,13 +148,21 @@ function PracticeActivity({
     setStarting(true)
     const id = crypto.randomUUID()
     try {
-      const state = startSession(pilot, {
+      const settings = {
         id,
         seed: id,
         difficulty,
         mode,
         count: mode === 'assessment' ? 10 : 5,
-      })
+      }
+      const known = new Set(
+        save?.state.sessions
+          .filter((entry) =>
+            entry.state.queue.some(({ question }) => question.objectiveId === pilot.objectiveId),
+          )
+          .flatMap((entry) => entry.state.queue.map(({ question }) => question.fingerprint)),
+      )
+      const state = isReview ? prepareReview(pilot, settings, known) : startSession(pilot, settings)
       if (save) {
         const committed = await commit({
           type: 'start',
@@ -170,7 +199,20 @@ function PracticeActivity({
           {error}
         </p>
       )}
-      <LessonGuide id={pilot.id} assessment={assessmentId !== undefined} />
+      {reviewContext && <p className="status">Repaso independiente</p>}
+      {assessmentId === 'diagnostico' && (
+        <p className="storage-message">
+          Para iniciar otra evaluación,{' '}
+          <a className="more" href={link('diagnostico')}>
+            regresa al diagnóstico
+          </a>
+          .
+        </p>
+      )}
+      <LessonGuide
+        id={pilot.id}
+        assessment={assessmentId !== undefined || (isReview && session?.stage !== 'complete')}
+      />
       {!session && <TableLinks id={pilot.id} save={save} />}
       {!save && guestExam && guestExam.stage !== 'complete' && (
         <Action
@@ -186,7 +228,7 @@ function PracticeActivity({
         <Exercise
           session={session}
           award={
-            save
+            save && session.settings.purpose !== 'review'
               ? wallet(
                   save.state.rewards.filter((event) => event.evidenceId === session.settings.id),
                 )
@@ -215,9 +257,11 @@ function PracticeActivity({
           <h2>Sesión guardada</h2>
           <p>
             Ejercicio {saved.state.index + 1} de {saved.state.queue.length} ·{' '}
-            {saved.state.settings.mode === 'assessment'
-              ? 'Evaluación independiente'
-              : 'Práctica con ayuda'}
+            {saved.state.settings.purpose === 'review'
+              ? 'Repaso independiente'
+              : saved.state.settings.mode === 'assessment'
+                ? 'Evaluación independiente'
+                : 'Práctica con ayuda'}
             .
           </p>
           <p>Tus respuestas, pistas y recompensas se conservan.</p>
@@ -247,27 +291,40 @@ function PracticeActivity({
           <WorldArt id={world.id} />
           <div>
             <h2>Prepara tu actividad</h2>
-            <label htmlFor="nivel">Dificultad</label>
-            <select
-              id="nivel"
-              value={difficulty}
-              onChange={(e) => setDifficulty(e.target.value as Difficulty)}
-            >
-              {difficulties.map((level) => (
-                <option key={level} value={level}>
-                  {difficultyLabels[level]}
-                </option>
-              ))}
-            </select>
-            <label htmlFor="modo">Modo</label>
-            <select id="modo" value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
-              <option value="practice">Práctica con ayuda</option>
-              <option value="assessment">Evaluación independiente</option>
-            </select>
+            {isReview ? (
+              <p>Dificultad del repaso: {difficultyLabels[difficulty]}</p>
+            ) : (
+              <>
+                <label htmlFor="nivel">Dificultad</label>
+                <select
+                  id="nivel"
+                  value={difficulty}
+                  onChange={(e) => setDifficulty(e.target.value as Difficulty)}
+                >
+                  {difficulties.map((level) => (
+                    <option key={level} value={level}>
+                      {difficultyLabels[level]}
+                    </option>
+                  ))}
+                </select>
+              </>
+            )}
+            {save && !isReview && <p>{suggested.reason}</p>}
+            {!isReview && (
+              <>
+                <label htmlFor="modo">Modo</label>
+                <select id="modo" value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
+                  <option value="practice">Práctica con ayuda</option>
+                  <option value="assessment">Evaluación independiente</option>
+                </select>
+              </>
+            )}
             <p>
-              {mode === 'practice'
-                ? 'Cinco ejercicios con pistas y opción de volver a intentar.'
-                : 'Diez ejercicios, un intento por pregunta. Podrás ver las soluciones al terminar.'}{' '}
+              {isReview
+                ? 'Cinco ejercicios sin pistas. Las explicaciones aparecen al terminar.'
+                : mode === 'practice'
+                  ? 'Cinco ejercicios con pistas y opción de volver a intentar.'
+                  : 'Diez ejercicios, un intento por pregunta. Podrás ver las soluciones al terminar.'}{' '}
               {save
                 ? 'Tu avance confirmado queda guardado.'
                 : 'Sin perfil, la sesión se reinicia si recargas o sales.'}
@@ -281,7 +338,11 @@ function PracticeActivity({
               className="action primary"
               type="button"
               onClick={() => void begin()}
-              disabled={starting || (!save && mode === 'assessment' && assessmentId !== undefined)}
+              disabled={
+                starting ||
+                (mode === 'assessment' && assessmentId === 'diagnostico') ||
+                (!save && mode === 'assessment' && assessmentId !== undefined)
+              }
             >
               <Pencil aria-hidden size={20} /> Iniciar actividad
             </button>

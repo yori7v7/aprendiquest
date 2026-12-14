@@ -35,7 +35,15 @@ export function TableLinks({ id, save }: { id: string; save: LocalSave | undefin
   )
 }
 
-export function WorldLessons({ worldId, save }: { worldId: WorldId; save: LocalSave | undefined }) {
+export function WorldLessons({
+  worldId,
+  save,
+  learningLabels,
+}: {
+  worldId: WorldId
+  save: LocalSave | undefined
+  learningLabels?: ReadonlyMap<string, string> | undefined
+}) {
   const units = unitsFor(worldId)
   if (!units.size) return null
   const records = save?.state.sessions ?? []
@@ -80,6 +88,9 @@ export function WorldLessons({ worldId, save }: { worldId: WorldId; save: LocalS
               <li key={lesson.id}>
                 <a href={practiceLink(lesson.id)}>{lesson.title}</a>
                 <p>{lesson.objective}</p>
+                {learningLabels?.has(lesson.id) && (
+                  <span className="status">{learningLabels.get(lesson.id)}</span>
+                )}
                 <WorldActivity save={save} activityId={lesson.id} />
               </li>
             ))}

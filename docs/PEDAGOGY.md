@@ -29,3 +29,7 @@ Los sectores de los modelos circulares tienen la misma abertura y área; las bar
 En geometría conviene explorar primero una retícula, luego describir lados, ángulos y diagonales. Una figura puede cumplir varias definiciones. Las ilustraciones de prismas son esquemas y el plegado del ejemplo distingue caras que se superponen de las que cierran el cubo. En superficie, pide justificar cuántas casillas cubre y qué segmentos tocan el exterior antes de usar fórmulas. Las gráficas empiezan en cero, muestran escala y pueden consultarse también como tabla.
 
 La biblioteca conserva el acceso abierto a contenidos completados y ofrece una referencia contextual de conceptos, relaciones, fórmulas y ejemplos. En evaluación, la ayuda se reserva hasta finalizar. Las misiones integran materiales, compras, diseño del lugar, duración y una decisión final específica, con progreso confirmado por etapas. Sus resultados no acreditan dominio escolar.
+
+## Ruta y consolidación
+
+Una misión diagnóstica opcional ofrece una muestra breve y respeta omisiones. La ruta usa indicios para proponer refuerzo, un repaso o una lección nueva. La aprobación de una evaluación se muestra como resultado de esa sesión; la confirmación posterior y la recuperación diferida se registran aparte. El estudiante puede ajustar la dificultad y explorar libremente cualquier lección. Los repasos se agrupan y una ausencia no reduce recompensas. Los [criterios adaptativos](ADAPTIVE_LEARNING.md) separan evidencia, dominio, dificultad y principios respaldados por investigación.

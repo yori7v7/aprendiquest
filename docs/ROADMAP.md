@@ -1,17 +1,18 @@
 # Fases
 
-| Fase | Entrega prevista                                                             |
-| ---- | ---------------------------------------------------------------------------- |
-| 00   | Fundación, contratos, revisión curricular, documentación, portada y pruebas. |
-| 01   | Identidad visual, sistema de diseño, mascota y navegación.                   |
-| 02   | Motor de ejercicios, semillas y validadores matemáticos.                     |
-| 03   | Perfiles, progreso local, persistencia y gamificación.                       |
-| 04   | Números y aritmética.                                                        |
-| 05   | Fracciones, decimales, geometría, medición, tiempo y datos.                  |
-| 06   | Diagnóstico, adaptación, dominio y repaso.                                   |
-| 07   | Panel familiar y respaldos.                                                  |
-| 08   | PWA, instalación, actualizaciones y recuperación sin conexión.               |
-| 09   | Auditoría de accesibilidad, usabilidad, rendimiento y calidad.               |
-| 10   | GitHub Pages y validación pública.                                           |
+AprendiQuest es una web estática para uso doméstico supervisado. Los perfiles, resultados y ajustes se guardan en el navegador, principalmente en un mismo dispositivo.
 
-Cada cierre exige pruebas ejecutadas, documentación al día, revisión del diff y registro de limitaciones en [estado](PROJECT_STATUS.md). Esperar autorización explícita antes de pasar a la siguiente fase.
+| Fase | Entrega                                                                                             |
+| ---- | --------------------------------------------------------------------------------------------------- |
+| 00   | Fundación, contratos, currículo, portada y pruebas.                                                 |
+| 01   | Identidad visual, mascota y navegación.                                                             |
+| 02   | Motor de ejercicios, semillas y validadores matemáticos.                                            |
+| 03   | Perfiles, progreso local y gamificación.                                                            |
+| 04   | Números y aritmética.                                                                               |
+| 05   | Matemáticas complementarias y aventuras.                                                            |
+| 06   | Diagnóstico opcional, aprendizaje adaptativo, dominio, prerrequisitos, repaso y ruta personalizada. |
+| 07   | Panel sencillo de tutores, estadísticas educativas y gestión local de datos.                        |
+| 08   | Auditoría integral, optimización, accesibilidad y corrección de errores.                            |
+| 09   | Repositorio remoto, GitHub Actions, GitHub Pages y documentación para portafolio.                   |
+
+Las fases 00–05 conservan sus avances. La PWA, la instalación y el uso offline quedan como posibles ampliaciones futuras. La arquitectura admite grados y materias adicionales cuando se autoricen. Cada cierre exige pruebas ejecutadas, documentación actualizada, revisión del diff y registro en [estado](PROJECT_STATUS.md). Avanzar tras autorización explícita.

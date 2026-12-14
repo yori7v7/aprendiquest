@@ -46,3 +46,9 @@ El archivo sin cifrar contiene el alias y el progreso. Si el navegador elimina s
 Se conservaron IndexedDB v2, respaldo v1, generadores de los pilotos y formato de historial. Las preguntas nuevas añaden campos opcionales y modalidades validadas. El registro compartido recupera tanto los datos previos como las lecciones; la prueba de respaldo mixto reproduce semilla, pregunta, intento y recompensa. Las tablas del 1 al 10 y su modo combinado usan la misma cuota diaria de actividad y la misma huella para factores conmutados. El balance y las recompensas siguen derivándose de los eventos confirmados.
 
 La fase 05 conserva IndexedDB v2 y respaldo v1. Se amplió a cien el máximo de partes que puede contener una respuesta serializada para las cuadrículas de centésimos. Los validadores de cada actividad comprueban tipo, rango y relación con el ejercicio reproducido. Se probaron respaldos mixtos con una sesión previa y fracciones, compras, redes, medidas, reloj, datos y misiones. La sesión del invitado permanece en memoria y la del perfil guarda cada etapa confirmada con sus recompensas.
+
+## Compatibilidad de la fase 06
+
+IndexedDB sigue en v2. El registro de un perfil puede contener un diagnóstico y sus respuestas confirmadas, un interés de exploración y fechas de aplazamiento. El repaso conserva propósito, dificultad, semilla y revisión de la sesión. Las evidencias y el dominio se calculan a partir de los intentos, con independencia de los saldos.
+
+El respaldo conserva v1 para historiales anteriores y usa v2 cuando incluye acciones adaptativas. El lector reconstruye ambas versiones. La validación del historial y las transacciones conservan perfiles, recompensas y respuestas confirmadas al recuperar una sesión o reemplazar un perfil. [Reglas adaptativas](ADAPTIVE_LEARNING.md)

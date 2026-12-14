@@ -9,6 +9,7 @@ export interface SessionSettings {
   id: string
   seed: string
   mode: Mode
+  purpose?: 'review'
   difficulty: Difficulty
   count: number
 }
@@ -38,6 +39,8 @@ export type SessionEvent = { presentationId: string; revision: number } & (
 
 export function startSession(activity: ActivityDefinition, settings: SessionSettings): Session {
   const { id, seed, difficulty, count } = settings
+  if (settings.purpose === 'review' && (settings.mode !== 'assessment' || count !== 5))
+    throw new RangeError('Un repaso independiente contiene cinco ejercicios.')
   if (!id || !Number.isInteger(count) || count < 1 || count > 10)
     throw new RangeError('La sesión admite de 1 a 10 ejercicios.')
   const random = seeded(seed + '|positions')
@@ -155,7 +158,12 @@ export function transition(session: Session, event: SessionEvent): Session {
         topicId: question.objectiveId,
         objectiveId: question.objectiveId,
         exercise: question.key,
-        mode: session.settings.mode === 'assessment' ? 'assessment' : 'assisted',
+        mode:
+          session.settings.purpose === 'review'
+            ? 'review'
+            : session.settings.mode === 'assessment'
+              ? 'assessment'
+              : 'assisted',
         submission,
         hintsUsed: session.hints,
         correct: outcome.feedback.correct,

@@ -1,5 +1,6 @@
 import { transition } from '../education/session'
 import { accessories } from './catalog'
+import { activeDiagnosis, applyLearning } from './learning-state'
 import { isDay } from './dates'
 import { learningRewards, owns, wallet } from './reward-rules'
 import { activeFor, type Command, type GameState, type LocalSave } from './types'
@@ -16,8 +17,22 @@ function changeState(state: GameState, command: Command): GameState {
   const latest = state.days.at(-1)
   const day = latest && command.day < latest ? latest : command.day
   switch (command.type) {
+    case 'diagnostic-start':
+      if (
+        state.sessions.some(
+          (session) => session.status === 'active' && session.state.settings.mode === 'assessment',
+        )
+      )
+        return state
+      // Las acciones de aprendizaje se confirman en la misma transacción que el perfil.
+      return withLearning(state, applyLearning(state.learning, command, day))
+    case 'diagnostic-step':
+    case 'select-world':
+    case 'defer-objective':
+      return withLearning(state, applyLearning(state.learning, command, day))
     case 'start':
       if (
+        (command.state.settings.mode === 'assessment' && activeDiagnosis(state.learning)) ||
         activeFor(state, command.activityId) ||
         state.sessions.some((s) => s.state.settings.id === command.state.settings.id)
       )
@@ -87,9 +102,12 @@ function changeState(state: GameState, command: Command): GameState {
       const next = { ...state, sessions: state.sessions.map((s) => (s === previous ? current : s)) }
       const scored = session.attempts.length > previous.state.attempts.length
       if (scored && !next.days.includes(day)) next.days = [...next.days, day]
-      if (scored || current.status === 'complete')
+      if (session.settings.purpose !== 'review' && (scored || current.status === 'complete'))
         next.rewards = learningRewards(next, previous, current, day)
       return next
     }
   }
+}
+function withLearning(state: GameState, learning: GameState['learning']): GameState {
+  return !learning || learning === state.learning ? state : { ...state, learning }
 }

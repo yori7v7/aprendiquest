@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, Check, Lightbulb } from 'lucide-react'
 import { current, summarize, type Session, type SessionEvent } from '../../domain/education/session'
+import { defaultPolicy } from '../../domain/learning'
 import { difficultyLabels } from '../../domain/education/generator'
 import { Action, Progress } from '../../ui/Controls'
 import { Questy } from '../../ui/Questy'
@@ -176,6 +177,18 @@ function Summary({ session, restart, award }: Pick<Props, 'session' | 'restart' 
         <Questy pose="cheer" />
         <div>
           <p>¡Terminaste el recorrido!</p>
+          {session.settings.purpose === 'review' ? (
+            <p>Repaso registrado en tu ruta.</p>
+          ) : (
+            session.settings.mode === 'assessment' && (
+              <p>
+                {result.independent >= defaultPolicy.requiredIndependent
+                  ? 'Evaluación aprobada.'
+                  : 'Puedes volver a prepararte para la evaluación.'}{' '}
+                {result.independent} de {result.total} aciertos independientes.
+              </p>
+            )
+          )}
           <ul className="session-metrics">
             <li>
               <strong>
@@ -232,6 +245,11 @@ function Summary({ session, restart, award }: Pick<Props, 'session' | 'restart' 
       </div>
       <div className="exercise-actions">
         <Action onClick={restart}>Nueva sesión</Action>
+        {session.settings.purpose === 'review' && (
+          <Action variant="secondary" href={link('ruta')}>
+            Volver a mi ruta
+          </Action>
+        )}
         <Action variant="secondary" href={link('practica')}>
           Ver otras actividades
         </Action>

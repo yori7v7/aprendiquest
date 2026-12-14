@@ -1,0 +1,36 @@
+# Aprendizaje adaptativo y repaso local
+
+La ruta de AprendiQuest organiza práctica doméstica supervisada de Matemáticas de cuarto. Los resultados son indicios educativos. Los criterios y sus umbrales se diseñaron para esta aplicación y requieren revisión con docentes y estudiantes.
+
+## Datos y decisiones
+
+| Módulo          | Operación                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Diagnóstico     | Selecciona una pregunta por cada uno de los once mundos curriculares. Después formula hasta tres seguimientos distintos, priorizando dificultades para explorar un prerrequisito. Cada respuesta u omisión se confirma al guardarla. Una sola observación, el empate de indicios y una omisión se presentan como evidencia insuficiente. Un mundo al que todavía no se llegó queda sin evaluar.                                             |
+| Evidencias      | Lee intentos confirmados y los vincula a la presentación y la clave exacta que los generó. Distingue primer acierto, pistas, corrección posterior, intento independiente, repaso, forma y antigüedad. Las huellas canónicas deduplican tablas y fracciones equivalentes. El modo guiado aporta evidencia de práctica. La transferencia de misiones se registra solo en pasos con correspondencia explícita y sirve como contexto adicional. |
+| Prerrequisitos  | El catálogo asigna un objetivo estable a cada actividad. Se valida que los objetivos y sus actividades existan, que las relaciones de preparación no formen ciclos y que cada objetivo tenga una ruta alcanzable. Las relaciones complementarias son referencias, incluso bidireccionales. Dos aciertos independientes sin dificultades recientes o dominio histórico habilitan la etapa correspondiente en la ruta guiada.                 |
+| Dificultad      | Una ventana de hasta seis ejercicios distintos, por objetivo, empieza a decidir desde cuatro. Para subir un nivel se exige al menos 80 % de aciertos iniciales sin pistas y al menos dos independientes. Tres primeros errores pueden bajar un nivel. Se reinicia la ventana tras cada cambio, y se decide al cerrar una sesión. El estudiante puede elegir cualquier dificultad en práctica libre.                                         |
+| Recomendaciones | Primero ofrece continuar una sesión y considera los repasos y la necesidad de apoyo. Reserva una opción nueva o de preparación. La ruta presenta hasta tres pasos de mundos distintos y considera el interés elegido y los mundos visitados recientemente. Se puede posponer una sugerencia para mañana o elegir cualquier lección.                                                                                                         |
+
+## Dominio y repaso
+
+1. **Por descubrir, explorando, aprendiendo.** La cobertura aumenta con ejercicios distintos. Menos de tres abre la exploración. Las primeras respuestas ayudan a distinguir cuándo conviene guiarlas o consolidarlas.
+2. **En consolidación.** Cuatro aciertos iniciales sin pistas orientan la práctica. Una evaluación independiente de 9 de 10 en dificultad intermedia o superior programa la confirmación, un día después.
+3. **Dominio demostrado.** Después de al menos un día, se acepta otra evaluación independiente de 9 de 10 o un repaso independiente de 4 de 5. Se requieren al menos tres ejercicios fuera de la primera evaluación. Para una colección finita declarada, como los diez modelos de décimos, la verificación diferida puede usar otra secuencia de la colección sin aumentar el total de evidencias distintas.
+4. **Dominio retenido.** Recuperación independiente satisfactoria después del siguiente intervalo de tres días. Los repasos oportunos posteriores amplían a 7, 14, 30 o 60 días. Dos errores en un repaso programado recomiendan reforzar y repetir un día después; el logro histórico sigue visible. La ausencia hace que el repaso esté disponible y conserva el estado y las recompensas.
+
+Los intervalos, ventanas, dificultad mínima y umbrales se definen en `src/domain/adaptive/policy.ts`. El plan usa un reloj inyectado y tiempo transcurrido en bloques de 24 horas; la fecha mostrada usa la zona local. Retroceder el reloj aplaza la disponibilidad y un salto del reloj del dispositivo puede anticiparla. El diagnóstico y el repaso no abonan fichas, XP, estrellas ni premios por evento. Los ejercicios de repaso se seleccionan entre semillas reproducibles para maximizar novedades. La evaluación congelada se reabre con las mismas preguntas y dificultad.
+
+El mapa cuenta **objetivos de cuarto con dominio actual / total de objetivos de cuarto de ese mundo**. Los objetivos de apoyo y ampliación siguen visibles por lección. Los estados de las misiones se consultan por actividad y se conservan sus recompensas registradas.
+
+## Recuperación y compatibilidad
+
+IndexedDB conserva el esquema físico v2. El registro de cada perfil agrega opcionalmente diagnóstico, interés y objetivos pospuestos. El diagnóstico persiste las preguntas y respuestas confirmadas. Para recuperar un repaso se mantienen propósito, semilla, orden, dificultad y revisión. La proyección de evidencias y dominio se deriva de las sesiones existentes, sin duplicar saldos ni almacenar porcentajes.
+
+El exportador genera respaldo v1 cuando el historial solo usa funciones anteriores y v2 cuando incluye acciones adaptativas. El lector acepta los dos. Reconstruye planes y sesiones, comprueba su forma canónica y rechaza acciones duplicadas, vencidas o de otra generación del perfil. Los intentos previos conservan su modalidad y nunca reciben metadatos inventados. La confirmación de borrados o reemplazos sigue correspondiendo al flujo local.
+
+## Fundamento y límites
+
+Espaciar la práctica y recuperar activamente lo aprendido son estrategias respaldadas por guías educativas. La investigación sobre espaciamiento también muestra que el intervalo útil depende del momento en que se desea recuperar lo aprendido. Los plazos y umbrales de AprendiQuest son configuraciones operativas, no baremos, certificaciones ni parámetros psicométricos. [Guía del Institute of Education Sciences](https://ies.ed.gov/ncee/wwc/PracticeGuide/1) · [Síntesis sobre práctica distribuida](https://pubmed.ncbi.nlm.nih.gov/16719566/)
+
+Se probaron 128 historiales sintéticos de doce sesiones cada uno (1,536 sesiones simuladas). Las simulaciones cubren apoyos, prácticas repetidas, dificultades, confirmaciones y ausencias; no se realizaron con niñas ni niños reales. Quedan pendientes revisión docente y validación con lectores de pantalla y dispositivos físicos.

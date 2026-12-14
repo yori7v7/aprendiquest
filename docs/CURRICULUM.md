@@ -99,3 +99,7 @@ Cotejo de las columnas de tercero y cuarto de las [pp. 48–51 de la SEP](https:
 ## Límites
 
 Revisión documental del bloque matemático, sin certificación oficial ni dictamen jurídico exhaustivo sobre reformas posteriores. La síntesis agrupa PDA y omite detalles lingüísticos y ejemplos. Antes de escribir cada unidad, cotejar la redacción completa y sus límites, revisar cambios de la SEP y contextualizar con docentes y el programa analítico escolar. Quedan pendientes la revisión docente, adaptación a lenguas pertinentes y la trazabilidad individual de las lecciones de fases futuras.
+
+## Ruta de fase 06
+
+El [catálogo de aprendizaje](../src/catalog/learning.ts) enlaza las 159 lecciones y 179 actividades a objetivos estables de la matriz anterior. Los requisitos, sugerencias de refuerzo y relaciones complementarias son decisiones pedagógicas de AprendiQuest. La preparación se recomienda sin impedir la exploración libre. Solo los pasos de misión con una correspondencia declarada aportan contexto de transferencia. El diagnóstico muestrea los once mundos curriculares y no modifica el programa de cuarto ni sustituye la evaluación docente.

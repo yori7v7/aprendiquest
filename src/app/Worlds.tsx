@@ -30,6 +30,14 @@ import { WorldArt } from '../ui/Scenery'
 import { link, listLink, worldLink, practiceLink } from './routes'
 
 type World = (typeof worlds)[number]
+type EducationalSummary = { required: number; observed: number; attained: number }
+function EducationalLine({ summary }: { summary: EducationalSummary }) {
+  return summary.required > 0 ? (
+    <span className="educational-progress">
+      {summary.attained} de {summary.required} objetivos con dominio actual
+    </span>
+  ) : null
+}
 const icons = {
   numeros: Crown,
   sumas: Trees,
@@ -53,13 +61,22 @@ function NumberTag({ world }: { world: World }) {
     </span>
   )
 }
-export function WorldCard({ world, list = false }: { world: World; list?: boolean }) {
+export function WorldCard({
+  world,
+  list = false,
+  summary,
+}: {
+  world: World
+  list?: boolean
+  summary?: EducationalSummary | undefined
+}) {
   return (
     <a className="world-card" href={worldLink(world.id, list)}>
       <WorldArt id={world.id} />
       <div className="caption">
         <NumberTag world={world} />
         <strong>{world.title}</strong>
+        {summary && <EducationalLine summary={summary} />}
         {list && <Status value={world.availability} />}
         <ChevronRight aria-hidden />
       </div>
@@ -67,7 +84,13 @@ export function WorldCard({ world, list = false }: { world: World; list?: boolea
   )
 }
 
-export function Worlds({ list }: { list: boolean }) {
+export function Worlds({
+  list,
+  summaries,
+}: {
+  list: boolean
+  summaries?: ReadonlyMap<string, EducationalSummary>
+}) {
   return (
     <>
       <div className="catalog-head">
@@ -90,7 +113,7 @@ export function Worlds({ list }: { list: boolean }) {
       <ol className={list ? 'world-list' : 'trail'}>
         {worlds.map((world) => (
           <li key={world.id}>
-            <WorldCard world={world} list={list} />
+            <WorldCard world={world} list={list} summary={summaries?.get(world.id)} />
           </li>
         ))}
       </ol>
@@ -101,10 +124,12 @@ export function Detail({
   world,
   list,
   save,
+  educational,
 }: {
   world: World
   list: boolean
   save: LocalSave | undefined
+  educational?: { summary: EducationalSummary; labels: ReadonlyMap<string, string> }
 }) {
   const index = worlds.indexOf(world)
   const activities = pilotsFor(world.id)
@@ -140,7 +165,16 @@ export function Detail({
           </div>
         </aside>
       </div>
-      <WorldLessons worldId={world.id} save={save} />
+      {educational && educational.summary.required > 0 && (
+        <div className="panel">
+          <h2>Progreso educativo</h2>
+          <EducationalLine summary={educational.summary} />
+          <p>
+            {educational.summary.observed} de {educational.summary.required} objetivos explorados
+          </p>
+        </div>
+      )}
+      <WorldLessons worldId={world.id} save={save} learningLabels={educational?.labels} />
       {activities.length > 0 ? (
         <InfoCard title="Actividades iniciales">
           <p>
@@ -155,6 +189,9 @@ export function Detail({
                   {activity.title}
                   <ArrowRight aria-hidden size={18} />
                 </a>
+                {educational?.labels.has(activity.objectiveId) && (
+                  <span className="status">{educational.labels.get(activity.objectiveId)}</span>
+                )}
                 <WorldActivity save={save} activityId={activity.id} />
               </li>
             ))}

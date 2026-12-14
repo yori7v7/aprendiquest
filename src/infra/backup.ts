@@ -1,3 +1,6 @@
+import { diagnosticPlan, learningGraph } from '../catalog/learning'
+import { worlds } from '../catalog/math'
+import type { DiagnosticMove } from '../domain/adaptive/diagnosis'
 import { activityFor } from '../catalog/activities'
 import { difficulties } from '../domain/education/generator'
 import { startSession, type SessionEvent, type SessionSettings } from '../domain/education/session'
@@ -114,23 +117,27 @@ function readEvent(raw: unknown, sessionId: string): SessionEvent {
   return command
 }
 
-function readStart(input: Record<string, unknown>, day: string): Command {
+function readStart(input: Record<string, unknown>, day: string, version: number): Command {
   const pilot = typeof input.activityId === 'string' ? activityFor(input.activityId) : undefined
   if (!pilot || pilot.worldId !== input.worldId) throw new Error('Actividad o mundo desconocido.')
   const settings = record(record(input.state).settings)
+  const review = settings.purpose === 'review'
   if (
+    (settings.purpose !== undefined &&
+      (!review || version !== 2 || settings.mode !== 'assessment')) ||
     !isId(settings.id) ||
     !isId(settings.seed) ||
     !difficulties.some((value) => value === settings.difficulty) ||
     (settings.mode !== 'practice' && settings.mode !== 'assessment') ||
-    settings.count !== (settings.mode === 'assessment' ? 10 : 5)
+    settings.count !== (settings.mode === 'assessment' && !review ? 10 : 5)
   )
     throw new Error('Configuración de actividad inválida.')
   const state = startSession(pilot, {
     id: settings.id,
     seed: settings.seed,
     mode: settings.mode,
-    count: settings.mode === 'assessment' ? 10 : 5,
+    count: settings.mode === 'assessment' && !review ? 10 : 5,
+    ...(review ? { purpose: 'review' as const } : {}),
     difficulty: settings.difficulty as SessionSettings['difficulty'],
   })
   const expected = {
@@ -146,13 +153,59 @@ function readStart(input: Record<string, unknown>, day: string): Command {
   return expected
 }
 
-function readCommand(raw: unknown): Command {
+function validInstant(value: unknown): value is string {
+  return (
+    typeof value === 'string' &&
+    /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(value) &&
+    Number.isFinite(Date.parse(value)) &&
+    new Date(value).toISOString() === value
+  )
+}
+function readDiagnosisMove(raw: unknown): DiagnosticMove {
+  const input = record(raw)
+  const { type, probeId, at, revision, response } = input
+  let move: DiagnosticMove
+  if (
+    type === 'finish' &&
+    Number.isInteger(revision) &&
+    Number(revision) >= 0 &&
+    Number(revision) <= 14
+  )
+    move = { type, revision: Number(revision) }
+  else if (type === 'answer' && isId(probeId) && validInstant(at) && answerValid(response))
+    move = { type, probeId, at, response }
+  else if (type === 'skip' && isId(probeId) && validInstant(at)) move = { type, probeId, at }
+  else throw new Error('Paso de diagnóstico inválido.')
+  same(raw, move)
+  return move
+}
+function readCommand(raw: unknown, version: number): Command {
   const input = record(raw)
   const { type, day, sessionId, itemId } = input
   if (!isDay(day)) throw new Error('Fecha de práctica inválida.')
-  if (type === 'start') return readStart(input, day)
+  if (type === 'start') return readStart(input, day, version)
   let command: Command
-  if (type === 'step' && isId(sessionId)) {
+  if (version === 2 && type === 'diagnostic-start') {
+    const { id, seed } = record(input.plan)
+    if (!isId(id) || !isId(seed)) throw new Error('Identidad diagnóstica inválida.')
+    command = { type, day, plan: diagnosticPlan(id, seed) }
+  } else if (version === 2 && type === 'diagnostic-step' && isId(input.diagnosisId)) {
+    command = { type, day, diagnosisId: input.diagnosisId, move: readDiagnosisMove(input.move) }
+  } else if (
+    version === 2 &&
+    type === 'select-world' &&
+    (input.world === null ||
+      (typeof input.world === 'string' && worlds.some((world) => world.id === input.world)))
+  ) {
+    command = { type, day, world: input.world }
+  } else if (
+    version === 2 &&
+    type === 'defer-objective' &&
+    typeof input.objectiveId === 'string' &&
+    learningGraph().nodes.has(input.objectiveId)
+  ) {
+    command = { type, day, objectiveId: input.objectiveId }
+  } else if (type === 'step' && isId(sessionId)) {
     command = { type, day, sessionId, event: readEvent(input.event, sessionId) }
   } else if (type === 'abandon' && isId(sessionId)) {
     command = { type, day, sessionId }
@@ -173,7 +226,15 @@ export const backup: BackupCodec = {
   export(save) {
     const serialized = encodeExact({
       format: 'aprendiquest',
-      version: 1,
+      version: save.history.some(
+        (command) =>
+          ['diagnostic-start', 'diagnostic-step', 'select-world', 'defer-objective'].includes(
+            command.type,
+          ) ||
+          (command.type === 'start' && command.state.settings.purpose === 'review'),
+      )
+        ? 2
+        : 1,
       ruleVersion: 1,
       profile: save.profile,
       history: save.history,
@@ -194,7 +255,7 @@ export const backup: BackupCodec = {
       const { format, version, ruleVersion, profile, history } = decoded
       if (
         format !== 'aprendiquest' ||
-        version !== 1 ||
+        (version !== 1 && version !== 2) ||
         ruleVersion !== 1 ||
         Object.keys(decoded).length !== 5
       )
@@ -203,7 +264,7 @@ export const backup: BackupCodec = {
       let state = freshSave(profileFrom(profile))
       const validated: Command[] = []
       for (const raw of history) {
-        const command = readCommand(raw)
+        const command = readCommand(raw, version)
         const next = applyCommand(state, command)
         if (next === state)
           throw new Error('El historial contiene una acción repetida o fuera de orden.')
