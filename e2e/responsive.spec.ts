@@ -45,7 +45,7 @@ for (const [width, height] of sizes) {
         if (info.project.name === 'chromium' && representative.includes(width)) {
           await page.evaluate(() => document.fonts.ready)
           await page.screenshot({
-            path: 'test-results/fase-04/interfaz/' + width + 'x' + height + '/' + name + '.png',
+            path: 'test-results/fase-05/interfaz/' + width + 'x' + height + '/' + name + '.png',
             fullPage: width >= 960,
           })
         }

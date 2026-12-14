@@ -14,6 +14,7 @@ export const difficultyLabels: Record<Difficulty, string> = {
 export interface GenerationContext {
   level: 0 | 1 | 2 | 3 | 4
   random: RandomSource
+  seed?: string
   choicePosition?: number
 }
 export type DraftQuestion = Omit<
@@ -28,6 +29,7 @@ export interface ActivityDefinition {
   title: string
   objectiveId: string
   rewardScope?: string
+  sequenceLength?: number
   objective: string
   build(context: GenerationContext): DraftQuestion
 }
@@ -44,6 +46,7 @@ export function generate(
   const { fingerprintOperands, ...draft } = activity.build({
     level,
     random,
+    seed,
     ...(choicePosition === undefined ? {} : { choicePosition }),
   })
   const question = {

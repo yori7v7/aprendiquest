@@ -29,3 +29,7 @@ La barra inferior deja espacio a un área de contenido desplazable por debajo de
 El enlace activo emplea fondo, subrayado y `aria-current`. Hay un atajo de teclado al contenido, foco programático al navegar y cierre del diálogo por botón o Escape con retorno de foco. El objetivo es WCAG 2.2 AA. La preferencia del dispositivo y el ajuste de sesión pueden reducir movimiento. La configuración también amplía el texto durante la sesión. Las vistas no incluyen sonido.
 
 Mantener contraste, foco visible y alternativas táctiles y por teclado si se agregan controles. Validar con lectores de pantalla y equipos físicos antes de considerar una auditoría integral.
+
+## Matemáticas complementarias
+
+Las vistas de instrumentos reutilizan el color, los radios, la tipografía y la navegación de práctica. Sectores, casillas y barras combinan números, leyendas, selección, tramado y etiquetas para distinguir sus estados. Se puede ajustar el reloj escribiendo, construir una figura seleccionando un punto, elegir elementos del prisma, cambiar dimensiones con deslizadores y abrir tablas con la información de gráficas. Todas las selecciones tienen controles nativos para teclado y tacto. Cada gráfica de barras comienza en cero y apunta a una alternativa tabular. Los prismas usan vistas esquemáticas ligeras en SVG. La biblioteca enlaza conceptos y ejemplos con secciones que se pueden abrir sin modificar el ejercicio activo.

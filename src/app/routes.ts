@@ -5,6 +5,7 @@ export const pages = {
   inicio: 'Inicio',
   mundos: 'Mundos',
   practica: 'Práctica',
+  ayuda: 'Biblioteca de ayuda',
   logros: 'Logros',
   perfil: 'Perfil',
   configuracion: 'Configuración',

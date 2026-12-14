@@ -8,7 +8,7 @@ async function snap(page: Page, engine: string, name: string) {
   if (engine === 'chromium') {
     await page.evaluate(() => document.fonts.ready)
     await page.screenshot({
-      path: 'test-results/fase-04/perfiles/' + name + '.png',
+      path: 'test-results/fase-05/perfiles/' + name + '.png',
       animations: 'disabled',
     })
   }

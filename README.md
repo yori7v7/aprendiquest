@@ -2,7 +2,7 @@
 
 Cada día, una nueva aventura por aprender.
 
-Plataforma educativa estática en español de México. Questy te acompaña a conocer doce mundos de Matemáticas de cuarto de primaria. En Práctica hay diez actividades iniciales con pistas o evaluación independiente. Crea un perfil para conservar el avance de cada sesión, las recompensas y tus accesorios en este dispositivo. La práctica sin perfil sigue siendo temporal.
+Plataforma educativa estática en español de México. Questy te acompaña a conocer doce mundos de Matemáticas de cuarto de primaria. Explora 159 lecciones con explicaciones, práctica guiada y evaluación independiente. Práctica también incluye actividades rápidas y una biblioteca de ayuda por mundo. Crea un perfil para conservar el avance de cada sesión, las recompensas y tus accesorios en este dispositivo. La práctica sin perfil sigue siendo temporal.
 
 ## Inicio en PowerShell
 

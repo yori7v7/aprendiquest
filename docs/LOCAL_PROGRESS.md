@@ -44,3 +44,5 @@ El archivo sin cifrar contiene el alias y el progreso. Si el navegador elimina s
 ## Compatibilidad de la fase 04
 
 Se conservaron IndexedDB v2, respaldo v1, generadores de los pilotos y formato de historial. Las preguntas nuevas añaden campos opcionales y modalidades validadas. El registro compartido recupera tanto los datos previos como las lecciones; la prueba de respaldo mixto reproduce semilla, pregunta, intento y recompensa. Las tablas del 1 al 10 y su modo combinado usan la misma cuota diaria de actividad y la misma huella para factores conmutados. El balance y las recompensas siguen derivándose de los eventos confirmados.
+
+La fase 05 conserva IndexedDB v2 y respaldo v1. Se amplió a cien el máximo de partes que puede contener una respuesta serializada para las cuadrículas de centésimos. Los validadores de cada actividad comprueban tipo, rango y relación con el ejercicio reproducido. Se probaron respaldos mixtos con una sesión previa y fracciones, compras, redes, medidas, reloj, datos y misiones. La sesión del invitado permanece en memoria y la del perfil guarda cada etapa confirmada con sus recompensas.

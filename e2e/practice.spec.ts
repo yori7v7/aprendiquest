@@ -19,7 +19,7 @@ async function sumOfPrompt(page: Page) {
 }
 async function capture(page: Page, engine: string, name: string) {
   if (engine === 'chromium')
-    await page.screenshot({ path: 'test-results/fase-04/pilotos/' + name + '.png' })
+    await page.screenshot({ path: 'test-results/fase-05/pilotos/' + name + '.png' })
 }
 
 test('recorrido de suma, pistas, error, reintento y resumen real', async ({

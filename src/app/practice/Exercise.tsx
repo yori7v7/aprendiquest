@@ -5,6 +5,7 @@ import { difficultyLabels } from '../../domain/education/generator'
 import { Action, Progress } from '../../ui/Controls'
 import { Questy } from '../../ui/Questy'
 import { AnswerInput, initialDraft, type Draft } from './AnswerInput'
+import { Frequencies } from './ComplementPanel'
 import { MathModel } from './MathModel'
 import { link } from '../routes'
 
@@ -59,7 +60,23 @@ function QuestionStep({ session, onEvent }: Pick<Props, 'session' | 'onEvent'>) 
             : 'Ejercicio ' + (session.index + 1) + ' de ' + session.queue.length}
         </h2>
         <p className="prompt">{question.prompt}</p>
-        {question.model && question.model.kind !== 'line' && <MathModel model={question.model} />}
+        {question.model?.kind === 'frequencies' && question.model.buildLabels && (
+          <Frequencies
+            key={id}
+            model={question.model}
+            explore={false}
+            trial={draft as readonly string[]}
+          />
+        )}
+        {question.model &&
+          !(question.model.kind === 'frequencies' && question.model.buildLabels) &&
+          question.model.kind !== 'line' &&
+          question.response.kind !== 'basket' &&
+          question.response.kind !== 'scaled-line' &&
+          !(
+            question.response.kind === 'visual' &&
+            ['portions', 'hundred'].includes(question.model.kind)
+          ) && <MathModel model={question.model} />}
         {stage === 'answer' ? (
           <>
             <form
@@ -68,7 +85,12 @@ function QuestionStep({ session, onEvent }: Pick<Props, 'session' | 'onEvent'>) 
                 send('submit')
               }}
             >
-              <AnswerInput spec={question.response} draft={draft} change={change} />
+              <AnswerInput
+                spec={question.response}
+                draft={draft}
+                change={change}
+                model={question.model}
+              />
               {session.outcome && (
                 <p className="answer-warning" role="alert">
                   {session.outcome.message}

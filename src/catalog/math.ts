@@ -116,7 +116,7 @@ export const worlds = [
     title: 'Planeta de las fracciones',
     description: 'Viaja por los anillos del planeta y descubre cómo las partes forman un todo.',
     clue: 'Para comparar dos porciones, fíjate primero en que los enteros tengan el mismo tamaño.',
-    availability: 'planned',
+    availability: 'available',
     objectives: [
       goal('whole', 'Reconstruir el entero a partir de una de sus partes.', 'F1'),
       goal('model-fraction', 'Representar fracciones con partes iguales de un entero.', 'F1'),
@@ -129,7 +129,7 @@ export const worlds = [
     title: 'Mercado decimal',
     description: 'Recorre los puestos y descubre la relación entre los pesos y los centavos.',
     clue: 'Un centavo es una de cien partes iguales de un peso.',
-    availability: 'planned',
+    availability: 'available',
     objectives: [
       goal('prices', 'Leer y comparar precios hasta los centésimos.', 'N3'),
       goal('compare-decimal', 'Comparar decimales hasta los centésimos.', 'N3'),
@@ -141,7 +141,7 @@ export const worlds = [
     title: 'Castillo geométrico',
     description: 'Busca figuras y cuerpos geométricos en las torres y los pasadizos.',
     clue: 'Una caja abierta puede mostrarte todas las caras de un prisma a la vez.',
-    availability: 'planned',
+    availability: 'available',
     objectives: [
       goal('prisms', 'Reconocer caras, vértices y aristas de los prismas.', 'G1'),
       goal('quads', 'Clasificar cuadriláteros por sus lados, ángulos y diagonales.', 'G2'),
@@ -152,7 +152,7 @@ export const worlds = [
     title: 'Laboratorio de medidas',
     description: 'Diseña un huerto y calcula cuánto espacio ocupa cada planta.',
     clue: 'La cerca rodea el huerto. La tierra que hay dentro cubre su superficie.',
-    availability: 'planned',
+    availability: 'available',
     objectives: [
       goal('border', 'Calcular el perímetro sumando las longitudes de los lados.', 'G3'),
       goal('surface', 'Medir superficies contando cuadritos.', 'G3'),
@@ -163,7 +163,7 @@ export const worlds = [
     title: 'Viajeros del tiempo',
     description: 'Pon en marcha el gran reloj y descubre cuánto dura cada viaje.',
     clue: 'Dos vueltas de la manecilla de los segundos duran dos minutos.',
-    availability: 'planned',
+    availability: 'available',
     objectives: [
       goal('duration', 'Relacionar días, horas, minutos y segundos.', 'T1'),
       goal('period', 'Reconocer periodos como la quincena y el siglo.', 'T1'),
@@ -174,7 +174,7 @@ export const worlds = [
     title: 'Detectives de datos',
     description: 'Usa tu lupa para encontrar pistas escondidas en tablas y gráficas.',
     clue: 'La altura de cada barra cuenta una historia. Revisa qué mide la escala.',
-    availability: 'planned',
+    availability: 'available',
     objectives: [
       goal('table', 'Interpretar tablas de frecuencias.', 'D1'),
       goal('bars', 'Descubrir qué dato se repite más en una gráfica de barras.', 'D1'),
@@ -185,7 +185,7 @@ export const worlds = [
     title: 'La gran aventura matemática',
     description: 'Une lo que aprendiste en varios mundos para organizar una cosecha.',
     clue: 'Un problema grande se vuelve más sencillo si lo divides en pasos.',
-    availability: 'planned',
+    availability: 'available',
     objectives: [
       goal('garden', 'Planear el espacio y calcular cuántas plantas caben.', 'G3', 'S1'),
       goal('harvest', 'Repartir la cosecha y comparar los resultados en una gráfica.', 'M2', 'D1'),

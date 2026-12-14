@@ -78,7 +78,7 @@ const answerValid = (value: unknown) =>
   typeof value === 'boolean' ||
   (typeof value === 'string' && value.length <= 40) ||
   (Array.isArray(value) &&
-    value.length <= 20 &&
+    value.length <= 100 &&
     value.every(
       (part) =>
         (typeof part === 'string' && part.length <= 40) ||

@@ -1,19 +1,30 @@
-import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
+import { lazy, Suspense, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Navigation } from './Navigation'
 import { Home } from './Home'
 import { Worlds, Detail } from './Worlds'
 import { OtherPages } from './OtherPages'
 import { authorName } from './credits'
-import { Practice } from './practice/Practice'
+import type { GuestAssessment } from './practice/Practice'
 import { Container } from '../ui/Controls'
 import { resolve } from './routes'
 import { useProfiles } from './local/useProfiles'
-import { ProfilePage } from './local/ProfilePage'
-import { AwardsPage } from './local/AwardsPage'
 import { HomeProfile } from './local/StatusCards'
 import { usePreferences } from './local/usePreferences'
 import { profileGeneration } from '../domain/game/types'
 import './local/local.css'
+
+const Practice = lazy(() =>
+  import('./practice/Practice').then(({ Practice }) => ({ default: Practice })),
+)
+const HelpLibrary = lazy(() =>
+  import('./practice/HelpLibrary').then(({ HelpLibrary }) => ({ default: HelpLibrary })),
+)
+const ProfilePage = lazy(() =>
+  import('./local/ProfilePage').then(({ ProfilePage }) => ({ default: ProfilePage })),
+)
+const AwardsPage = lazy(() =>
+  import('./local/AwardsPage').then(({ AwardsPage }) => ({ default: AwardsPage })),
+)
 
 function subscribe(notify: () => void) {
   window.addEventListener('hashchange', notify)
@@ -28,6 +39,14 @@ export function App() {
   const previous = useRef(hash)
   const profiles = useProfiles()
   const active = profiles.active
+  const [guestAssessment, setGuestAssessment] = useState<GuestAssessment | null>(null)
+  const assessmentId =
+    active?.state.sessions.find(
+      (record) => record.status === 'active' && record.state.settings.mode === 'assessment',
+    )?.activityId ??
+    (guestAssessment && guestAssessment.state.stage !== 'complete'
+      ? guestAssessment.activityId
+      : undefined)
   const { prefs, change, saving, error: prefsError } = usePreferences(active)
   useLayoutEffect(() => {
     document.title = route.title + ' · AprendiQuest'
@@ -41,7 +60,7 @@ export function App() {
   return (
     <div className="app" data-motion={prefs.reduce ? 'reduce' : 'system'} data-large={prefs.large}>
       <div className="viewport">
-        <Navigation page={route.page} />
+        <Navigation page={route.page === 'ayuda' ? 'practica' : route.page} />
         <main key={hash} ref={main} tabIndex={-1} aria-label={route.title}>
           <Container>
             {profiles.error && (
@@ -55,34 +74,45 @@ export function App() {
                 {prefsError}
               </p>
             )}
-            {route.page === 'inicio' ? (
-              <>
-                <Home />
-                <HomeProfile save={active} />
-              </>
-            ) : route.page === 'mundos' ? (
-              route.world ? (
-                <Detail world={route.world} list={!!route.list} save={active} />
+            <Suspense fallback={<p role="status">Abriendo el espacio…</p>}>
+              {route.page === 'inicio' ? (
+                <>
+                  <Home />
+                  <HomeProfile save={active} />
+                </>
+              ) : route.page === 'mundos' ? (
+                route.world ? (
+                  <Detail world={route.world} list={!!route.list} save={active} />
+                ) : (
+                  <Worlds list={!!route.list} />
+                )
+              ) : route.page === 'ayuda' ? (
+                profiles.ready ? (
+                  <HelpLibrary assessmentId={assessmentId} />
+                ) : (
+                  <p role="status">Buscando tu avance…</p>
+                )
+              ) : route.page === 'practica' ? (
+                profiles.ready ? (
+                  <Practice
+                    key={active ? profileGeneration(active) : 'invitado'}
+                    pilot={route.pilot}
+                    save={active}
+                    assessmentId={assessmentId}
+                    guestAssessment={guestAssessment}
+                    setGuestAssessment={setGuestAssessment}
+                  />
+                ) : (
+                  <p role="status">Buscando tu avance…</p>
+                )
+              ) : route.page === 'perfil' ? (
+                <ProfilePage profiles={profiles} />
+              ) : route.page === 'logros' ? (
+                <AwardsPage key={active ? profileGeneration(active) : 'invitado'} save={active} />
               ) : (
-                <Worlds list={!!route.list} />
-              )
-            ) : route.page === 'practica' ? (
-              profiles.ready ? (
-                <Practice
-                  key={active ? profileGeneration(active) : 'invitado'}
-                  pilot={route.pilot}
-                  save={active}
-                />
-              ) : (
-                <p role="status">Buscando tu avance…</p>
-              )
-            ) : route.page === 'perfil' ? (
-              <ProfilePage profiles={profiles} />
-            ) : route.page === 'logros' ? (
-              <AwardsPage key={active ? profileGeneration(active) : 'invitado'} save={active} />
-            ) : (
-              <OtherPages page={route.page} prefs={prefs} change={change} profiles={profiles} />
-            )}
+                <OtherPages page={route.page} prefs={prefs} change={change} profiles={profiles} />
+              )}
+            </Suspense>
           </Container>
         </main>
         <footer>

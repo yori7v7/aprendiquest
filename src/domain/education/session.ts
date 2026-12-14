@@ -49,20 +49,27 @@ export function startSession(activity: ActivityDefinition, settings: SessionSett
   const rotation = random.integer(0, 3)
   const used = new Set<string>()
   let draw = 0
-  const queue = positions.map((position, index) => {
-    for (let tries = 0; tries < 256; tries++) {
-      const question = generate(
-        activity,
-        difficulty,
-        JSON.stringify([seed, draw++]),
-        (position + rotation) % 4,
-      )
-      if (used.has(question.fingerprint)) continue
-      used.add(question.fingerprint)
-      return { id: id + ':' + index, question }
-    }
-    throw new Error('No hay suficientes ejercicios distintos para esta sesión.')
+  const build = (position: number, index: number) => ({
+    id: id + ':' + index,
+    question: generate(
+      activity,
+      difficulty,
+      JSON.stringify([seed, draw++]),
+      (position + rotation) % 4,
+    ),
   })
+  const queue = activity.sequenceLength
+    ? sequentialQueue(positions, activity.sequenceLength, build)
+    : positions.map((position, index) => {
+        for (let tries = 0; tries < 256; tries++) {
+          const presentation = build(position, index)
+          const fingerprint = presentation.question.fingerprint
+          if (used.has(fingerprint)) continue
+          used.add(fingerprint)
+          return presentation
+        }
+        throw new Error('No hay suficientes ejercicios distintos para esta sesión.')
+      })
   return {
     settings: { ...settings },
     queue,
@@ -72,6 +79,35 @@ export function startSession(activity: ActivityDefinition, settings: SessionSett
     hints: 0,
     attempts: [],
   }
+}
+
+function sequentialQueue(
+  positions: readonly number[],
+  partSize: number,
+  build: (position: number, index: number) => Presentation,
+) {
+  if (!Number.isSafeInteger(partSize) || partSize < 1 || positions.length % partSize !== 0)
+    throw new RangeError('La misión debe contener etapas completas.')
+  const queue: Presentation[] = []
+  const used = new Set<string>()
+  for (let i = 0; i < positions.length; i += partSize) {
+    let accepted = false
+    for (let tries = 0; tries < 256; tries++) {
+      const group = positions.slice(i, i + partSize).map((position, j) => build(position, i + j))
+      const fingerprints = new Set(group.map((entry) => entry.question.fingerprint))
+      if (
+        fingerprints.size !== partSize ||
+        [...fingerprints].some((fingerprint) => used.has(fingerprint))
+      )
+        continue
+      for (const fingerprint of fingerprints) used.add(fingerprint)
+      queue.push(...group)
+      accepted = true
+      break
+    }
+    if (!accepted) throw new Error('No hay etapas distintas suficientes para esta misión.')
+  }
+  return queue
 }
 
 export const current = (session: Session) => session.queue[session.index]!

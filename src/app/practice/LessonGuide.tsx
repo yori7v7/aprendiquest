@@ -1,12 +1,9 @@
-import { BookOpen, Route } from 'lucide-react'
-import { lessonFor, unitsFor, type Lesson } from '../../catalog/lessons'
+import { BookOpen } from 'lucide-react'
+import type { WorldId } from '../../catalog/math'
+import { lessonFor, type Lesson } from '../../catalog/lessons'
 import { activityFor } from '../../catalog/activities'
 import type { Question } from '../../domain/education/question'
 import { generate } from '../../domain/education/generator'
-import type { LocalSave } from '../../domain/game/types'
-import type { WorldId } from '../../catalog/math'
-import { WorldActivity } from '../local/StatusCards'
-import { practiceLink } from '../routes'
 import { MathModel } from './MathModel'
 
 const roles = {
@@ -17,7 +14,7 @@ const roles = {
 }
 
 function ExampleModel({ lesson, question }: { lesson: Lesson; question: Question }) {
-  if (question.model) return <MathModel model={question.model} />
+  if (question.model) return <MathModel model={question.model} explore />
   const [top = 0, bottom = 0] = question.operands
   if (lesson.id === 'num-ordinal')
     return (
@@ -56,16 +53,45 @@ function ExampleModel({ lesson, question }: { lesson: Lesson; question: Question
   }
   if (lesson.worldId === 'divisiones')
     return <MathModel model={{ kind: 'division', dividend: top, divisor: bottom }} />
-  const sign = lesson.worldId === 'sumas' ? '+' : lesson.worldId === 'restas' ? '−' : '×'
-  return <MathModel model={{ kind: 'columns', top, bottom, sign }} />
+  if (
+    lesson.worldId === 'sumas' ||
+    lesson.worldId === 'restas' ||
+    lesson.worldId === 'multiplicacion'
+  ) {
+    const sign = lesson.worldId === 'sumas' ? '+' : lesson.worldId === 'restas' ? '−' : '×'
+    return <MathModel model={{ kind: 'columns', top, bottom, sign }} />
+  }
+  return null
 }
 
-export function LessonGuide({ id, assessment }: { id: string; assessment: boolean }) {
+const commonErrors: Partial<Record<WorldId, string>> = {
+  fracciones:
+    'Si sumaste denominadores, vuelve a mirar el tamaño de cada parte. Primero usa partes del mismo tamaño.',
+  decimales: 'Si las cifras se movieron de lugar, revisa que los puntos decimales estén alineados.',
+  geometria: 'Un cuadrado también cumple las propiedades de un rectángulo y de un rombo.',
+  medidas:
+    'El perímetro cuenta longitudes del borde y el área cuenta unidades cuadradas cubiertas.',
+  tiempo:
+    'Si contaste 100 minutos como una hora, cambia el grupo por 60 minutos y revisa la duración.',
+  datos: 'La moda indica una categoría; el número más alto de registros es su frecuencia.',
+  aventura:
+    'Si se mezclan cantidades, escribe la unidad y el resultado de cada etapa antes de seguir.',
+}
+
+export function LessonGuide({
+  id,
+  assessment,
+  expanded,
+}: {
+  id: string
+  assessment: boolean
+  expanded?: boolean
+}) {
   const lesson = lessonFor(id)
   if (!lesson || assessment) return null
   const example = generate(lesson, 'easy', 'ejemplo-v1')
   return (
-    <details className="panel lesson-guide">
+    <details className="panel lesson-guide" open={expanded}>
       <summary>
         <BookOpen aria-hidden size={20} /> Explicación y ejemplo
       </summary>
@@ -80,6 +106,17 @@ export function LessonGuide({ id, assessment }: { id: string; assessment: boolea
             <li key={i}>{step}</li>
           ))}
         </ol>
+        {expanded && (
+          <aside>
+            <h3>Qué conviene revisar</h3>
+            {commonErrors[lesson.worldId] && <p>{commonErrors[lesson.worldId]}</p>}
+            <ul>
+              {example.hints.map((hint) => (
+                <li key={hint}>{hint}</li>
+              ))}
+            </ul>
+          </aside>
+        )}
         {lesson.prerequisites.length > 0 && (
           <p>
             Antes puedes repasar{' '}
@@ -89,88 +126,5 @@ export function LessonGuide({ id, assessment }: { id: string; assessment: boolea
         )}
       </div>
     </details>
-  )
-}
-
-const tables = ['mul-table', ...Array.from({ length: 10 }, (_, i) => 'mul-table-' + (i + 1))]
-export function TableLinks({ id, save }: { id: string; save: LocalSave | undefined }) {
-  if (!tables.includes(id)) return null
-  return (
-    <details className="panel lesson-guide table-picker">
-      <summary>Tablas para practicar</summary>
-      <p>
-        Combina tablas o enfócate en una. También puedes practicar con{' '}
-        <a href={practiceLink('mul-missing')}>factores faltantes</a>.
-      </p>
-      <ul>
-        {tables.map((key, i) => (
-          <li key={key}>
-            <a
-              className="action secondary"
-              href={practiceLink(key)}
-              aria-current={key === id ? 'page' : undefined}
-            >
-              {i ? 'Tabla del ' + i : 'Tablas combinadas'}
-            </a>
-            <WorldActivity save={save} activityId={key} />
-          </li>
-        ))}
-      </ul>
-    </details>
-  )
-}
-
-export function WorldLessons({ worldId, save }: { worldId: WorldId; save: LocalSave | undefined }) {
-  const units = unitsFor(worldId)
-  if (!units.size) return null
-  const records = save?.state.sessions ?? []
-  const items = [...units.values()].flat()
-  const ids = new Set(items.map((lesson) => lesson.id))
-  const completed = new Set(
-    records
-      .filter((s) => s.worldId === worldId && s.status === 'complete')
-      .map((s) => activityFor(s.activityId)?.objectiveId)
-      .filter((id) => id && ids.has(id)),
-  )
-  const active = records.find(
-    (s) => s.worldId === worldId && s.status === 'active' && lessonFor(s.activityId),
-  )
-  return (
-    <section className="panel world-lessons" aria-labelledby="lessons-title">
-      <h2 id="lessons-title">
-        <Route aria-hidden size={22} /> Ruta de aprendizaje
-      </h2>
-      <p>
-        {items.length} lecciones · Empieza por la primera unidad o elige la que quieras practicar.
-      </p>
-      {save && (
-        <p>
-          {completed.size} de {items.length} lecciones con una sesión terminada.
-        </p>
-      )}
-      {active && (
-        <p>
-          <a className="action secondary" href={practiceLink(active.activityId)}>
-            Continuar sesión guardada
-          </a>
-        </p>
-      )}
-      {[...units].map(([title, lessons], i) => (
-        <details key={title} open={i === 0 || undefined}>
-          <summary>
-            {title} <span>{lessons.length} lecciones</span>
-          </summary>
-          <ol>
-            {lessons.map((lesson) => (
-              <li key={lesson.id}>
-                <a href={practiceLink(lesson.id)}>{lesson.title}</a>
-                <p>{lesson.objective}</p>
-                <WorldActivity save={save} activityId={lesson.id} />
-              </li>
-            ))}
-          </ol>
-        </details>
-      ))}
-    </section>
   )
 }

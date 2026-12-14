@@ -45,9 +45,16 @@ test('navega por cada sección, carga directa, recarga y recuperación', async (
   await expectLocalAssets(page)
   for (const key of Object.keys(pages) as (keyof typeof pages)[]) {
     const target = link(key)
-    const item = page.getByRole('banner').getByRole('link', { name: pages[key], exact: true })
+    const item = (key === 'ayuda' ? page.getByRole('main') : page.getByRole('banner')).getByRole(
+      'link',
+      { name: pages[key], exact: true },
+    )
     await item.click()
-    await expect(item).toHaveAttribute('aria-current', 'page')
+    if (key === 'ayuda')
+      await expect(
+        page.getByRole('banner').getByRole('link', { name: 'Práctica', exact: true }),
+      ).toHaveAttribute('aria-current', 'page')
+    else await expect(item).toHaveAttribute('aria-current', 'page')
     await expect(page).toHaveTitle(pages[key] + ' · AprendiQuest')
     await expect(page).toHaveURL(new URL(target, page.url()).href)
     await expectLocalAssets(page)
@@ -72,12 +79,13 @@ test('navega por cada sección, carga directa, recarga y recuperación', async (
 })
 
 test('mapa, lista, doce detalles, pistas y disponibilidad', async ({ page }) => {
+  test.setTimeout(65000)
   await page.goto('./#/mundos')
   await expect(page.locator('.trail li')).toHaveCount(12)
   await page.getByRole('link', { name: 'Lista', exact: true }).click()
   await expect(page.locator('.world-list li')).toHaveCount(12)
-  await expect(page.locator('.world-list .planned')).toHaveCount(7)
-  await expect(page.locator('.world-list .available')).toHaveCount(5)
+  await expect(page.locator('.world-list .planned')).toHaveCount(0)
+  await expect(page.locator('.world-list .available')).toHaveCount(12)
   for (const world of worlds) {
     await page.getByRole('link', { name: new RegExp(world.title) }).click()
     await expect(page).toHaveTitle(world.title + ' · AprendiQuest')

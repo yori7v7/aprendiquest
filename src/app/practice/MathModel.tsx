@@ -1,7 +1,8 @@
+import { ComplementPanel } from './ComplementPanel'
 import type { Model } from '../../domain/education/models'
 import { display, places } from '../../catalog/lessons/shared'
 
-export function MathModel({ model }: { model: Model }) {
+export function MathModel({ model, explore = false }: { model: Model; explore?: boolean }) {
   switch (model.kind) {
     case 'line':
       return (
@@ -88,5 +89,7 @@ export function MathModel({ model }: { model: Model }) {
           <strong>{model.dividend}</strong>
         </div>
       )
+    default:
+      return <ComplementPanel model={model} explore={explore} />
   }
 }

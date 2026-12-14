@@ -8,11 +8,29 @@ import { fraction } from '../../domain/math/exact'
 import type { Pilot } from '../pilots'
 
 export type Role = 'grade' | 'prerequisite' | 'reinforcement' | 'extension'
-export type Pda = 'N1' | 'N2' | 'S1' | 'M1' | 'M2' | 'M3'
+export type Pda =
+  | 'N1'
+  | 'N2'
+  | 'S1'
+  | 'M1'
+  | 'M2'
+  | 'M3'
+  | 'F1'
+  | 'F2'
+  | 'S3'
+  | 'N3'
+  | 'S2'
+  | 'G1'
+  | 'G2'
+  | 'G3'
+  | 'T1'
+  | 'D1'
+  | 'P3'
 export type Lesson = Pilot & {
   unit: string
   role: Role
   pda: Pda
+  related?: readonly Pda[]
   prerequisites: readonly string[]
   explanation: string
   table?: number

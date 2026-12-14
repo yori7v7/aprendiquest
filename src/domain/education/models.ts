@@ -1,4 +1,7 @@
+import type { ComplementModel } from './complement-models'
+
 export type Model =
+  | ComplementModel
   | { kind: 'place'; digits: readonly number[] }
   | { kind: 'line'; marks: readonly number[]; target: number }
   | { kind: 'array'; rows: number; columns: number }

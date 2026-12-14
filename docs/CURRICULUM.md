@@ -2,7 +2,7 @@
 
 ## Base documental
 
-Consulta del 11 de diciembre de 2026, hora de México.
+Consulta inicial del 11 de diciembre de 2026, hora de México. Los cotejos posteriores se indican junto a cada entrega.
 
 - El [catálogo de la SEP](https://dgdcpei.sep.gob.mx/PlanyProg) ofrece el Plan 2022 y los programas por fase. El [Consejo Técnico Escolar 2026–2027](https://gestion.cte.sep.gob.mx/insumos/docs/2627_s3_eb_tema1_plano_didactico_nem.pdf#page=3) sigue utilizando este marco para la planeación. Se adopta como referencia nacional vigente según la evidencia consultada.
 - El [acuerdo 06/08/23](https://dof.gob.mx/nota_detalle.php?codigo=5698663&fecha=15/08/2023) modifica el 14/08/22 que establece el Plan. El [08/08/23](https://www.dof.gob.mx/nota_detalle.php?codigo=5698665&fecha=15/08/2023) establece los programas sintéticos de las fases 2 a 6.
@@ -70,6 +70,31 @@ Cotejo del 13 de diciembre de 2026 con la [columna de cuarto grado de la SEP, pp
 `grade` vincula un objetivo con el PDA de cuarto. `prerequisite` trabaja habilidades de entrada, como repertorio de una cifra, agrupación o algoritmos de tercero; la referencia indica qué PDA de cuarto prepara. `reinforcement` trabaja otra representación, una estrategia o una condición del cálculo. El factor 10 en las tablas sirve de puente hacia M1. Los ejercicios de cálculo mental de sumas y restas trabajan estrategias de refuerzo. `extension` indica problemas integradores de varios pasos diseñados por AprendiQuest. Ni las unidades, ni el orden recomendado, ni los umbrales de juego son prescripciones SEP.
 
 El total de **68 lecciones** conserva la meta orientativa y añade una lección diferenciada a cada mundo aditivo para practicar estimación y comprobación por separado. Los ajustes de tablas del 1 al 10 comparten objetivo y lección; se eligen individualmente o como práctica combinada, junto con una lección de factores faltantes. Los diez pilotos conservan ID y versión. En esta fase el dinero aparece como cantidades de pesos enteros; el piloto de centavos conserva aritmética exacta. Los mundos 6–12 mantienen su disponibilidad previa.
+
+## Cobertura acumulada hasta la fase 05
+
+Cotejo de las columnas de tercero y cuarto de las [pp. 48–51 de la SEP](https://educacionbasica.sep.gob.mx/wp-content/uploads/2024/06/Programa_Sintetico_Fase_4.pdf#page=48) el 13 de diciembre de 2026. Los siete mundos amplían los cinco de la fase 04. Cada lección enlazada registra objetivo, prerrequisitos, clasificación, clave PDA y, para las misiones, referencias relacionadas. Las entradas `P3` de esta fase remiten a la columna de tercero (p. 51). Las cinco configuraciones se verifican por ID.
+
+| Mundo                       | Unidades | Lecciones | PDA o relación · cobertura digital                                                                                                                                                                                                |
+| --------------------------- | -------: | --------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Reino de los números        |        2 |        12 | N1, N2 · naturales, orden, sucesión y ordinales.                                                                                                                                                                                  |
+| Bosque de las sumas         |        3 |        13 | S1 · operaciones y estrategias contextualizadas.                                                                                                                                                                                  |
+| Montaña de las restas       |        3 |        13 | S1 · reagrupación, diferencia e inversa.                                                                                                                                                                                          |
+| Ciudad multiplicadora       |        3 |        15 | M1, M3 · multiplicación, dobles y triples.                                                                                                                                                                                        |
+| Isla de las divisiones      |        3 |        15 | M2, M3 · cociente, residuo y mitades.                                                                                                                                                                                             |
+| Planeta de las fracciones   |        3 |        16 | F1, F2 y S3 · [fracciones](../src/catalog/lessons/fraction-world.ts). Denominadores de cuarto: 3, 5, 6, 9 y 10. Particiones, reconstrucción del entero, expresiones equivalentes, comparación y cálculo con distinto denominador. |
+| Mercado decimal             |        2 |        13 | N3 y S2 · [decimales](../src/catalog/lessons/decimal-world.ts). Centésimos, rectas, cuadrículas, suma, resta y compras. Los ejercicios usan centavos enteros.                                                                     |
+| Castillo geométrico         |        2 |        16 | G1 y G2 · [geometría](../src/catalog/lessons/geometry-world.ts). Prismas, redes de cubos y cuadriláteros construidos y clasificados por propiedades.                                                                              |
+| Laboratorio de medidas      |        2 |        14 | G3 y P3 · [medidas](../src/catalog/lessons/measure-world.ts). Contorno, retículas y unidades no convencionales. Longitud, masa y capacidad refuerzan tercero.                                                                     |
+| Viajeros del tiempo         |        2 |        12 | T1 y P3 · [tiempo](../src/catalog/lessons/time-world.ts). Equivalencias del segundo al día y expresiones de temporalidad. Lectura de relojes de tercero.                                                                          |
+| Detectives de datos         |        2 |        10 | D1 · [datos](../src/catalog/lessons/data-world.ts). Tablas, barras, interpretación y moda. La construcción de registros refuerza la entrada desde tercero.                                                                        |
+| La gran aventura matemática |        2 |        10 | [Misiones integradoras](../src/catalog/lessons/adventure-world.ts). Objetivos relacionados por misión; etapas, contexto, recompensas por evidencia y resultados de sesión son decisiones de diseño.                               |
+
+**Total.** 159 lecciones, 29 unidades y 179 actividades (159 lecciones, diez variantes individuales de tablas y diez pilotos). Se añadió una lección a la meta prevista para decimales: ubicar valores sobre una recta plantea una tarea distinta de ordenar una lista.
+
+- **Refuerzo y prerrequisitos.** Medios, cuartos, octavos y dieciseisavos, relojes analógicos y digitales, longitud, masa, capacidad y elaboración de registros de frecuencia. La simetría refuerza el análisis de figuras.
+- **Ampliaciones.** Comparar fracciones con ambos términos distintos, forma irreducible, formatos de 12 y 24 horas, calendario gregoriano y cruce de medianoche. Las fórmulas se introducen después de contar casos de borde y superficie. Se usa la convención de trapecio con exactamente un par de lados paralelos. Un cuadrado también cumple las definiciones de rectángulo y rombo. En los empates de moda se aceptan todas las categorías que alcanzan el máximo; si todas las frecuencias son iguales, no hay una categoría modal única.
+- **Validación docente o física.** Uso autónomo de instrumentos para el trazo y la medición, plegado de modelos reales, explicación oral de procedimientos y criterios de clasificación, sucesiones y ordinales en lenguas maternas, y aplicación con datos del programa analítico escolar. La práctica en pantalla ofrece representaciones y registros simulados; la evaluación de estas capacidades requiere observación, diálogo y actividades del aula.
 
 ## Límites
 

@@ -101,3 +101,46 @@ it('recupera un respaldo v1 mixto con el piloto anterior y una división nueva',
   expect(recorded.state.sessions).toHaveLength(2)
   expect(backup.validateAndMigrate(backup.export(recorded))).toEqual({ ok: true, data: recorded })
 })
+
+it.each([
+  'frac-equiv',
+  'dec-market',
+  'geo-fold',
+  'med-area-perimeter',
+  'time-set',
+  'data-ties',
+  'mission-final',
+])('restaura el historial mixto con la lección %s', (activityId) => {
+  const activity = activityFor(activityId)!
+  const previous = saved()
+  const state = startSession(activity, {
+    id: 'p05',
+    seed: 'p05',
+    count: 5,
+    mode: 'practice',
+    difficulty: 'intermediate',
+  })
+  const started = applyCommand(previous, {
+    type: 'start',
+    activityId,
+    worldId: activity.worldId,
+    state,
+    day,
+  })
+  const command = {
+    type: 'step',
+    sessionId: 'p05',
+    day,
+    event: {
+      type: 'submit',
+      presentationId: current(state).id,
+      revision: 0,
+      at: day + 'T13:00:00.000Z',
+      response: solutionResponse(current(state).question),
+    },
+  } as const
+  const recorded = applyCommand(started, command)
+  expect(recorded.state.sessions[1]?.state.attempts[0]?.correct).toBe(true)
+  expect(applyCommand(recorded, command)).toBe(recorded)
+  expect(backup.validateAndMigrate(backup.export(recorded))).toEqual({ ok: true, data: recorded })
+})

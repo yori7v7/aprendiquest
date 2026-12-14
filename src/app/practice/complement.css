@@ -1,0 +1,288 @@
+/* Controles y representaciones compartidos de matemáticas complementarias. */
+.aq-instrument,
+.aq-portions,
+.aq-timeline {
+  display: grid;
+  gap: 0.6rem;
+  margin-block: 0.75rem;
+  padding: 0.75rem;
+  background: #eef8f5;
+  color: #164e48;
+  border-radius: var(--radius);
+  border: 1px solid #b6d7cf;
+}
+.aq-instrument :is(ol, ul) {
+  padding-inline-start: 1.3rem;
+}
+.aq-instrument ol {
+  list-style: decimal;
+}
+.aq-instrument summary {
+  cursor: pointer;
+  min-height: 44px;
+  align-content: center;
+}
+.aq-instrument figcaption,
+.aq-portions figcaption,
+.aq-timeline figcaption {
+  font-weight: 800;
+}
+.aq-portion {
+  display: grid;
+  gap: 0.3rem;
+}
+.aq-portion svg,
+.aq-clock,
+.aq-prism,
+.aq-polygon {
+  display: block;
+  width: min(100%, 14rem);
+  height: auto;
+}
+.aq-clock {
+  margin-block: 0.5rem;
+  max-width: 10rem;
+}
+.aq-prism,
+.aq-polygon {
+  width: min(100%, 20rem);
+}
+.aq-clock text,
+.aq-polygon text {
+  fill: #164e48;
+  font:
+    800 8px Nunito,
+    sans-serif;
+}
+.aq-clock line {
+  stroke: #332151;
+  stroke-linecap: round;
+}
+.aq-cells {
+  width: min(100%, 13rem);
+  max-height: 12rem;
+}
+.aq-cells rect {
+  stroke-width: 0.045;
+}
+.model-fill {
+  fill: #e0f3eb;
+  stroke: #28776c;
+}
+.sector-marked {
+  stroke: #15534a;
+}
+.model-dot {
+  fill: #4c2976;
+}
+.model-shape,
+.model-outline,
+.model-emphasis {
+  fill: none;
+  stroke: #275f59;
+  stroke-width: 1.7;
+}
+.model-emphasis {
+  stroke: #59288a;
+  stroke-width: 3;
+}
+.model-grid {
+  stroke: #afd1ca;
+  stroke-width: 0.8;
+}
+.aq-fraction-track,
+.aq-collection,
+.aq-hundred {
+  display: grid;
+  width: min(100%, 38rem);
+}
+.aq-fraction-track,
+.aq-collection {
+  gap: 2px;
+}
+.aq-hundred {
+  width: min(100%, 13rem);
+  aspect-ratio: 1;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 1px;
+}
+.aq-fraction-track span,
+.aq-collection span,
+.aq-hundred span {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0.6rem;
+  background: #deeee9;
+  border: 1px solid #8ab8ae;
+}
+.aq-fraction-track span,
+.aq-collection span {
+  min-height: 1.3rem;
+}
+.aq-collection span {
+  border-radius: 50%;
+}
+.aq-marked,
+.aq-fraction-track .aq-marked,
+.aq-collection .aq-marked,
+.aq-hundred .aq-marked {
+  background: repeating-linear-gradient(125deg, #7bbaa8 0 4px, #bce7dc 4px 8px);
+  color: #173e37;
+  border-color: #27635b;
+}
+.aq-checkboxes,
+.aq-pickers,
+.aq-tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  margin-block: 0.45rem;
+}
+.aq-checkboxes label,
+.aq-tool-actions label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+}
+.aq-checkboxes label {
+  border-radius: 0.65rem;
+  background: #f3ecff;
+  color: #3b235f;
+  padding: 0.35rem 0.6rem;
+}
+.aq-checkboxes label:has(:checked),
+.aq-tool-actions button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.aq-checkboxes input {
+  accent-color: #5b2d94;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.aq-pickers .part {
+  min-width: 44px;
+  justify-content: center;
+}
+.aq-timeline p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-weight: 850;
+}
+.aq-timeline p span {
+  flex: 1;
+  text-align: center;
+}
+.aq-frequencies table {
+  border-collapse: collapse;
+}
+.aq-frequencies th,
+.aq-frequencies td {
+  text-align: start;
+  padding: 0.4rem 0.55rem;
+  border-bottom: 1px solid #a5c6be;
+}
+.aq-frequencies td {
+  font-variant-numeric: tabular-nums;
+}
+.aq-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 2px;
+  font-size: 0.75rem;
+}
+.aq-bar-row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 1fr) minmax(0, 2.5fr) 2ch;
+  align-items: center;
+  gap: 0.4rem;
+}
+.aq-bar-row button {
+  justify-content: start;
+  text-align: start;
+  line-height: 1.1;
+}
+.aq-bar-track {
+  height: 1.2rem;
+  background: #d8ebe8;
+  border-inline-start: 2px solid #235e57;
+}
+.aq-bar-track span {
+  display: block;
+  height: 100%;
+  background: #277971;
+}
+.aq-bar-row [aria-pressed='true'] {
+  text-decoration: underline;
+}
+.aq-bar-track .aq-marked {
+  background: repeating-linear-gradient(125deg, #6b54a6 0 4px, #bda6e9 4px 8px);
+}
+.help-library {
+  max-width: 60rem;
+  margin-inline: auto;
+}
+.help-library .panel {
+  margin-block: 0.75rem;
+}
+.help-library summary {
+  cursor: pointer;
+  min-height: 44px;
+  align-content: center;
+  font-weight: 850;
+}
+.help-library .help-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.aq-net-option {
+  fill: none;
+  stroke: #603888;
+  stroke-width: 0.055;
+  stroke-dasharray: 0.12 0.08;
+}
+.help-library select {
+  display: block;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.5rem;
+  border: 1px solid #68458f;
+  border-radius: 0.6rem;
+  color: var(--ink);
+  background: var(--paper);
+}
+.aq-range {
+  display: grid;
+  gap: 0.25rem;
+}
+.aq-range input {
+  width: 100%;
+  min-height: 44px;
+  accent-color: #592e96;
+}
+.aq-axis {
+  gap: 0;
+  font-size: clamp(0.65rem, 1.6vw, 0.75rem);
+}
+.model-diagonal {
+  stroke: #603888;
+  stroke-width: 1.8;
+  stroke-dasharray: 4 3;
+}
+.model-side {
+  fill: #c7e4db;
+  fill-opacity: 0.55;
+  stroke: #327569;
+  stroke-width: 1.3;
+}
+.aq-tool-actions {
+  align-items: center;
+}
+.aq-fold-result {
+  flex-basis: 100%;
+  min-width: 0;
+}

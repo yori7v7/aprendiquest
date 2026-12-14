@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, expectLocalAssets, test } from './browser'
 import { activityFor } from '../src/catalog/activities'
-import { lessons, unitsFor } from '../src/catalog/lessons'
+import { arithmeticLessons as lessons, unitsFor } from '../src/catalog/lessons'
 import { worlds } from '../src/catalog/math'
 import { startSession } from '../src/domain/education/session'
 import { solutionResponse, type Question } from '../src/domain/education/question'
@@ -13,7 +13,10 @@ const seed = '04000000-0000-4000-a000-000000000004'
 async function capture(page: Page, engine: string, name: string, fullPage = false) {
   if (engine !== 'chromium') return
   await expectLocalAssets(page)
-  await page.screenshot({ path: 'test-results/fase-04/aritmetica/' + name + '.png', fullPage })
+  await page.screenshot({
+    path: 'test-results/fase-05/regresion-aritmetica/' + name + '.png',
+    fullPage,
+  })
 }
 
 async function begin(
@@ -79,7 +82,7 @@ test('rutas de las 68 lecciones y catálogo plegable de los cinco mundos', async
   test.setTimeout(65000)
   await page.setViewportSize({ width: 1440, height: 900 })
   const routes: string[] = []
-  for (const world of worlds.filter((w) => w.availability === 'available')) {
+  for (const world of worlds.filter((w) => lessons.some((item) => item.worldId === w.id))) {
     await page.goto('./#/mundos/' + world.id)
     await expect(page.getByRole('heading', { name: world.title, exact: true })).toBeVisible()
     const units = unitsFor(world.id)

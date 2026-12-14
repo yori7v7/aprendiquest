@@ -44,3 +44,10 @@ Las evidencias de los pilotos se guardan en `test-results/fase-02/`. Incluyen ej
 3. Ampliar rutas y alternativas accesibles, pruebas manuales con tecnologías de asistencia y dispositivos. Para PWA probar instalación, sesión interrumpida, actualización y arranque offline. En publicación validar HTTPS, base y recarga profunda.
 
 Registrar siempre resultados por estado y bloqueos concretos en [PROJECT_STATUS.md](PROJECT_STATUS.md).
+
+## Matemáticas complementarias
+
+- `src/catalog/lessons/complement.test.ts` comprueba 200 semillas por dificultad y lección. Son 91,000 casos nuevos, además de los 78,000 anteriores. Las pruebas de redes verifican también el espacio exhaustivo de 216 hexominós fijos, que corresponde a 35 formas libres y 11 redes de cubo libres. La cifra principal excluye esas enumeraciones, las pruebas de frontera y comprobaciones adicionales de reanudación.
+- Los oráculos contrastan operaciones racionales, centavos, conversiones, geometría, áreas, calendarios, manecillas, escalas honestas y moda con empates. Los límites de formato y deduplicación se verifican aparte. Los respaldos mixtos reproducen estructuras nuevas y antiguas sobre el esquema existente.
+- `npm.cmd run test:e2e -- --output test-results/fase-05-cierre --reporter=dot` ejecuta la suite de navegador. La repetición dirigida de acceso, geometría, datos y navegación se guardó en `test-results/fase-05-resolucion/`. Consulte el [estado](PROJECT_STATUS.md#verificación-de-cierre) para el resultado consolidado. `e2e/complement.spec.ts` cubre los doce mundos y elevación de disponibilidad, 91 rutas nuevas, carrito, redes, figuras, superficies, reloj, gráficas, ayuda directa durante evaluación, reanudación de misión, resultados y tacto. Se conservaron los otros recorridos y sus aserciones excepto por las adaptaciones necesarias de disponibilidad. Las pruebas usan perfiles ficticios.
+- Las capturas de entrega quedan en `test-results/fase-05/complementarias/`. La galería local `test-results/fase-05/index.html` abre las imágenes reales en su tamaño de captura. Las capturas de regresión se guardan por separado y las fases anteriores conservan su evidencia.

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type Dispatch, type SetStateAction } from 'react'
 import { ArrowLeft, ArrowRight, Compass, Pencil } from 'lucide-react'
 import { pilots, type Pilot } from '../../catalog/pilots'
 import { activityFor } from '../../catalog/activities'
@@ -9,23 +9,27 @@ import { startSession, transition, type Mode, type Session } from '../../domain/
 import { Heading, Action } from '../../ui/Controls'
 import { WorldArt } from '../../ui/Scenery'
 import { link, practiceLink, worldLink } from '../routes'
-import { LessonGuide, TableLinks } from './LessonGuide'
+import { LessonGuide } from './LessonGuide'
+import { TableLinks } from './LessonDirectory'
 import { Exercise } from './Exercise'
 import { activeFor, profileGeneration, type Command, type LocalSave } from '../../domain/game/types'
 import { localDay } from '../../domain/game/dates'
 import { wallet } from '../../domain/game/reward-rules'
 import { progress } from '../../infra/progress'
 import { Questy } from '../../ui/Questy'
-import './practice.css'
 
+export type GuestAssessment = { activityId: string; state: Session }
+type Access = {
+  assessmentId: string | undefined
+  guestAssessment: GuestAssessment | null
+  setGuestAssessment: Dispatch<SetStateAction<GuestAssessment | null>>
+}
 export function Practice({
   pilot,
   save,
-}: {
-  pilot: Pilot | undefined
-  save: LocalSave | undefined
-}) {
-  if (pilot) return <PracticeActivity key={pilot.id} pilot={pilot} save={save} />
+  ...access
+}: { pilot: Pilot | undefined; save: LocalSave | undefined } & Access) {
+  if (pilot) return <PracticeActivity key={pilot.id} pilot={pilot} save={save} {...access} />
   return (
     <section className="practice">
       <Heading title="Práctica">
@@ -61,6 +65,11 @@ export function Practice({
             ))}
         </ul>
       </nav>
+      <p>
+        <Action variant="secondary" href={link('ayuda')}>
+          Biblioteca de ayuda
+        </Action>
+      </p>
       <h2>Actividades rápidas</h2>
       <ul className="pilot-list">
         {pilots.map((p) => (
@@ -80,7 +89,13 @@ export function Practice({
   )
 }
 
-function PracticeActivity({ pilot, save }: { pilot: Pilot; save: LocalSave | undefined }) {
+function PracticeActivity({
+  pilot,
+  save,
+  assessmentId,
+  guestAssessment,
+  setGuestAssessment,
+}: { pilot: Pilot; save: LocalSave | undefined } & Access) {
   const [guest, setGuest] = useState<Session | null>(null)
   const [opened, setOpened] = useState('')
   const [starting, setStarting] = useState(false)
@@ -88,7 +103,8 @@ function PracticeActivity({ pilot, save }: { pilot: Pilot; save: LocalSave | und
   const openedRecord = save?.state.sessions.find(
     (record) => record.state.settings.id === opened && record.status !== 'abandoned',
   )
-  const session = save ? openedRecord?.state : guest
+  const guestExam = guestAssessment?.activityId === pilot.id ? guestAssessment.state : undefined
+  const session = save ? openedRecord?.state : (guestExam ?? guest)
   const commit = async (command: Command) => {
     if (!save) return
     setError('')
@@ -128,7 +144,8 @@ function PracticeActivity({ pilot, save }: { pilot: Pilot; save: LocalSave | und
         })
         if (committed && activeFor(committed.state, pilot.id)?.state.settings.id === id)
           setOpened(id)
-      } else setGuest(state)
+      } else if (mode === 'assessment') setGuestAssessment({ activityId: pilot.id, state })
+      else setGuest(state)
     } catch {
       setError('No pudimos preparar la actividad. Intenta iniciar otra vez.')
     } finally {
@@ -153,11 +170,18 @@ function PracticeActivity({ pilot, save }: { pilot: Pilot; save: LocalSave | und
           {error}
         </p>
       )}
-      <LessonGuide
-        id={pilot.id}
-        assessment={session?.settings.mode === 'assessment' && session.stage !== 'complete'}
-      />
+      <LessonGuide id={pilot.id} assessment={assessmentId !== undefined} />
       {!session && <TableLinks id={pilot.id} save={save} />}
+      {!save && guestExam && guestExam.stage !== 'complete' && (
+        <Action
+          variant="secondary"
+          onClick={() => {
+            if (window.confirm('¿Terminar la evaluación de invitado?')) setGuestAssessment(null)
+          }}
+        >
+          Abandonar evaluación
+        </Action>
+      )}
       {session ? (
         <Exercise
           session={session}
@@ -171,10 +195,17 @@ function PracticeActivity({ pilot, save }: { pilot: Pilot; save: LocalSave | und
           onEvent={(event) => {
             if (save) {
               void commit({ type: 'step', sessionId: session.settings.id, event, day: localDay() })
+            } else if (guestExam) {
+              setGuestAssessment((prev) =>
+                prev?.activityId === pilot.id
+                  ? { ...prev, state: transition(prev.state, event) }
+                  : prev,
+              )
             } else setGuest((prev) => (prev ? transition(prev, event) : prev))
           }}
           restart={() => {
             setGuest(null)
+            if (guestExam) setGuestAssessment(null)
             setOpened('')
           }}
         />
@@ -241,11 +272,16 @@ function PracticeActivity({ pilot, save }: { pilot: Pilot; save: LocalSave | und
                 ? 'Tu avance confirmado queda guardado.'
                 : 'Sin perfil, la sesión se reinicia si recargas o sales.'}
             </p>
+            {!save && mode === 'assessment' && assessmentId !== undefined && (
+              <p>
+                <a href={practiceLink(assessmentId)}>Ya tienes una evaluación en curso.</a>
+              </p>
+            )}
             <button
               className="action primary"
               type="button"
               onClick={() => void begin()}
-              disabled={starting}
+              disabled={starting || (!save && mode === 'assessment' && assessmentId !== undefined)}
             >
               <Pencil aria-hidden size={20} /> Iniciar actividad
             </button>

@@ -1,9 +1,13 @@
+import { ComplementInput } from './ComplementInput'
+import type { Model } from '../../domain/education/models'
 import { display } from '../../catalog/lessons/shared'
 import type { ResponseSpec } from '../../domain/education/question'
 import type { NumberFormat } from '../../domain/math/exact'
 
 export type Draft = string | boolean | readonly string[] | readonly number[] | null
 export function initialDraft(spec: ResponseSpec): Draft {
+  if (spec.kind === 'clock' || spec.kind === 'basket') return ['', '']
+  if (spec.kind === 'select') return []
   if (spec.kind === 'number' || spec.kind === 'fraction' || spec.kind === 'procedure')
     return spec.fields.map(() => '')
   if (spec.kind === 'match') return spec.rows.map(() => '')
@@ -22,11 +26,18 @@ export function AnswerInput({
   spec,
   draft,
   change,
+  model,
 }: {
   spec: ResponseSpec
   draft: Draft
   change: (response: Draft) => void
+  model?: Model | undefined
 }) {
+  if (
+    ['clock', 'basket', 'scaled-line', 'select'].includes(spec.kind) ||
+    (spec.kind === 'visual' && (model?.kind === 'portions' || model?.kind === 'hundred'))
+  )
+    return <ComplementInput spec={spec} draft={draft} change={change} model={model} />
   if (spec.kind === 'choice' || spec.kind === 'boolean') {
     const options =
       spec.kind === 'choice'
@@ -119,7 +130,9 @@ export function AnswerInput({
         <legend>{procedure ? 'Completa el procedimiento' : 'Escribe tu respuesta'}</legend>
         {procedure && (
           <p className="procedure-help" id="formato-procedimiento">
-            Escribe números enteros.
+            {spec.fields.some((field) => field.format === 'decimal')
+              ? 'En pesos y resultados decimales usa punto o coma.'
+              : 'Escribe números enteros.'}
           </p>
         )}
         <div className={procedure ? 'input-grid procedure-fields' : 'input-grid'}>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { activityFor } from '../activities'
-import { arithmeticActivities, lessons, unitsFor } from './index'
+import { arithmeticActivities, arithmeticLessons as lessons, unitsFor } from './index'
 import { difficulties, generate, replay } from '../../domain/education/generator'
 import { evaluate, solutionResponse, type Question } from '../../domain/education/question'
 import { startSession } from '../../domain/education/session'

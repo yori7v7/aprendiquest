@@ -17,6 +17,16 @@ export interface Option extends Choice<string> {
 }
 export type ResponseSpec =
   | { kind: 'choice'; options: readonly Option[]; correctId: string }
+  | { kind: 'select'; items: readonly Option[]; expected: readonly string[] }
+  | { kind: 'scaled-line'; labels: readonly string[]; expected: number; caption: string }
+  | { kind: 'clock'; minutes: number }
+  | {
+      kind: 'basket'
+      items: readonly string[]
+      wanted: readonly string[]
+      total: Rational
+      change: Rational
+    }
   | { kind: 'boolean'; expected: boolean }
   | { kind: 'line'; marks: readonly number[]; expected: number }
   | {
@@ -81,6 +91,60 @@ export function evaluate(question: Question, answer: unknown): Outcome {
   const spec = question.response
   if (answer === null || answer === undefined) return incomplete
   switch (spec.kind) {
+    case 'select':
+      if (
+        !Array.isArray(answer) ||
+        new Set(answer).size !== answer.length ||
+        answer.some((id) => !spec.items.some((item) => item.id === id))
+      )
+        return invalid
+      if (!answer.length) return incomplete
+      return feedback(
+        question,
+        answer.length === spec.expected.length && spec.expected.every((id) => answer.includes(id)),
+      )
+    case 'scaled-line':
+      if (typeof answer !== 'string' || !spec.labels.some((_, i) => String(i) === answer))
+        return invalid
+      return feedback(question, answer === String(spec.expected))
+    case 'basket': {
+      if (!Array.isArray(answer) || answer.length < 2 || answer.length > spec.items.length + 2)
+        return invalid
+      const [total, change, ...selected] = answer
+      if (
+        new Set(selected).size !== selected.length ||
+        selected.some((id) => !spec.items.includes(id))
+      )
+        return invalid
+      const a = parse(total, 'decimal'),
+        b = parse(change, 'decimal')
+      if (a.kind === 'invalid' || b.kind === 'invalid') return invalid
+      if (!selected.length || a.kind !== 'valid' || b.kind !== 'valid') return incomplete
+      return feedback(
+        question,
+        equivalent(a.value, spec.total) &&
+          equivalent(b.value, spec.change) &&
+          selected.length === spec.wanted.length &&
+          spec.wanted.every((id) => selected.includes(id)),
+        {
+          message:
+            'Revisa qué productos pide la lista, suma sus precios y resta ese total del billete.',
+        },
+      )
+    }
+    case 'clock': {
+      if (
+        !Array.isArray(answer) ||
+        answer.length !== 2 ||
+        answer.some((value) => typeof value !== 'string')
+      )
+        return invalid
+      if (answer.some((value) => value.trim() === '')) return incomplete
+      if (answer.some((value) => !/^[0-9]{1,2}$/.test(value.trim()))) return invalid
+      const [hour, minute] = answer.map(Number)
+      if (hour! < 0 || hour! > 23 || minute! < 0 || minute! > 59) return invalid
+      return feedback(question, hour! * 60 + minute! === spec.minutes)
+    }
     case 'boolean':
       return typeof answer === 'boolean' ? feedback(question, answer === spec.expected) : invalid
     case 'choice': {
@@ -242,6 +306,16 @@ export function verifyQuestion(question: Question) {
       new Set(spec.rows.map((row) => row.label)).size !== spec.rows.length)
   )
     throw new Error('Parejas inválidas')
+  if (
+    spec.kind === 'select' &&
+    (!spec.expected.length || new Set(spec.items.map((item) => item.id)).size !== spec.items.length)
+  )
+    throw new Error('Selección inválida')
+  if (
+    spec.kind === 'scaled-line' &&
+    (spec.labels.length < 2 || new Set(spec.labels).size !== spec.labels.length)
+  )
+    throw new Error('Escala inválida')
   const sample = solutionResponse(question)
   if (evaluate(question, sample).status !== 'correct') throw new Error('Solución generada inválida')
 }
@@ -249,6 +323,19 @@ export function verifyQuestion(question: Question) {
 export function solutionResponse(question: Question): unknown {
   const spec = question.response
   switch (spec.kind) {
+    case 'select':
+      return spec.expected
+    case 'scaled-line':
+      return String(spec.expected)
+    case 'clock':
+      return [String(Math.floor(spec.minutes / 60)), String(spec.minutes % 60)]
+    case 'basket':
+      return [spec.total, spec.change]
+        .map(({ numerator, denominator }) => {
+          const cents = ((numerator * 100n) / denominator).toString().padStart(3, '0')
+          return cents.slice(0, -2) + '.' + cents.slice(-2)
+        })
+        .concat(spec.wanted)
     case 'boolean':
       return spec.expected
     case 'choice':

@@ -18,9 +18,10 @@ import {
   Flag,
 } from 'lucide-react'
 import { worlds } from '../catalog/math'
+import { unitsFor } from '../catalog/lessons'
 import { pilotsFor } from '../catalog/pilots'
 import type { LocalSave } from '../domain/game/types'
-import { WorldLessons } from './practice/LessonGuide'
+import { WorldLessons } from './practice/LessonDirectory'
 import { WorldActivity } from './local/StatusCards'
 import { Heading, Action, Status, InfoCard } from '../ui/Controls'
 import { Questy } from '../ui/Questy'
@@ -72,7 +73,7 @@ export function Worlds({ list }: { list: boolean }) {
       <div className="catalog-head">
         <Heading title="Explora los mundos">
           <p>
-            Elige un mundo para conocer sus temas. Descubre las lecciones de números y aritmética.
+            Elige un mundo para conocer sus temas. Descubre las lecciones de Matemáticas de cuarto.
           </p>
         </Heading>
         <div className="toggle" role="group" aria-label="Vista de mundos">
@@ -159,11 +160,11 @@ export function Detail({
             ))}
           </ul>
         </InfoCard>
-      ) : (
+      ) : unitsFor(world.id).size === 0 ? (
         <p className="notice">
           Estamos creando las actividades de este mundo. Mientras tanto, puedes visitar los demás.
         </p>
-      )}
+      ) : null}
       <div className="spread steps">
         {prev && (
           <Action variant="secondary" href={worldLink(prev.id, list)}>

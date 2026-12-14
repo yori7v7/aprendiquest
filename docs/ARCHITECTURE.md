@@ -27,3 +27,11 @@ El registro de actividades se usa para navegar, rotular el progreso y verificar 
 ## Compatibilidad comprobada
 
 Node 22.17.1 satisface los motores publicados por Vite 8.4.2, Vitest 5.1.2, ESLint 10.17.0 y npm 11.21.3. Se tomó la intersección de requisitos para líneas modernas en `package.json`. Solo se probó la rama local indicada. Se consultaron los metadatos npm de paquetes y pares y se validaron en instalación estricta. [typescript-eslint 8.75.0](https://registry.npmjs.org/typescript-eslint/8.75.0) requiere TypeScript desde 4.8.4 y anterior a 6.1. Se eligió 6.0.3 aunque el registro ofrecía 7.0.2. El plugin React 6 admite Vite 8. Tailwind y su plugin comparten versión 4.3.5. El lockfile fija las transitivas.
+
+## Complementos y misiones
+
+El registro reúne 179 actividades reproducibles. `catalog/lessons/index.ts` agrupa las 159 lecciones. Los generadores de fases previas mantienen archivos e identificadores. `domain/math/` verifica racionales, centavos, redes de cubos, fronteras, calendario y frecuencias. `ComplementPanel` dibuja modelos SVG y tablas con alternativas de texto; `ComplementInput` registra entradas mediante los controles nativos. Las respuestas del carrito, reloj, múltiples opciones y recta escalada siguen siendo arreglos o cadenas validados en el dominio. El área, la geometría y el reloj usan sus cantidades exactas; los SVG de prismas son esquemas.
+
+En una misión, las preguntas siguen tramos de cinco etapas con un contexto y semilla compartidos. Durante la selección de casos se descarta el tramo entero si repite una evidencia. La práctica usa un tramo y la evaluación usa dos. La sesión confirmada y su reanudación usan las transacciones y el respaldo v1 existentes.
+
+La biblioteca se abre por `#/ayuda`. La navegación directa comprueba la sesión de evaluación del perfil activo. Un invitado conserva su evaluación mientras navega en la misma carga del sitio. La ayuda vuelve al terminar o abandonar; recargar mantiene el comportamiento temporal del invitado. Práctica, biblioteca, perfil y logros se cargan al navegar. El catálogo permanece accesible al resolver las rutas y al validar respaldos desde el inicio.

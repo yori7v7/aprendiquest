@@ -47,3 +47,11 @@ La fase 03 conecta los pilotos con [perfiles, sesiones guardadas y recompensas](
 4. Añadir un oráculo independiente, límites y casos extremos. Probar la ruta de práctica y su recuperación si cambia un contrato. El registro compartido sirve para navegación y respaldo; las actividades referenciadas por un historial deben seguir accesibles.
 
 En fase 04, la procedencia de los casos permanece en `Question.operands`. La huella puede usar operandos canónicos distintos de los presentados. Las tablas usan los factores ordenados para que, por ejemplo, 3 × 5 y 5 × 3 compartan evidencia cuando aparecen en variantes de esa lección.
+
+## Exactitud en las matemáticas complementarias
+
+Las fracciones conservan `bigint` y la validación de formato exacto. Las equivalencias de una misma fracción comparten huella dentro de la lección, aunque cambie la escritura. El carrito acepta dos cantidades decimales y un conjunto de identificadores de productos. Se comprueban el subtotal, el cambio y la lista sin cálculos de punto flotante. Los modelos de centésimos y círculos reparten áreas iguales y pueden representarse con marcas visibles y controles táctiles.
+
+La geometría verifica intersecciones y paralelismo en retícula mediante productos cruzados, ángulos rectos mediante producto escalar y simetría por reflexión de puntos. El algoritmo de redes propaga orientaciones ortogonales entre caras vecinas y exige seis normales distintas. El perímetro en cuadrícula cuenta lados que tocan el exterior. Las equivalencias horarias usan minutos o segundos enteros y el calendario tiene reglas gregorianas explícitas. El ángulo de la manecilla de horas crece medio grado por minuto; los grados de SVG solo se usan para dibujar. La moda se obtiene comparando frecuencias, con selección múltiple en caso de empate.
+
+Las misiones se generan en paquetes coherentes de cinco etapas. Para ampliar el catálogo, agrega un ID y versión estables, una prueba por configuración con oráculo independiente, y conserva los resultados de las versiones previamente guardadas.
