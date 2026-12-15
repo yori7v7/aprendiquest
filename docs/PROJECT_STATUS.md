@@ -1,17 +1,19 @@
 # Estado de AprendiQuest
 
-Fase 09 autorizada y en curso. La fase 08 fue aprobada y cerrada en `21cdd9d`. Fase 07 aprobada y preservada en `2f3daf2`. Puntos anteriores: `5d9fdd8`, `ec05f77`, `7b94b00`, `64bc218`, `d686222`, `eafe3eb` y `174e82e`.
+Fases 00–09 concluidas. AprendiQuest está publicado y verificado por HTTPS. La fase 08 fue aprobada y cerrada en `21cdd9d`. Fase 07 aprobada y preservada en `2f3daf2`. Puntos anteriores: `5d9fdd8`, `ec05f77`, `7b94b00`, `64bc218`, `d686222`, `eafe3eb` y `174e82e`.
 
 ## Publicación de fase 09
 
 - A · Cerrada la auditoría en el commit local `21cdd9d`, hijo de `2f3daf2`. Revisados los ocho commits anteriores, archivos versionados, patrones de credenciales y rutas personales. Los metadatos Git históricos contienen un correo personal que no coincide con el perfil público. El propietario autorizó conservar y publicar el correo en los metadatos Git históricos. La CLI está autenticada como `yori7v7`.
-- B · Preparados README, cuatro capturas WebP de recorridos sintéticos, metadatos y flujo de GitHub Pages. La suite completa de Playwright sigue disponible en local. El flujo de despliegue ejecuta las comprobaciones de código y Vitest antes de subir `dist/`. Pasaron formato, tipos, build y 262 pruebas Vitest en local. La regresión completa de fase 08 conserva 451 aprobadas.
-- C · Creado el repositorio público [yori7v7/aprendiquest](https://github.com/yori7v7/aprendiquest), con `main` y sus commits previos. Pages quedó configurado con origen GitHub Actions. El primer flujo espera el commit de fase 09.
-- D · Pendiente verificar el primer despliegue en `https://yori7v7.github.io/aprendiquest/`.
+- B · Publicados el README de portafolio y cuatro capturas WebP de Chromium con datos sintéticos. El flujo de Pages ejecuta `npm ci`, formato, lint, Vitest y build con TypeScript. La regresión de fase 08 aprobó 451 pruebas y 169,000 casos matemáticos. La fase 09 verificó 262 pruebas Vitest tanto localmente como en CI. Los cambios de esta fase en la aplicación se limitaron a metadatos.
+- C · [Repositorio público](https://github.com/yori7v7/aprendiquest) con `main` como rama principal y Pages con origen GitHub Actions. Versión inicial `0.0.0` de `package.json`, desplegada desde `704da316e79334200554bafc7c1e495e560e2b6a` el 14 de diciembre de 2026 a las 20:33 (Ciudad de México), 15 de diciembre a las 02:33 UTC. [Ejecución exitosa de GitHub Actions](https://github.com/yori7v7/aprendiquest/actions/runs/49447566602).
+- D · [AprendiQuest en GitHub Pages](https://yori7v7.github.io/aprendiquest/) respondió HTTP 200 con HTTPS obligatorio. Chromium verificó el inicio, fuentes e ilustraciones, doce mundos, acceso directo y recarga, perfil sintético, práctica, fracciones táctiles, respuestas correctas e incorrectas, recompensas, reserva y recuperación de una evaluación y panel de acompañamiento. La comprobación a 320, 390, 768 y 1440 px terminó sin errores de consola, recursos ni solicitudes a localhost o a otros orígenes.
+- Rendimiento · Cinco visitas nuevas en Chromium a 390 × 844 dieron una mediana de 248 ms hasta la primera pintura de contenido y 193.2 ms hasta el fin de la carga. Medición desde un entorno, sin limitación artificial. El arranque realizó cinco solicitudes. El JS inicial publicado de 402,640 bytes coincidió en SHA-256 con el build local. El gzip local mide 128,956 bytes y el `dist/` local completo, 723,000 bytes.
+- Mantenimiento y pendientes · [Guía de publicación](PUBLICACION.md). El cierre documental se registra en un commit posterior al despliegue. Pendientes del propietario, pruebas físicas con teclado virtual y orientación, lector de pantalla, zoom al 200 %, traslado de respaldo en su navegador habitual y revisión educativa. Los datos de localhost sólo se trasladan mediante respaldo. Se cierra el alcance actual sin fases adicionales.
 
 ## Auditoría de fase 08
 
-**Conforme con observaciones.** [Informe, evidencias y lista manual](FINAL_AUDIT.md). Se conservan 169 objetivos, 159 lecciones y 179 actividades. Sin cambios de esquema, versiones de generador ni dependencias. No hay fallos críticos o altos conocidos pendientes en los recorridos verificados. Sigue la revisión del propietario en teléfono, con lector de pantalla, zoom y traslado de respaldo. Sin commit de fase 08 ni remotos. La fase 09 requiere autorización expresa.
+**Conforme con observaciones.** [Informe, evidencias y lista manual](FINAL_AUDIT.md). Se conservan 169 objetivos, 159 lecciones y 179 actividades. Sin cambios de esquema, versiones de generador ni dependencias. No hay fallos críticos o altos conocidos pendientes en los recorridos verificados. Sigue la revisión del propietario en teléfono, con lector de pantalla, zoom y traslado de respaldo. Sin commit de fase 08 ni remotos. La fase 09 se autorizó y se documenta arriba.
 
 - A · Revisados archivos, datos sintéticos, credenciales y Git. Árbol limpio después del commit local. Medición de fase 07 en Chromium, cinco visitas nuevas a Inicio, 5 solicitudes, FCP mediano 156 ms, 717,634 bytes de producción.
 
@@ -43,7 +45,7 @@ En total, 441 pruebas y 169,000 casos matemáticos conservados. Comandos `npm.cm
 
 ## Base y alcance
 
-AprendiQuest es una web estática para uso doméstico supervisado, principalmente en un dispositivo. Conserva 12 mundos, 29 unidades, 159 lecciones, 179 actividades y 13 modalidades de respuesta. Publicación en GitHub Pages reservada para fase 09. El panel de fase 07 se abre desde Perfil y consulta exclusivamente el avance local. La fase 08 cubre auditoría, optimización, accesibilidad y corrección de errores. Quedan fuera de alcance PWA, instalación y uso offline. El alcance vigente es local y excluye sincronización y autenticación remotas. [Plan vigente](ROADMAP.md) · [Alcance](PROJECT_SPEC.md)
+AprendiQuest es una web estática para uso doméstico supervisado, principalmente en un dispositivo. Conserva 12 mundos, 29 unidades, 159 lecciones, 179 actividades y 13 modalidades de respuesta. Publicación en GitHub Pages verificada en fase 09. El panel de fase 07 se abre desde Perfil y consulta exclusivamente el avance local. La fase 08 cubre auditoría, optimización, accesibilidad y corrección de errores. Quedan fuera de alcance PWA, instalación y uso offline. El alcance vigente es local y excluye sincronización y autenticación remotas. [Plan vigente](ROADMAP.md) · [Alcance](PROJECT_SPEC.md)
 
 ## Bloques cerrados de fase 06
 
