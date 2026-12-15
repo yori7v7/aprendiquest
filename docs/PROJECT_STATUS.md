@@ -1,6 +1,13 @@
 # Estado de AprendiQuest
 
-Fase 08 terminada localmente y pendiente de aprobación. Fase 07 aprobada y preservada en `2f3daf2`. Puntos anteriores: `5d9fdd8`, `ec05f77`, `7b94b00`, `64bc218`, `d686222`, `eafe3eb` y `174e82e`.
+Fase 09 autorizada y en curso. La fase 08 fue aprobada y cerrada en `21cdd9d`. Fase 07 aprobada y preservada en `2f3daf2`. Puntos anteriores: `5d9fdd8`, `ec05f77`, `7b94b00`, `64bc218`, `d686222`, `eafe3eb` y `174e82e`.
+
+## Publicación de fase 09
+
+- A · Cerrada la auditoría en el commit local `21cdd9d`, hijo de `2f3daf2`. Revisados los ocho commits anteriores, archivos versionados, patrones de credenciales y rutas personales. Los metadatos Git históricos contienen un correo personal que no coincide con el perfil público. El propietario autorizó conservar y publicar el correo en los metadatos Git históricos. La CLI está autenticada como `yori7v7`.
+- B · Preparados README, cuatro capturas WebP de recorridos sintéticos, metadatos y flujo de GitHub Pages. La suite completa de Playwright sigue disponible en local. El flujo de despliegue ejecuta las comprobaciones de código y Vitest antes de subir `dist/`. Pasaron formato, tipos, build y 262 pruebas Vitest en local. La regresión completa de fase 08 conserva 451 aprobadas.
+- C · Creado el repositorio público [yori7v7/aprendiquest](https://github.com/yori7v7/aprendiquest), con `main` y sus commits previos. Pages quedó configurado con origen GitHub Actions. El primer flujo espera el commit de fase 09.
+- D · Pendiente verificar el primer despliegue en `https://yori7v7.github.io/aprendiquest/`.
 
 ## Auditoría de fase 08
 
