@@ -104,6 +104,9 @@ it('detecta una sesión incompatible sin borrar la fila ni otro perfil válido',
   }
   await r.db.profiles.put(broken)
   await expect(r.load('uno')).rejects.toThrow(/incompatible/)
+  let warnings = 0
+  expect((await r.list(() => warnings++)).map((save) => save.id)).toEqual(['dos'])
+  expect(warnings).toBe(1)
   expect(await r.db.profiles.get('uno')).toEqual(broken)
   expect((await r.load('dos'))?.id).toBe('dos')
 })
@@ -258,4 +261,19 @@ it('confirma un paso diagnóstico una sola vez entre pestañas y conserva el res
   await first.save(restored.data, saved.revision)
   await expect(second.commit('uno', command, generation)).rejects.toThrow(/reemplazado/)
   expect((await first.load('uno'))?.state.learning?.diagnoses[0]?.answers).toHaveLength(1)
+})
+
+it('descarta edición, borrado y restauración obsoletos tras recrear el mismo perfil y revisión', async () => {
+  const first = repo()
+  const second = repo(first.db.name)
+  const original = freshSave(profile())
+  await first.save(original, null)
+  const old = (await first.load('uno'))!
+  await second.remove(old.id, old.revision, profileGeneration(old))
+  await second.save(freshSave({ ...profile(), alias: 'Nube' }), null)
+  const token = profileGeneration(old)
+  await expect(first.edit(old.profile, old.revision, token)).rejects.toThrow(/reemplazado/)
+  await expect(first.save(original, old.revision, token)).rejects.toThrow(/reemplazado/)
+  await expect(first.remove(old.id, old.revision, token)).rejects.toThrow(/reemplazado/)
+  expect((await second.load('uno'))?.profile.alias).toBe('Nube')
 })

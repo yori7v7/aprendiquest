@@ -1,5 +1,6 @@
+import { evidenceKey } from '../education/question'
 import type { ActivityDefinition } from '../education/generator'
-import { startSession, type Session, type SessionSettings } from '../education/session'
+import { freshSession, type Session, type SessionSettings } from '../education/session'
 
 export function prepareReview(
   activity: ActivityDefinition,
@@ -10,11 +11,11 @@ export function prepareReview(
   let best: Session | undefined
   let novelty = -1
   for (let i = 0; i < 8; i++) {
-    const session = startSession(activity, {
+    const session = freshSession(activity, {
       ...fixed,
       seed: i === 0 ? settings.seed : settings.seed + '-r' + i,
     })
-    const score = session.queue.filter(({ question }) => !known.has(question.fingerprint)).length
+    const score = session.queue.filter(({ question }) => !known.has(evidenceKey(question))).length
     if (score > novelty) {
       best = session
       novelty = score

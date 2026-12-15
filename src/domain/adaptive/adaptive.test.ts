@@ -142,6 +142,14 @@ describe('evidencia, estabilidad y repaso', () => {
       assessObjective(goal(), [qualify, confirm, retain, failure, restore], at(12)),
     ).toMatchObject({ stage: 'retained', historic: 'retained', needsSupport: false })
   })
+  it('una copia de la confirmación no acredita retención ni desplaza la fecha de repaso', () => {
+    const repeated = { ...confirm, at: at(5), sessionId: 'copia' }
+    expect(assessObjective(goal(), [qualify, confirm, repeated], at(5))).toMatchObject({
+      stage: 'demonstrated',
+      nextReview: at(4),
+      due: true,
+    })
+  })
   it('reprograma una confirmación fallida y respeta el reloj inyectado', () => {
     const failed = batch(2, 1, 1, 5, { review: true })
     expect(assessObjective(goal(), [qualify, failed], at(1))).toMatchObject({

@@ -1,6 +1,22 @@
 # Estado de AprendiQuest
 
-Fase 07 completada técnicamente, pendiente de aprobación del propietario. Última fase aprobada: 06, preservada en `5d9fdd8`. Puntos anteriores: `ec05f77`, `7b94b00`, `64bc218`, `d686222`, `eafe3eb` y `174e82e`.
+Fase 08 terminada localmente y pendiente de aprobación. Fase 07 aprobada y preservada en `2f3daf2`. Puntos anteriores: `5d9fdd8`, `ec05f77`, `7b94b00`, `64bc218`, `d686222`, `eafe3eb` y `174e82e`.
+
+## Auditoría de fase 08
+
+**Conforme con observaciones.** [Informe, evidencias y lista manual](FINAL_AUDIT.md). Se conservan 169 objetivos, 159 lecciones y 179 actividades. Sin cambios de esquema, versiones de generador ni dependencias. No hay fallos críticos o altos conocidos pendientes en los recorridos verificados. Sigue la revisión del propietario en teléfono, con lector de pantalla, zoom y traslado de respaldo. Sin commit de fase 08 ni remotos. La fase 09 requiere autorización expresa.
+
+- A · Revisados archivos, datos sintéticos, credenciales y Git. Árbol limpio después del commit local. Medición de fase 07 en Chromium, cinco visitas nuevas a Inicio, 5 solicitudes, FCP mediano 156 ms, 717,634 bytes de producción.
+
+- B · Inspección de los 12 mundos y 13 modalidades con la semilla audit-08. Se encontraron repeticiones por sorteos invisibles en cinco actividades. Se separó la selección de semillas nuevas de la reproducción histórica. Pasaron 18 pruebas dirigidas de sesión y adaptación. Corregidas pistas involuntarias en diagnóstico y lectura de escalas.
+
+- C · 44 pruebas dirigidas aprobadas en almacenamiento, juego y adaptación. Cubren la recreación de perfiles con la misma revisión, el aislamiento de filas dañadas, los resultados reservados y la retención con rondas copiadas. Se conservan las 128 trayectorias.
+
+- D · Hallazgo reproducido en data-build al introducir 99 a 320 px. El contenido llegaba a 412 px. Se ajustaron eje y controles, nombres de grupos y textos de soluciones. Seis pruebas dirigidas de gráfica aprobadas en los tres motores, incluida la ventana reducida y axe. Inspeccionada la captura del eje. El recorrido de concurrencia aislado con traza pasó en WebKit en 9.4 s.
+
+- E · El arranque sin perfil pasó de 532,513 a 402,640 bytes JS. Cinco solicitudes, sin aviso de tamaño de Vite ni cambio del límite. Un servidor de archivos sin redirección sirvió 26 rutas de recursos sin errores. Chromium conservó una respuesta de evaluación tras cerrar y reabrir el navegador aislado. Verificados el crédito y seis recargas directas. npm audit sin vulnerabilidades reportadas.
+
+- F · Se detectó en Chromium la cancelación de AnswerInput por retroceso y recarga antes de que terminara la navegación del panel. Se reforzó la prueba, sin filtrar fallos de recursos. La inspección visual de diagnóstico, perfil, panel, resta, fracciones, reloj, cuadriláteros, gráfica, inicio horizontal y división reveló un contador duplicado en fracciones. Se eliminó y se exige una sola lectura. Se reforzó la comprobación independiente de las 216 disposiciones para redes del cubo. La compilación final `index-Bc7xInjw.js` pesa 402,640 bytes (128,956 gzip). Pasaron formato, lint, tipos, build, npm audit y 262 pruebas Vitest tras los ajustes. La regresión completa de cierre aprobó 189 pruebas Playwright en una misma compilación (63 por motor, sin reintentos). Total de 451 aprobadas, 0 fallidas, 0 omitidas, 169,000 casos matemáticos y 1,536 sesiones sintéticas en 128 trayectorias. WebKit completó la concurrencia en 10.7 s. Se inspeccionó la captura corregida de fracciones. Registros finales en `test-results/fase-08-vitest.log` y `test-results/fase-08-cierre.log`. El archivo `fase-08-final.log` conserva por separado el primer intento de 188 aprobadas y un fallo.
 
 ## Cierre de fase 07
 
@@ -16,11 +32,11 @@ Fase 07 completada técnicamente, pendiente de aprobación del propietario. Últ
 | Playwright · Firefox  |        61 |        0 |        0 |
 | Playwright · WebKit   |        61 |        0 |        0 |
 
-En total, 441 pruebas y 169,000 casos matemáticos conservados. Comandos `npm.cmd run format:check`, `npm.cmd run lint`, `npm.cmd run test`, `npm.cmd run build` (incluye tipos) y `npm.cmd run test:e2e -- --output test-results/fase-07-regresion-final --reporter=dot`. Pasaron además las comprobaciones de formato y lint del archivo de prueba cuyo tiempo se ajustó. El panel usa IndexedDB v2 y respaldos v1/v2 sin migraciones ni nuevas dependencias. La vista no estima tiempo de estudio. Quedan pendientes comprobaciones manuales con dispositivos físicos y lectores de pantalla. Los cambios de fase 07 permanecen disponibles para revisión local en `main`.
+En total, 441 pruebas y 169,000 casos matemáticos conservados. Comandos `npm.cmd run format:check`, `npm.cmd run lint`, `npm.cmd run test`, `npm.cmd run build` (incluye tipos) y `npm.cmd run test:e2e -- --output test-results/fase-07-regresion-final --reporter=dot`. Pasaron además las comprobaciones de formato y lint del archivo de prueba cuyo tiempo se ajustó. El panel usa IndexedDB v2 y respaldos v1/v2 sin migraciones ni nuevas dependencias. La vista no estima tiempo de estudio. Quedan pendientes comprobaciones manuales con dispositivos físicos y lectores de pantalla. La fase 07 quedó preservada en `2f3daf2`.
 
 ## Base y alcance
 
-AprendiQuest es una web estática para uso doméstico supervisado, principalmente en un dispositivo. Conserva 12 mundos, 29 unidades, 159 lecciones, 179 actividades y 13 modalidades de respuesta. Publicación en GitHub Pages reservada para fase 09. El panel de fase 07 se abre desde Perfil y consulta exclusivamente el avance local. La fase 08 cubre auditoría, optimización, accesibilidad y corrección de errores. PWA, instalación y uso offline quedan como posibles ampliaciones futuras. El alcance vigente es local y excluye sincronización y autenticación remotas. [Plan vigente](ROADMAP.md) · [Alcance](PROJECT_SPEC.md)
+AprendiQuest es una web estática para uso doméstico supervisado, principalmente en un dispositivo. Conserva 12 mundos, 29 unidades, 159 lecciones, 179 actividades y 13 modalidades de respuesta. Publicación en GitHub Pages reservada para fase 09. El panel de fase 07 se abre desde Perfil y consulta exclusivamente el avance local. La fase 08 cubre auditoría, optimización, accesibilidad y corrección de errores. Quedan fuera de alcance PWA, instalación y uso offline. El alcance vigente es local y excluye sincronización y autenticación remotas. [Plan vigente](ROADMAP.md) · [Alcance](PROJECT_SPEC.md)
 
 ## Bloques cerrados de fase 06
 

@@ -126,13 +126,22 @@ export function createRepository(name = databaseName) {
       throw new Error('El perfil fue reemplazado. Vuelve a abrir la actividad para continuar.')
   }
   const repository: ProgressRepository = {
-    async list() {
-      return (await db.profiles.toArray()).map((row) => checked(row)!)
+    async list(onInvalid) {
+      const saves: LocalSave[] = []
+      for (const row of await db.profiles.toArray()) {
+        try {
+          saves.push(checked(row)!)
+        } catch (error) {
+          if (!onInvalid) throw error
+          onInvalid()
+        }
+      }
+      return saves
     },
     async load(id) {
       return checked(await db.profiles.get(id))
     },
-    async save(snapshot, expectedRevision) {
+    async save(snapshot, expectedRevision, expectedGeneration) {
       checked(snapshot)
       await db.transaction('rw', db.profiles, async () => {
         if (expectedRevision === null) {
@@ -140,6 +149,7 @@ export function createRepository(name = databaseName) {
           return
         }
         const current = await existing(snapshot.id)
+        assertGeneration(current, expectedGeneration)
         assertRevision(current.revision, expectedRevision)
         // Al reemplazar, avanza la revisión local aunque el respaldo sea anterior.
         await db.profiles.put({
@@ -149,16 +159,19 @@ export function createRepository(name = databaseName) {
         })
       })
     },
-    async remove(id, expected) {
+    async remove(id, expected, expectedGeneration) {
       await db.transaction('rw', db.profiles, async () => {
-        assertRevision((await existing(id)).revision, expected)
+        const current = await existing(id)
+        assertGeneration(current, expectedGeneration)
+        assertRevision(current.revision, expected)
         await db.profiles.delete(id)
       })
     },
-    async edit(profile, expected) {
+    async edit(profile, expected, expectedGeneration) {
       checkProfile(profile)
       await db.transaction('rw', db.profiles, async () => {
         const current = await existing(profile.id)
+        assertGeneration(current, expectedGeneration)
         assertRevision(current.revision, expected)
         await db.profiles.put({ ...current, profile, revision: current.revision + 1 })
       })

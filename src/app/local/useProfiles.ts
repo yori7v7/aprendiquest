@@ -14,14 +14,21 @@ function selected() {
 export function useProfiles() {
   const [rows, setRows] = useState<readonly LocalSave[]>([])
   const [active, setActive] = useState(selected)
+  const [warning, setWarning] = useState('')
   const [error, setError] = useState('')
   const [ready, setReady] = useState(false)
   useEffect(() => {
-    const subscription = liveQuery(() => progress.list()).subscribe({
-      next(saves) {
+    const subscription = liveQuery(async () => {
+      let warning = ''
+      const saves = await progress.list(() => {
+        warning = 'Hay perfiles con datos incompatibles. Se conservaron y puedes usar los demás.'
+      })
+      return { saves, warning }
+    }).subscribe({
+      next({ saves, warning }) {
         setRows(saves)
         setReady(true)
-        setError('')
+        setWarning(warning)
       },
       error() {
         setError('No pudimos abrir los perfiles guardados. Los datos se conservaron.')
@@ -39,6 +46,6 @@ export function useProfiles() {
       /* La selección sigue disponible en esta pestaña. */
     }
   }
-  return { rows, active: rows.find((row) => row.id === active), select, error, ready }
+  return { rows, active: rows.find((row) => row.id === active), select, warning, error, ready }
 }
 export type Profiles = ReturnType<typeof useProfiles>

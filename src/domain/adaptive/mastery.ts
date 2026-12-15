@@ -60,6 +60,7 @@ export function assessObjective(
   let intervalIndex = 0
   let nextReview: number | undefined
   let seededKeys: Set<string> | undefined
+  const creditedRounds = new Set<string>()
   let demonstratedAt: number | undefined
   let retainedAt: number | undefined
   let recheck = false
@@ -79,7 +80,9 @@ export function assessObjective(
       round.review &&
       round.count === policy.confirmationCount &&
       correctKeys(round).length >= policy.confirmationPass
+    const signature = JSON.stringify(items.map((item) => item.fingerprint).sort())
     if (!seededKeys && passLong) {
+      creditedRounds.add(signature)
       seededKeys = new Set(items.map((item) => item.fingerprint))
       lastTimedRound = round
       nextReview = reviewAfter(round.at, 0, policy.intervals)
@@ -98,6 +101,7 @@ export function assessObjective(
         (fingerprint) => !seededKeys!.has(fingerprint),
       ).length
       if ((passLong || passShort) && (objective.finite || unseen >= policy.unseenToConfirm)) {
+        creditedRounds.add(signature)
         demonstratedAt = round.at
         historic = 'demonstrated'
         stage = 'demonstrated'
@@ -116,6 +120,9 @@ export function assessObjective(
       continue
     }
     if (passShort || passLong) {
+      // Una copia íntegra de una ronda ya acreditada no demuestra retención.
+      if (!objective.finite && creditedRounds.has(signature)) continue
+      creditedRounds.add(signature)
       if (
         round.at - demonstratedAt >=
         policy.intervals[Math.min(1, policy.intervals.length - 1)]! * dayMs

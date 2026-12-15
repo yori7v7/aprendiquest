@@ -6,7 +6,7 @@ import { Landscape } from '../ui/Scenery'
 import { Questy } from '../ui/Questy'
 import { TopicDialog } from '../ui/TopicDialog'
 import { WorldCard } from './Worlds'
-import { link } from './routes'
+import { link } from './paths'
 
 export function Home() {
   const dialog = useRef<HTMLDialogElement>(null)

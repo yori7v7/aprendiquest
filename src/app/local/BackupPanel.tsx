@@ -1,3 +1,4 @@
+import { profileGeneration } from '../../domain/game/types'
 import { useState } from 'react'
 import { backup, maxBackupBytes } from '../../infra/backup'
 import { progress } from '../../infra/progress'
@@ -79,7 +80,7 @@ export function BackupPanel({ profiles }: { profiles: Profiles }) {
                 !window.confirm('¿Reemplazar el perfil de este dispositivo con el del respaldo?')
               )
                 return
-              await progress.save(result.data, old?.revision ?? null)
+              await progress.save(result.data, old?.revision ?? null, old && profileGeneration(old))
               profiles.select(result.data.id)
               setMessage('Respaldo recuperado.')
             })

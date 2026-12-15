@@ -369,3 +369,17 @@ export function solutionResponse(question: Question): unknown {
       })
   }
 }
+
+/** Algunas versiones guardadas incluyen sorteos auxiliares que no forman parte del reto. */
+export function evidenceKey(question: Question) {
+  const { activityId } = question.key
+  if (
+    activityId === 'geo-symmetry' ||
+    activityId === 'med-nonstandard' ||
+    activityId === 'data-ties' ||
+    (activityId.startsWith('mission-') && question.operands[0] === 4)
+  ) {
+    return JSON.stringify([activityId, question.prompt, question.model])
+  }
+  return question.fingerprint
+}

@@ -54,3 +54,26 @@ export function freshSave(profile: LocalProfile): LocalSave {
 }
 export const activeFor = (state: GameState, activityId: string) =>
   state.sessions.find((s) => s.activityId === activityId && s.status === 'active')
+
+// Proyección de lectura para las vistas que muestran resultados y recompensas.
+export function publishedProgress(save: LocalSave) {
+  const { sessions, rewards } = save.state
+  const reserved = new Set(
+    sessions
+      .filter((record) => record.status === 'active' && record.state.settings.mode === 'assessment')
+      .map((record) => record.state.settings.id),
+  )
+  if (!reserved.size) return save
+  return {
+    ...save,
+    state: {
+      ...save.state,
+      sessions: sessions.map((record) =>
+        reserved.has(record.state.settings.id)
+          ? { ...record, state: { ...record.state, attempts: [] } }
+          : record,
+      ),
+      rewards: rewards.filter((event) => !reserved.has(event.evidenceId)),
+    },
+  }
+}

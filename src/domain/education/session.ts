@@ -1,7 +1,7 @@
 import type { Difficulty } from '../exercises'
 import { isIndependentSuccess, type Attempt } from '../learning'
 import { generate, type ActivityDefinition } from './generator'
-import { evaluate, type Outcome, type Question } from './question'
+import { evidenceKey, evaluate, type Outcome, type Question } from './question'
 import { seeded, shuffle } from './random'
 
 export type Mode = 'practice' | 'assessment'
@@ -82,6 +82,18 @@ export function startSession(activity: ActivityDefinition, settings: SessionSett
     hints: 0,
     attempts: [],
   }
+}
+
+// Para una sesión nueva se guarda la semilla elegida. La restauración reproduce
+// exactamente esa semilla con startSession, también en respaldos anteriores.
+export function freshSession(activity: ActivityDefinition, settings: SessionSettings) {
+  for (let draw = 0; draw < 64; draw++) {
+    const seed = draw ? settings.seed.slice(0, 60) + '-v' + draw : settings.seed
+    const session = startSession(activity, { ...settings, seed })
+    if (new Set(session.queue.map(({ question }) => evidenceKey(question))).size === settings.count)
+      return session
+  }
+  throw new Error('No se pudo formar una sesión con ejercicios distintos.')
 }
 
 function sequentialQueue(

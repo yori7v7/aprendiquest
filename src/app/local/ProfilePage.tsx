@@ -1,6 +1,11 @@
 import { useState } from 'react'
 import { avatars } from '../../domain/game/catalog'
-import { defaultPreferences, freshSave, type LocalSave } from '../../domain/game/types'
+import {
+  defaultPreferences,
+  freshSave,
+  profileGeneration,
+  type LocalSave,
+} from '../../domain/game/types'
 import { lastSevenDays, localDay } from '../../domain/game/dates'
 import { checkProfile } from '../../domain/game/profile'
 import { objectiveProgress } from '../../domain/game/objectives'
@@ -42,7 +47,7 @@ function ProfileForm({
               avatarId: avatar,
               preferences: save?.profile.preferences ?? defaultPreferences,
             })
-            if (save) await progress.edit(profile, save.revision)
+            if (save) await progress.edit(profile, save.revision, profileGeneration(save))
             else await progress.save(freshSave(profile), null)
             after(profile.id)
           } catch (e) {
@@ -186,7 +191,7 @@ export function ProfilePage({ profiles }: { profiles: Profiles }) {
                       )
                         return
                       try {
-                        await progress.remove(active.id, active.revision)
+                        await progress.remove(active.id, active.revision, profileGeneration(active))
                         select('')
                         setEditing(false)
                         setError('')
@@ -202,7 +207,7 @@ export function ProfilePage({ profiles }: { profiles: Profiles }) {
               </InfoCard>
               {editing && (
                 <ProfileForm
-                  key={active.id}
+                  key={profileGeneration(active)}
                   save={active}
                   after={() => setEditing(false)}
                   close={() => setEditing(false)}

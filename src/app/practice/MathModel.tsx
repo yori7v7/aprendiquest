@@ -17,7 +17,7 @@ export function MathModel({ model, explore = false }: { model: Model; explore?: 
       )
     case 'place':
       return (
-        <div className="place-grid" aria-label="Tablero de valor posicional">
+        <div className="place-grid" role="group" aria-label="Tablero de valor posicional">
           {model.digits.map((digit, i) => {
             const place = places[model.digits.length - i - 1]
             return (
@@ -75,7 +75,7 @@ export function MathModel({ model, explore = false }: { model: Model; explore?: 
       )
     case 'columns':
       return (
-        <div className="written-model" aria-label="Operación vertical">
+        <div className="written-model" role="group" aria-label="Operación vertical">
           <span>{display(model.top)}</span>
           <span>
             {model.sign} {display(model.bottom)}
@@ -84,7 +84,7 @@ export function MathModel({ model, explore = false }: { model: Model; explore?: 
       )
     case 'division':
       return (
-        <div className="division-model" aria-label="División escrita">
+        <div className="division-model" role="group" aria-label="División escrita">
           <span>{model.divisor}</span>
           <strong>{model.dividend}</strong>
         </div>

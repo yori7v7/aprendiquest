@@ -1,18 +1,36 @@
-import { lazy, Suspense, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
+import {
+  use,
+  lazy,
+  Suspense,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react'
 import { Navigation } from './Navigation'
 import { Home } from './Home'
-import { Worlds, Detail } from './Worlds'
-import { OtherPages } from './OtherPages'
+import { Worlds } from './Worlds'
 import { authorName } from './credits'
 import type { GuestAssessment } from './practice/Practice'
 import { Container } from '../ui/Controls'
-import { resolve } from './routes'
+import { practiceLink, resolvePath } from './paths'
+import type * as Routes from './routes'
 import { useProfiles } from './local/useProfiles'
 import { HomeProfile } from './local/StatusCards'
 import { usePreferences } from './local/usePreferences'
 import { activeDiagnosis } from '../domain/game/learning-state'
-import { profileGeneration } from '../domain/game/types'
+import { profileGeneration, publishedProgress } from '../domain/game/types'
 import './local/local.css'
+
+const Detail = lazy(() => import('./WorldDetail'))
+const OtherPages = lazy(() =>
+  import('./OtherPages').then(({ OtherPages }) => ({ default: OtherPages })),
+)
+let catalog: Promise<typeof Routes> | undefined
+function loadCatalog() {
+  return (catalog ??= import('./routes'))
+}
 
 const Practice = lazy(() =>
   import('./practice/Practice').then(({ Practice }) => ({ default: Practice })),
@@ -48,11 +66,16 @@ const readHash = () => location.hash
 
 export function App() {
   const hash = useSyncExternalStore(subscribe, readHash)
-  const route = resolve(hash)
+  const route = hash.startsWith(practiceLink(''))
+    ? use(loadCatalog()).resolve(hash)
+    : resolvePath(hash)
   const main = useRef<HTMLElement>(null)
   const previous = useRef(hash)
   const profiles = useProfiles()
-  const active = profiles.active
+  const active = useMemo(
+    () => profiles.active && publishedProgress(profiles.active),
+    [profiles.active],
+  )
   const [guestAssessment, setGuestAssessment] = useState<GuestAssessment | null>(null)
   const diagnostic = activeDiagnosis(active?.state.learning)
   const assessmentId =
@@ -87,9 +110,9 @@ export function App() {
         />
         <main key={hash} ref={main} tabIndex={-1} aria-label={route.title}>
           <Container>
-            {profiles.error && (
+            {(profiles.error || profiles.warning) && (
               <p className="storage-message" role="alert">
-                {profiles.error}
+                {profiles.error || profiles.warning}
               </p>
             )}
             {saving && route.page === 'configuracion' && <p role="status">Guardando ajustes…</p>}
@@ -136,7 +159,7 @@ export function App() {
                   <Practice
                     key={active ? profileGeneration(active) : 'invitado'}
                     pilot={route.pilot}
-                    save={active}
+                    save={profiles.active}
                     assessmentId={assessmentId}
                     review={route.review === true}
                     guestAssessment={guestAssessment}
@@ -152,7 +175,7 @@ export function App() {
                   <p role="status">Buscando tu avance…</p>
                 )
               ) : route.page === 'perfil' ? (
-                <ProfilePage profiles={profiles} />
+                <ProfilePage profiles={{ ...profiles, active }} />
               ) : route.page === 'logros' ? (
                 <AwardsPage key={active ? profileGeneration(active) : 'invitado'} save={active} />
               ) : (

@@ -289,7 +289,37 @@ it('examina los 216 hexominós fijos y encuentra las 11 redes libres del cubo', 
   }
   expect(shapes).toHaveLength(216)
   expect(new Set(shapes.map(free)).size).toBe(35)
-  expect(new Set(shapes.filter(cubeNet).map(free)).size).toBe(11)
+  // Un total de 11 también podría ocultar un falso positivo y un falso negativo.
+  // Patrones planos de referencia, sin recurrir al cálculo de normales del plegado.
+  const patterns = [
+    // Una banda de cuatro caras y dos tapas opuestas.
+    'X/XXXX/X',
+    'X/XXXX/.X',
+    'X/XXXX/..X',
+    'X/XXXX/...X',
+    '.X/XXXX/.X',
+    '.X/XXXX/..X',
+    // Tres caras en línea y la cuarta a la izquierda de la tapa superior.
+    'XX/.XXX/.X',
+    'XX/.XXX/..X',
+    'XX/.XXX/...X',
+    // Dos bandas de tres o tres pares escalonados.
+    'XXX/..XXX',
+    'XX/.XX/..XX',
+  ]
+  const reference = new Set(
+    patterns.map((pattern) =>
+      free(
+        pattern
+          .split('/')
+          .flatMap((row, y) =>
+            [...row].flatMap((mark, x): Cell[] => (mark === 'X' ? [[x, y]] : [])),
+          ),
+      ),
+    ),
+  )
+  expect(reference.size).toBe(11)
+  for (const shape of shapes) expect(cubeNet(shape)).toBe(reference.has(free(shape)))
   expect(
     cubeNet([
       [1, 0],

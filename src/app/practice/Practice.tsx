@@ -1,3 +1,4 @@
+import { evidenceKey } from '../../domain/education/question'
 import { useState, type Dispatch, type SetStateAction } from 'react'
 import { ArrowLeft, ArrowRight, Compass, Pencil } from 'lucide-react'
 import { pilots, type Pilot } from '../../catalog/pilots'
@@ -9,7 +10,7 @@ import { prepareReview } from '../../domain/adaptive/review'
 import { worlds } from '../../catalog/math'
 import { difficulties, difficultyLabels } from '../../domain/education/generator'
 import type { Difficulty } from '../../domain/exercises'
-import { startSession, transition, type Mode, type Session } from '../../domain/education/session'
+import { freshSession, transition, type Mode, type Session } from '../../domain/education/session'
 import { Heading, Action } from '../../ui/Controls'
 import { WorldArt } from '../../ui/Scenery'
 import { link, practiceLink, worldLink } from '../routes'
@@ -160,9 +161,9 @@ function PracticeActivity({
           .filter((entry) =>
             entry.state.queue.some(({ question }) => question.objectiveId === pilot.objectiveId),
           )
-          .flatMap((entry) => entry.state.queue.map(({ question }) => question.fingerprint)),
+          .flatMap((entry) => entry.state.queue.map(({ question }) => evidenceKey(question))),
       )
-      const state = isReview ? prepareReview(pilot, settings, known) : startSession(pilot, settings)
+      const state = isReview ? prepareReview(pilot, settings, known) : freshSession(pilot, settings)
       if (save) {
         const committed = await commit({
           type: 'start',

@@ -4,6 +4,7 @@ import { lessons, lessonFor, unitsFor } from '../../catalog/lessons'
 import { worlds } from '../../catalog/math'
 import { Action, Heading } from '../../ui/Controls'
 import { link, practiceLink } from '../routes'
+import './practice.css'
 import { LessonGuide } from './LessonGuide'
 
 export function HelpLibrary({ assessmentId }: { assessmentId: string | undefined }) {

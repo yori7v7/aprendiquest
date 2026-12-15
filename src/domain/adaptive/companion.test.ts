@@ -5,7 +5,7 @@ import { lessonFor } from '../../catalog/lessons'
 import { current, startSession } from '../education/session'
 import { solutionResponse } from '../education/question'
 import { applyCommand } from '../game/apply'
-import { defaultPreferences, freshSave, type LocalSave } from '../game/types'
+import { defaultPreferences, freshSave, publishedProgress, type LocalSave } from '../game/types'
 import { companionReport, participation } from './companion'
 import type { Evidence } from './evidence'
 
@@ -150,6 +150,10 @@ it('mide práctica y cobertura sin atribuir dominio a una lección terminada', (
 it('sólo publica el resultado independiente y el historial al terminar', () => {
   const pending = answerOne('num-value', 'assessment', false)
   expect(report(pending)).toMatchObject({ answered: 0, solved: 0, independent: 0, recent: [] })
+  const published = publishedProgress(pending)
+  expect(published.state.rewards).toEqual([])
+  expect(published.state.sessions[0]?.state.attempts).toHaveLength(0)
+  expect(pending.state.sessions[0]?.state.attempts).toHaveLength(1)
   const finished = answerOne('num-value', 'assessment', true)
   expect(report(finished)).toMatchObject({
     answered: 1,

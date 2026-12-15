@@ -127,7 +127,10 @@ test('consulta cifras reales, filtra los mundos y conserva el respaldo al consul
   await recommendation.focus()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/#\/practica\//)
+  // El hash cambia antes de que termine de cargar la actividad recomendada.
+  await expect(page.getByRole('button', { name: 'Iniciar actividad' })).toBeVisible()
   await page.goBack()
+  await expect(page.getByRole('heading', { name: 'Acompañamiento' })).toBeVisible()
   await page.reload()
   await expect(page.getByText('11 de 15 ejercicios distintos respondidos')).toBeVisible()
   await page.getByRole('link', { name: 'Preferencias y respaldos' }).click()

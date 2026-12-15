@@ -9,6 +9,7 @@ import { AnswerInput, initialDraft, type Draft } from './AnswerInput'
 import { Frequencies } from './ComplementPanel'
 import { MathModel } from './MathModel'
 import { link } from '../routes'
+import { solutionText } from './solutionText'
 
 type Props = {
   session: Session
@@ -61,16 +62,21 @@ function QuestionStep({ session, onEvent }: Pick<Props, 'session' | 'onEvent'>) 
             : 'Ejercicio ' + (session.index + 1) + ' de ' + session.queue.length}
         </h2>
         <p className="prompt">{question.prompt}</p>
-        {question.model?.kind === 'frequencies' && question.model.buildLabels && (
-          <Frequencies
-            key={id}
-            model={question.model}
-            explore={false}
-            trial={draft as readonly string[]}
-          />
-        )}
+        {question.model?.kind === 'frequencies' &&
+          (question.model.buildLabels || question.key.activityId === 'data-scale') && (
+            <Frequencies
+              key={id}
+              model={question.model}
+              explore={false}
+              trial={draft as readonly string[]}
+              readScale={question.key.activityId === 'data-scale'}
+            />
+          )}
         {question.model &&
-          !(question.model.kind === 'frequencies' && question.model.buildLabels) &&
+          !(
+            question.model.kind === 'frequencies' &&
+            (question.model.buildLabels || question.key.activityId === 'data-scale')
+          ) &&
           question.model.kind !== 'line' &&
           question.response.kind !== 'basket' &&
           question.response.kind !== 'scaled-line' &&
@@ -129,11 +135,11 @@ function QuestionStep({ session, onEvent }: Pick<Props, 'session' | 'onEvent'>) 
                   <div>
                     <p>{scored.message}</p>
                     <p>
-                      <strong>Respuesta:</strong> {question.answerLabel}
+                      <strong>Respuesta:</strong> {solutionText(question.answerLabel)}
                     </p>
                     <ol className="solution">
                       {scored.feedback.explanation.map((line, i) => (
-                        <li key={i}>{line}</li>
+                        <li key={i}>{solutionText(line)}</li>
                       ))}
                     </ol>
                   </div>
@@ -232,11 +238,11 @@ function Summary({ session, restart, award }: Pick<Props, 'session' | 'restart' 
               </summary>
               <p>{question.prompt}</p>
               <p>
-                <strong>Respuesta:</strong> {question.answerLabel}
+                <strong>Respuesta:</strong> {solutionText(question.answerLabel)}
               </p>
               <ol className="solution">
                 {question.solution.map((line, i) => (
-                  <li key={i}>{line}</li>
+                  <li key={i}>{solutionText(line)}</li>
                 ))}
               </ol>
             </details>

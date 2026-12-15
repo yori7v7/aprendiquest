@@ -63,3 +63,20 @@ La corrida final `npm.cmd run test:e2e -- --output test-results/fase-06-cierre -
 ## Fase 07 · Acompañamiento
 
 `src/domain/adaptive/companion.test.ts` comprueba perfiles sin historia, precisión con evidencias equivalentes, categorías de acierto, cobertura, sesiones y lectura sin mutación. `e2e/companion.spec.ts` importa respaldos v1 y v2 de perfiles ficticios, verifica los totales, el filtro de mundo, las recomendaciones, el acceso mediante teclado y la reserva de evaluaciones activas. Verifica que los respaldos exportados antes y después de consultar coincidan y que otro perfil conserve cifras independientes. Incluye axe, 320 px y dos capturas reales en Chromium. Los resultados completos se publican en el [registro de estado](PROJECT_STATUS.md).
+
+## Fase 08 · Auditoría
+
+La [auditoría final](FINAL_AUDIT.md) distingue la corrida de diagnóstico de la regresión de cierre. Para reproducirla desde PowerShell, deja libre el puerto 4173 y ejecuta en orden, sin cambios de código entre comandos.
+
+```powershell
+npm.cmd run format:check
+npm.cmd run lint
+npm.cmd run build
+npm.cmd test
+npm.cmd audit
+npm.cmd run test:e2e -- --output test-results/fase-08-cierre --reporter=list
+```
+
+El build incluye `tsc --noEmit`. Los tres proyectos Playwright usan ese mismo `dist/`. Guarda registros anteriores con nombres distintos antes de reutilizar la ruta de salida. Para investigar la prueba de concurrencia usa `--project=webkit --grep "dos pestañas" --trace=on` con otro directorio. Revisa la secuencia de la traza y las aserciones de IndexedDB antes de concluir que una espera agotada implica un defecto del saldo.
+
+Se conserva la cobertura de fase 07 y se agregan cuatro casos Vitest y dos recorridos por navegador. Se reforzaron pruebas existentes sin contarlas dos veces. El acceso desde recomendaciones espera una actividad utilizable antes de volver al panel. Las comprobaciones de gráficos incluyen lectura de escala, teclado, axe, ausencia de superposición a 118 % y foco en una ventana reducida. Los registros de navegador son sintéticos y quedan fuera de Git.

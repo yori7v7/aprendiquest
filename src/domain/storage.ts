@@ -8,12 +8,16 @@ export interface Profile {
 }
 
 export interface ProgressRepository {
-  list(): Promise<readonly LocalSave[]>
+  list(onInvalid?: () => void): Promise<readonly LocalSave[]>
   load(profileId: string): Promise<LocalSave | undefined>
   // null permite crear. Una revisión exige reemplazar la versión exacta confirmada.
-  save(snapshot: LocalSave, expectedRevision: number | null): Promise<void>
-  remove(profileId: string, expectedRevision: number): Promise<void>
-  edit(profile: Profile, expectedRevision: number): Promise<void>
+  save(
+    snapshot: LocalSave,
+    expectedRevision: number | null,
+    expectedGeneration?: string,
+  ): Promise<void>
+  remove(profileId: string, expectedRevision: number, expectedGeneration?: string): Promise<void>
+  edit(profile: Profile, expectedRevision: number, expectedGeneration?: string): Promise<void>
   preferences(
     profileId: string,
     patch: Partial<Pick<Profile['preferences'], 'largeText' | 'reduceMotion'>>,

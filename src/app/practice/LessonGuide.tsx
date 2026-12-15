@@ -1,3 +1,4 @@
+import { solutionText } from './solutionText'
 import { BookOpen } from 'lucide-react'
 import type { WorldId } from '../../catalog/math'
 import { lessonFor, type Lesson } from '../../catalog/lessons'
@@ -103,7 +104,7 @@ export function LessonGuide({
         <ExampleModel lesson={lesson} question={example} />
         <ol className="solution">
           {example.solution.map((step, i) => (
-            <li key={i}>{step}</li>
+            <li key={i}>{solutionText(step)}</li>
           ))}
         </ol>
         {expanded && (

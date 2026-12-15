@@ -76,7 +76,7 @@ export function Portions({
                   />
                 ))}
               </svg>
-              <span>{description}</span>
+              {!selected && <span>{description}</span>}
             </div>
           )
         if (model.form === 'recta')
@@ -91,7 +91,7 @@ export function Portions({
                   <span className={marked(n) ? 'aq-marked' : ''} key={n} />
                 ))}
               </div>
-              <span>{description}</span>
+              {!selected && <span>{description}</span>}
             </div>
           )
         return (
@@ -107,7 +107,7 @@ export function Portions({
                 </span>
               ))}
             </div>
-            <span>{description}</span>
+            {!selected && <span>{description}</span>}
           </div>
         )
       })}
@@ -457,9 +457,11 @@ export function Frequencies({
   model,
   explore,
   trial,
+  readScale = false,
 }: {
   model: Extract<ComplementModel, { kind: 'frequencies' }>
   explore: boolean
+  readScale?: boolean
   trial?: readonly string[] | undefined
 }) {
   const [view, setView] = useState(model.view)
@@ -504,16 +506,31 @@ export function Frequencies({
       ) : (
         <div className="aq-bars" role="group" aria-label="Gráfica de barras desde cero">
           <p>
-            Frecuencia · escala de {scale.step} en {scale.step}
+            {readScale
+              ? 'Frecuencia'
+              : 'Frecuencia · escala de ' + scale.step + ' en ' + scale.step}
           </p>
-          <div className="aq-bar-row" aria-hidden="true">
+          <div className="aq-bar-row">
             <span />
-            <div className="aq-axis">
+            <div
+              className="aq-axis"
+              data-dense={scale.maximum / scale.step > 10}
+              aria-hidden="true"
+            >
               {Array.from({ length: scale.maximum / scale.step + 1 }, (_, i) => (
-                <span key={i}>{i * scale.step}</span>
+                <span key={i}>
+                  <span>{i * scale.step}</span>
+                </span>
               ))}
             </div>
           </div>
+          <span className="sr-only">
+            Marcas del eje de frecuencias:{' '}
+            {Array.from({ length: scale.maximum / scale.step + 1 }, (_, i) => i * scale.step).join(
+              ', ',
+            )}
+            .
+          </span>
           {plotted.map(({ label, count }) => (
             <div className="aq-bar-row" key={label}>
               <button
@@ -558,7 +575,7 @@ export function ComplementPanel({
       )
     case 'decimal-columns':
       return (
-        <div className="written-model" aria-label="Operación decimal en columnas">
+        <div className="written-model" role="group" aria-label="Operación decimal en columnas">
           <span>{model.top}</span>
           <span>
             {model.sign} {model.bottom}

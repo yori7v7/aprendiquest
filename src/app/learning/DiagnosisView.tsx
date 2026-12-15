@@ -15,7 +15,9 @@ import { Questy } from '../../ui/Questy'
 import { link } from '../routes'
 import { AnswerInput, initialDraft } from '../practice/AnswerInput'
 import { MathModel } from '../practice/MathModel'
+import { solutionText } from '../practice/solutionText'
 import { useLearningCommit } from './useLearningCommit'
+import '../practice/practice.css'
 import './learning.css'
 
 export function DiagnosisView({
@@ -52,7 +54,7 @@ export function DiagnosisView({
           {error}
         </p>
       )}
-      {!running && latest && (
+      {!running && latest && !assessment && (
         <div className="panel learning-stack">
           <h2 ref={resultHeading} tabIndex={-1}>
             Resultados del diagnóstico
@@ -78,10 +80,10 @@ export function DiagnosisView({
                               ? 'Pregunta omitida'
                               : 'Conviene revisar esta idea'}
                         </p>
-                        <p>{probe.question.answerLabel}</p>
+                        <p>{solutionText(probe.question.answerLabel)}</p>
                         <ol className="solution">
                           {probe.question.solution.map((step) => (
-                            <li key={step}>{step}</li>
+                            <li key={step}>{solutionText(step)}</li>
                           ))}
                         </ol>
                       </div>
@@ -108,7 +110,12 @@ export function DiagnosisView({
               ? 'Seguimiento'
               : 'Muestra inicial'}
           </p>
-          <DiagnosisQuestion probe={question} key={question.id} pending={pending} send={send} />
+          <DiagnosisQuestion
+            probe={question}
+            key={running.plan.id + ':' + question.id}
+            pending={pending}
+            send={send}
+          />
           <div className="learning-actions">
             <Action variant="secondary" href={link('inicio')}>
               Guardar y volver después
@@ -178,6 +185,7 @@ function DiagnosisQuestion({
       </h2>
       <p className="prompt">{question.prompt}</p>
       {question.model &&
+        question.model.kind !== 'line' &&
         question.response.kind !== 'visual' &&
         question.response.kind !== 'scaled-line' &&
         question.response.kind !== 'basket' && <MathModel model={question.model} />}

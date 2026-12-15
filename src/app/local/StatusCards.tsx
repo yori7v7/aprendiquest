@@ -1,7 +1,7 @@
 import type { LocalSave } from '../../domain/game/types'
 import { summarize } from '../../domain/education/session'
 import { Action } from '../../ui/Controls'
-import { link, practiceLink } from '../routes'
+import { link, practiceLink } from '../paths'
 import { Avatar, PlayerStats } from './Badges'
 
 export function HomeProfile({ save }: { save: LocalSave | undefined }) {

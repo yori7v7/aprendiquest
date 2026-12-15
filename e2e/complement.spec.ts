@@ -112,6 +112,7 @@ test('colorea fracciones, usa la recta y reconstruye una unidad', async ({ page,
     await expect(page.getByRole('heading', { name: 'Pista 1' })).toBeVisible()
     if (id === 'frac-circle') {
       await page.getByRole('button', { name: 'Parte 1', exact: true }).click()
+      await expect(page.getByText(/^1 de \d+ partes marcadas$/)).toHaveCount(1)
       await capture(page, browserName, '01-fracciones-movil')
       await page.getByRole('button', { name: 'Parte 1', exact: true }).click()
     }

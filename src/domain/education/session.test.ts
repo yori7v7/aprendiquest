@@ -1,3 +1,6 @@
+import { activityFor as lookupActivity } from '../../catalog/activities'
+import { freshSession } from './session'
+import { evidenceKey } from './question'
 import { expect, it } from 'vitest'
 import { sum, division } from '../../catalog/pilots/arithmetic'
 import { fractions, visual } from '../../catalog/pilots/fractions'
@@ -136,4 +139,27 @@ it('rechaza identificadores y selecciones imposibles', () => {
       response: { ...spec, options: [opt, { ...opt, id: 'otro' }] },
     }),
   ).toThrow()
+})
+
+it('evita repetir dibujos, tablas y cierres de misión aunque cambien sorteos invisibles', () => {
+  for (const [id, seed, difficulty] of [
+    ['geo-symmetry', 'audit2', 'beginner'],
+    ['med-nonstandard', 'audit2', 'beginner'],
+    ['data-ties', 'audit3', 'intermediate'],
+    ['mission-exploration', 'audit1', 'easy'],
+    ['mission-kitchen', 'audit0', 'beginner'],
+  ] as const) {
+    const activity = lookupActivity(id)!
+    const settings = { id, seed, difficulty, count: 10, mode: 'assessment' as const }
+    const original = startSession(activity, settings)
+    expect(new Set(original.queue.map(({ question }) => evidenceKey(question))).size).toBeLessThan(
+      10,
+    )
+    const session = freshSession(activity, settings)
+    const shown = session.queue.map(({ question }) =>
+      JSON.stringify([question.prompt, question.model]),
+    )
+    expect(new Set(shown).size).toBe(10)
+    expect(startSession(activity, session.settings)).toEqual(session)
+  }
 })

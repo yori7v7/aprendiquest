@@ -1,6 +1,11 @@
 import { expect, it } from 'vitest'
 import { worlds } from '../catalog/math'
 import { resolve, worldLink } from './routes'
+it('resuelve actividades y repasos con el catálogo diferido', () => {
+  expect(resolve('#/practica/sumar').pilot?.id).toBe('sumar')
+  expect(resolve('#/practica/sumar?modo=repaso').review).toBe(true)
+  expect(resolve('#/practica/inexistente').page).toBe('missing')
+})
 it('distingue los detalles y preserva la vista de procedencia', () => {
   for (const world of worlds) {
     for (const list of [true, false])

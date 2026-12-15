@@ -1,6 +1,6 @@
 import { House, Map, Target, Trophy, UserRound, Settings, Info } from 'lucide-react'
 import mark from '../ui/compass.svg'
-import { link, pages, type Route } from './routes'
+import { link, pages, type Route } from './paths'
 import { Container } from '../ui/Controls'
 
 const mainLinks = {

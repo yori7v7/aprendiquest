@@ -100,8 +100,8 @@ export function OtherPages({
             organización de la aventura es propia de AprendiQuest.
           </p>
           <p>
-            Elige un mundo en el mapa o en la lista para descubrir sus temas y leer una pista. Las
-            actividades iniciales están en Práctica. Seguimos preparando las lecciones.
+            Elige un mundo en el mapa o en la lista. En cada lección puedes consultar ejemplos,
+            practicar con pistas y comprobar lo aprendido en una evaluación independiente.
           </p>
           <Action href={link('mundos')}>
             Ver mundos <ArrowRight aria-hidden />

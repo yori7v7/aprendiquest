@@ -34,7 +34,7 @@ El registro reúne 179 actividades reproducibles. `catalog/lessons/index.ts` agr
 
 En una misión, las preguntas siguen tramos de cinco etapas con un contexto y semilla compartidos. Durante la selección de casos se descarta el tramo entero si repite una evidencia. La práctica usa un tramo y la evaluación usa dos. La sesión confirmada y su reanudación usan las transacciones y el respaldo v1 existentes.
 
-La biblioteca se abre por `#/ayuda`. La navegación directa comprueba la sesión de evaluación del perfil activo. Un invitado conserva su evaluación mientras navega en la misma carga del sitio. La ayuda vuelve al terminar o abandonar; recargar mantiene el comportamiento temporal del invitado. Práctica, biblioteca, perfil y logros se cargan al navegar. El catálogo permanece accesible al resolver las rutas y al validar respaldos desde el inicio.
+La biblioteca se abre por `#/ayuda`. La navegación directa comprueba la sesión de evaluación del perfil activo. Un invitado conserva su evaluación mientras navega en la misma carga del sitio. La ayuda vuelve al terminar o abandonar; recargar mantiene el comportamiento temporal del invitado. Práctica, biblioteca, perfil y logros se cargan al navegar. Las rutas generales y los constructores de enlaces de `app/paths.ts` funcionan sin importar el catálogo de actividades. El detalle de mundo, la configuración y el módulo de resolución completa `app/routes.ts` se solicitan al necesitarlos. Para una actividad directa, React espera la promesa compartida de rutas antes de resolver el identificador. Las vistas de aprendizaje de un perfil activo también necesitan el catálogo. La medición de Inicio sin perfil se detalla en [la auditoría](FINAL_AUDIT.md).
 
 ## Aprendizaje adaptativo
 

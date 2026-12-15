@@ -1,3 +1,4 @@
+import { evidenceKey } from '../education/question'
 import type { Difficulty } from '../exercises'
 import type { LocalSave, StoredSession } from '../game/types'
 
@@ -60,7 +61,7 @@ function forSession(entry: StoredSession, transfer: Transfer) {
       objectiveId: q.objectiveId,
       activityId: entry.activityId,
       sessionId: state.settings.id,
-      fingerprint: q.fingerprint,
+      fingerprint: evidenceKey(q),
       difficulty: q.key.difficulty,
       form: q.response.kind + '/' + (q.model?.kind ?? 'texto'),
       at,
